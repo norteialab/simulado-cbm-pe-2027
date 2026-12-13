@@ -154,16 +154,16 @@ def render_revisao_html(guia: dict) -> str:
     for t in guia.get("resumo_constitucional", []):
         partes.append(
             f'<div class="study-card"><h4>{esc(t.get("titulo"))}</h4>'
-            f'<p>{esc(t.get("texto") or t.get("resumo"))}</p>'
-            f'<p class="trap"><strong>Pegadinha de prova:</strong> {esc(t.get("pegadinha") or t.get("pegadinha_de_prova"))}</p></div>'
+            f'<p>{esc(t.get("texto_direto") or t.get("texto") or t.get("resumo"))}</p>'
+            f'<p class="trap"><strong>Pegadinha de prova:</strong> {esc(t.get("pegadinha_de_prova") or t.get("pegadinha"))}</p></div>'
         )
 
     partes.append('<h2 class="bloco-title">2. Linha do Tempo — História de Pernambuco</h2>')
     for h in guia.get("resumo_historia_pe", []):
         partes.append(
-            f'<div class="study-card"><h4>{esc(h.get("ano"))} — {esc(h.get("titulo") or h.get("evento") or h.get("marco"))}</h4>'
-            f'<p>{esc(h.get("resumo"))}</p>'
-            f'<p class="trap"><strong>Foco AOCP:</strong> {esc(h.get("ponto_chave") or h.get("foco_aocp"))}</p></div>'
+            f'<div class="study-card"><h4>{esc(h.get("ano"))} — {esc(h.get("marco") or h.get("titulo") or h.get("evento"))}</h4>'
+            f'<p>{esc(h.get("resumo_objetivo") or h.get("resumo"))}</p>'
+            f'<p class="trap"><strong>Foco AOCP:</strong> {esc(h.get("ponto_chave_aocp") or h.get("ponto_chave") or h.get("foco_aocp"))}</p></div>'
         )
 
     partes.append('<h2 class="bloco-title">3. Folha de Fórmulas — Física e Matemática</h2><table class="formula-table"><thead><tr><th>Conceito</th><th>Fórmula</th><th>Quando Usar</th></tr></thead><tbody>')
@@ -296,7 +296,7 @@ def compilar() -> None:
     HTML_FILE.write_text(doc_html, encoding="utf-8")
     subprocess.run([
         "google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox",
-        f"--print-to-pdf={PDF_FILE}", "--print-to-pdf-no-header",
+        f"--print-to-pdf={PDF_FILE}", "--no-pdf-header-footer",
         HTML_FILE.as_uri()
     ], check=True)
     print(f"PDF V2 compilado com sucesso: {PDF_FILE} ({PDF_FILE.stat().st_size / 1024:.1f} KB)")
