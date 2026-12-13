@@ -278,6 +278,44 @@
     .prog-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .prog-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.2s ease; }
 
+    /* HERO EMOTIVO + PLAYER FLUTUANTE DE SONS DE ESTUDO (0 KB) */
+    .hero-banner {
+      position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 20px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      min-height: 330px; display: flex; align-items: center;
+      background: #141010 url('./hero_bombeiro.jpg') center right / cover no-repeat;
+    }
+    .hero-banner::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(95deg, rgba(12,14,19,0.96) 0%, rgba(12,14,19,0.82) 48%, rgba(12,14,19,0.22) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 30px 28px; max-width: 600px; }
+    .hero-emblem {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(12,14,19,0.72); border: 1px solid rgba(245,158,11,0.45);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; backdrop-filter: blur(6px);
+    }
+    .sound-dock {
+      position: fixed; bottom: 18px; right: 18px; z-index: 55;
+      background: rgba(17, 19, 26, 0.95); border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      backdrop-filter: blur(10px); width: 278px; overflow: hidden; transition: 0.2s ease;
+    }
+    .sound-dock.collapsed { width: auto; border-radius: 999px; }
+    .sound-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; cursor: pointer; user-select: none;
+    }
+    .sound-body { padding: 0 14px 14px; display: grid; gap: 10px; }
+    .sound-dock.collapsed .sound-body { display: none; }
+    .sound-motto {
+      font-size: 0.76rem; color: #fde68a; background: rgba(245,158,11,0.1);
+      border-left: 3px solid var(--gold); padding: 6px 8px; border-radius: 4px; line-height: 1.35;
+    }
+    .sound-row { display: flex; gap: 8px; align-items: center; }
+    .sound-row select { flex: 1; padding: 7px 9px; font-size: 0.82rem; }
+    .vol-range { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
     /* MODAL & TOAST */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
@@ -358,15 +396,24 @@
 
     <!-- 1. INÍCIO -->
     <section class="view active" id="view-inicio">
-      <div class="page-head">
-        <div>
-          <span class="pill pill-red" style="margin-bottom:10px;">🚒 Soldado CBM PE • 570 Vagas • Banca Instituto AOCP</span>
-          <h1>Seu painel completo de preparação para o CBM PE 2027.</h1>
-          <p>Use a barra lateral para navegar pelas 9 disciplinas do edital, revisar com mapas mentais e mnemônicos, treinar com questões comentadas, refazer provas anteriores e dominar a redação de 15 a 20 linhas.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="goView('questoes')">Resolver Questões Agora</button>
-          <button class="btn btn-gold" onclick="goView('kit')">Ver Kit Completo (PDF)</button>
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-emblem">
+            <!-- Emblema autoral inspirado nas cores de Pernambuco (sem copiar brasão oficial) -->
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 2L28 7V15.5C28 22.8 22.8 28.4 16 30C9.2 28.4 4 22.8 4 15.5V7L16 2Z" fill="#0f2b5b" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M6 19C10 15 22 15 26 19" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M8 22.5C11.5 19.5 20.5 19.5 24 22.5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="16,6 17.5,10.2 22,10.2 18.4,12.8 19.7,17 16,14.5 12.3,17 13.6,12.8 10,10.2 14.5,10.2" fill="#facc15"/>
+            </svg>
+            <span style="font-size:0.78rem;font-weight:800;color:#fde68a;letter-spacing:0.03em;">PERNAMBUCO • FOCO CBM PE 2027 • 570 VAGAS</span>
+          </div>
+          <h1 style="font-size:clamp(1.6rem,2.9vw,2.35rem);line-height:1.12;margin-bottom:10px;text-shadow:0 2px 14px rgba(0,0,0,0.65);">A próxima farda pode ser a sua. Comece hoje o treino que separa quem sonha de quem passa.</h1>
+          <p style="color:#e5e7eb;font-size:0.95rem;margin-bottom:18px;text-shadow:0 1px 8px rgba(0,0,0,0.7);">Portal completo de estudo para Soldado CBM PE (Instituto AOCP): 9 disciplinas, edital verticalizado com revisões 24h/7d/30d, mapas mentais, provas anteriores, redação e simulador do TAF.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="goView('edital')">✅ Abrir Edital 24h/7d/30d</button>
+            <button class="btn btn-gold" onclick="goView('kit')">📘 Ver Kit Completo (180q)</button>
+          </div>
         </div>
       </div>
 
@@ -704,6 +751,34 @@
         <button class="btn btn-primary" id="btnCopiarEmail">Copiar E-mail</button>
         <a class="btn btn-outline" href="mailto:contato.norteialab@gmail.com?subject=Quero%20o%20Kit%20Completo%20CBM%20PE%202027">Abrir App de E-mail</a>
         <button class="btn btn-outline" id="btnFecharCheckout">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYER FLUTUANTE DE SOM PARA ESTUDO + FRASE FIXA (0 KB - WEB AUDIO API) -->
+  <div class="sound-dock" id="soundDock">
+    <div class="sound-head" id="soundHead">
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:800;">
+        <span id="soundStatusDot">🎧</span>
+        <span id="soundTitleTxt">Som de Estudo</span>
+      </div>
+      <span id="soundToggleArrow" style="font-size:0.78rem;color:var(--muted);">▾</span>
+    </div>
+    <div class="sound-body">
+      <div class="sound-motto">🔥 <strong>Foco total:</strong> 1% melhor hoje já te coloca na frente de quem só adia.</div>
+      <div class="sound-row">
+        <select id="soundMode" aria-label="Escolher som de estudo">
+          <option value="rain">🌧️ Chuva Suave</option>
+          <option value="brown">🎧 Ruído Marrom (Foco TDAH)</option>
+          <option value="white">🤍 Ruído Branco Leve</option>
+          <option value="pad">🎹 Instrumental Calmo (Pad)</option>
+          <option value="fire">🔥 Lareira / Fogo Calmo</option>
+        </select>
+        <button class="btn btn-gold btn-sm" id="btnSoundPlay" style="min-width:68px;">▶ Tocar</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--muted);">
+        <span>Vol</span>
+        <input type="range" id="soundVol" class="vol-range" min="0" max="100" value="35" />
       </div>
     </div>
   </div>
@@ -1703,6 +1778,134 @@
         window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
       });
     }
+
+    /* MOTOR DE SOM PARA ESTUDO 100% GRÁTIS E 0 KB (WEB AUDIO API) */
+    let audioCtx = null;
+    let masterGain = null;
+    let activeNodes = [];
+    let isPlayingSound = false;
+    let padInterval = null;
+
+    function stopStudySound() {
+      activeNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (_) {} });
+      activeNodes = [];
+      if (padInterval) { clearInterval(padInterval); padInterval = null; }
+      isPlayingSound = false;
+      document.getElementById('btnSoundPlay').textContent = '▶ Tocar';
+      document.getElementById('soundStatusDot').textContent = '🎧';
+      document.getElementById('soundTitleTxt').textContent = 'Som de Estudo';
+    }
+
+    function createNoiseBuffer(ctx, type) {
+      const sr = ctx.sampleRate;
+      const len = sr * 3;
+      const buf = ctx.createBuffer(1, len, sr);
+      const data = buf.getChannelData(0);
+      let lastOut = 0;
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        if (type === 'white') {
+          data[i] = w * 0.35;
+        } else if (type === 'brown') {
+          lastOut = (lastOut + 0.02 * w) / 1.02;
+          data[i] = lastOut * 3.2;
+        } else {
+          // pink-like noise for rain/fire
+          b0 = 0.997 * b0 + w * 0.029;
+          b1 = 0.985 * b1 + w * 0.032;
+          b2 = 0.950 * b2 + w * 0.048;
+          data[i] = (b0 + b1 + b2 + w * 0.08) * 1.4;
+        }
+      }
+      return buf;
+    }
+
+    function startStudySound(mode) {
+      stopStudySound();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { showToast('Seu navegador não suporta áudio sintetizado.'); return; }
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      masterGain = audioCtx.createGain();
+      const vol = Number(document.getElementById('soundVol').value) / 100;
+      masterGain.gain.setValueAtTime(vol * 0.45, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+      activeNodes.push(masterGain);
+
+      if (mode === 'white' || mode === 'brown' || mode === 'rain' || mode === 'fire') {
+        const src = audioCtx.createBufferSource();
+        src.buffer = createNoiseBuffer(audioCtx, mode === 'rain' || mode === 'fire' ? 'pink' : mode);
+        src.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        if (mode === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 950; filter.Q.value = 0.55; }
+        else if (mode === 'fire') { filter.type = 'lowpass'; filter.frequency.value = 340; }
+        else if (mode === 'brown') { filter.type = 'lowpass'; filter.frequency.value = 420; }
+        else { filter.type = 'lowpass'; filter.frequency.value = 2600; }
+
+        src.connect(filter);
+        filter.connect(masterGain);
+        src.start();
+        activeNodes.push(src, filter);
+      } else if (mode === 'pad') {
+        // Acordes instrumentais quentes e lentos (Dm9 -> Cmaj7 -> Am7 -> Fmaj7)
+        const chords = [
+          [146.83, 220.00, 261.63, 329.63],
+          [130.81, 196.00, 246.94, 329.63],
+          [110.00, 164.81, 196.00, 261.63],
+          [174.61, 220.00, 261.63, 329.63]
+        ];
+        let step = 0;
+        const playChord = () => {
+          const freqs = chords[step % chords.length];
+          step++;
+          const now = audioCtx.currentTime;
+          freqs.forEach(f => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            const lpf = audioCtx.createBiquadFilter();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now);
+            lpf.type = 'lowpass';
+            lpf.frequency.setValueAtTime(680, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.08, now + 1.4);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 5.6);
+            osc.connect(lpf); lpf.connect(g); g.connect(masterGain);
+            osc.start(now); osc.stop(now + 5.8);
+            activeNodes.push(osc, g, lpf);
+          });
+        };
+        playChord();
+        padInterval = setInterval(playChord, 5200);
+      }
+
+      isPlayingSound = true;
+      document.getElementById('btnSoundPlay').textContent = '⏸ Pausar';
+      document.getElementById('soundStatusDot').textContent = '🔊';
+      const label = document.getElementById('soundMode').selectedOptions[0].textContent;
+      document.getElementById('soundTitleTxt').textContent = label;
+    }
+
+    document.getElementById('btnSoundPlay').addEventListener('click', () => {
+      if (isPlayingSound) stopStudySound();
+      else startStudySound(document.getElementById('soundMode').value);
+    });
+    document.getElementById('soundMode').addEventListener('change', (e) => {
+      if (isPlayingSound) startStudySound(e.target.value);
+    });
+    document.getElementById('soundVol').addEventListener('input', (e) => {
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime((Number(e.target.value) / 100) * 0.45, audioCtx.currentTime);
+      }
+    });
+    document.getElementById('soundHead').addEventListener('click', () => {
+      const dock = document.getElementById('soundDock');
+      dock.classList.toggle('collapsed');
+      document.getElementById('soundToggleArrow').textContent = dock.classList.contains('collapsed') ? '▴' : '▾';
+    });
 
     /* INIT */
     async function init() {
