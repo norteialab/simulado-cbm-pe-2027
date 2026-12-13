@@ -278,43 +278,54 @@
     .prog-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .prog-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.2s ease; }
 
-    /* HERO EMOTIVO + PLAYER FLUTUANTE DE SONS DE ESTUDO (0 KB) */
+    /* HERO EMOTIVO (PROPORÇÃO 16:9 REAL SEM CORTE) + PLAYER FLUTUANTE DE SONS DE ESTUDO (0 KB) */
     .hero-banner {
-      position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 20px;
+      border-radius: 18px; overflow: hidden; margin-bottom: 20px;
       border: 1px solid rgba(245, 158, 11, 0.35);
-      min-height: 330px; display: flex; align-items: center;
-      background: #141010 url('./hero_bombeiro.jpg') center right / cover no-repeat;
+      background: linear-gradient(125deg, #101219 0%, #1d1112 100%);
+      display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: stretch;
     }
-    .hero-banner::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(12,14,19,0.96) 0%, rgba(12,14,19,0.82) 48%, rgba(12,14,19,0.22) 100%);
+    .hero-content { padding: 28px 26px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-media {
+      position: relative; background: #0c0e13; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .hero-content { position: relative; z-index: 2; padding: 30px 28px; max-width: 600px; }
+    .hero-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; aspect-ratio: 16 / 9;
+    }
+    .hero-media::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, #161114 0%, transparent 18%);
+    }
     .hero-emblem {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(12,14,19,0.72); border: 1px solid rgba(245,158,11,0.45);
-      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; backdrop-filter: blur(6px);
+      display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+      background: rgba(12,14,19,0.75); border: 1px solid rgba(245,158,11,0.45);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
     }
     .sound-dock {
       position: fixed; bottom: 18px; right: 18px; z-index: 55;
-      background: rgba(17, 19, 26, 0.95); border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.55);
-      backdrop-filter: blur(10px); width: 278px; overflow: hidden; transition: 0.2s ease;
+      background: rgba(17, 19, 26, 0.97); border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px); width: 325px; max-width: calc(100vw - 24px); transition: 0.2s ease;
     }
     .sound-dock.collapsed { width: auto; border-radius: 999px; }
     .sound-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 14px; cursor: pointer; user-select: none;
+      padding: 11px 15px; cursor: pointer; user-select: none;
     }
-    .sound-body { padding: 0 14px 14px; display: grid; gap: 10px; }
+    .sound-body { padding: 0 15px 15px; display: grid; gap: 10px; }
     .sound-dock.collapsed .sound-body { display: none; }
     .sound-motto {
-      font-size: 0.76rem; color: #fde68a; background: rgba(245,158,11,0.1);
-      border-left: 3px solid var(--gold); padding: 6px 8px; border-radius: 4px; line-height: 1.35;
+      font-size: 0.8rem; color: #fde68a; background: rgba(245,158,11,0.12);
+      border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 6px;
+      line-height: 1.45; white-space: normal; word-wrap: break-word; overflow-wrap: break-word;
     }
     .sound-row { display: flex; gap: 8px; align-items: center; }
-    .sound-row select { flex: 1; padding: 7px 9px; font-size: 0.82rem; }
+    .sound-row select { flex: 1; min-width: 0; padding: 8px 9px; font-size: 0.82rem; }
     .vol-range { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    @media (max-width: 960px) {
+      .hero-banner { grid-template-columns: 1fr; }
+      .hero-media::after { background: linear-gradient(180deg, #161114 0%, transparent 18%); }
+    }
 
     /* MODAL & TOAST */
     .modal-bg {
@@ -414,6 +425,9 @@
             <button class="btn btn-primary" onclick="goView('edital')">✅ Abrir Edital 24h/7d/30d</button>
             <button class="btn btn-gold" onclick="goView('kit')">📘 Ver Kit Completo (180q)</button>
           </div>
+        </div>
+        <div class="hero-media">
+          <img src="./hero_bombeiro.jpg" alt="Bombeiro em traje de combate a incêndio apontando para frente com chamas ao fundo" />
         </div>
       </div>
 
