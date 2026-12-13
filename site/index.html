@@ -320,6 +320,7 @@
     <button class="nav-item" data-view="simulado">⏱️ Simulado 3 Blocos</button>
     <button class="nav-item" data-view="provas">📄 Provas Anteriores <span class="nav-badge">6</span></button>
     <button class="nav-item" data-view="redacao">✍️ Redação (15–20 linhas)</button>
+    <button class="nav-item" data-view="taf">🏃 Simulador TAF <span class="nav-badge">6</span></button>
     <button class="nav-item" data-view="flashcards">⚡ Flashcards Rápidos</button>
 
     <button class="nav-item cta-nav" data-view="kit">📘 Kit Completo (180 Questões)</button>
@@ -538,6 +539,44 @@
       </div>
     </section>
 
+    <!-- 7B. SIMULADOR TAF CBM PE -->
+    <section class="view" id="view-taf">
+      <div class="page-head">
+        <div>
+          <h1>Simulador & Checklist do TAF — Soldado CBM PE</h1>
+          <p>Insira suas marcas atuais nos 6 testes físicos (referência oficial Instituto AOCP — caráter eliminatório) e veja em quais provas você já está APTO ou precisa treinar.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label style="font-size:0.86rem;color:var(--muted);font-weight:700;">Modalidade:</label>
+          <select id="tafSexo">
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tafResumoBanner" class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+        <div>
+          <span class="pill pill-gold" style="margin-bottom:6px;">Diagnóstico Físico (Salvo no Navegador)</span>
+          <h3 id="tafStatusGeral">Preencha suas marcas abaixo para calcular seu resultado</h3>
+          <p id="tafDetalheGeral" style="color:var(--muted);font-size:0.86rem;">No CBM PE o TAF é eliminatório: é necessário atingir o índice mínimo em todos os 6 testes.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnLimparTaf">Limpar Marcas</button>
+      </div>
+
+      <div class="grid-2" id="tafGrid"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3 style="margin-bottom:8px;">Checklist Obrigatório para o Dia do TAF</h3>
+        <div style="display:grid;gap:6px;font-size:0.88rem;color:#d1d5db;">
+          <div>• <strong>Atestado médico específico (cardiológico com RQE):</strong> providenciar dentro do prazo exigido no edital (geralmente até 30 dias antes do teste).</div>
+          <div>• <strong>Traje de natação e tênis adequado:</strong> confirme no edital o modelo permitido para os 100 metros de natação e corrida de 2.400 metros.</div>
+          <div>• <strong>Execução técnica rigorosa:</strong> todos os testes são filmados pela banca; treine a extensão total na barra fixa e o padrão do abdominal remador.</div>
+        </div>
+        <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">Referência baseada no edital Soldado CBM PE (Instituto AOCP). Confira sempre eventuais atualizações de índices no edital vigente.</p>
+      </div>
+    </section>
+
     <!-- 8. FLASHCARDS -->
     <section class="view" id="view-flashcards">
       <div class="page-head">
@@ -722,37 +761,80 @@
       document.getElementById('btnSoErros').textContent = modoSoErros ? `Mostrar todas (${questoes.length})` : `Refazer só as que errei (${er})`;
     }
 
-    /* MAPA MENTAL CARD HELPER */
+    /* MAPA MENTAL CARD HELPER (3 abertos grátis + 6 com degustação e acesso completo no Kit PDF) */
+    const MAPAS_GRATIS = new Set(['Língua Portuguesa', 'Direito Constitucional', 'História de Pernambuco']);
+
     function buildMapaHTML(m) {
+      const aberto = MAPAS_GRATIS.has(m.disciplina);
+      if (aberto) {
+        return `
+          <div class="mm-container">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+              <div>
+                <span class="pill pill-red">${m.bloco} • ${m.peso_prova}</span>
+                <span class="pill pill-green" style="margin-left:6px;">Mapa Completo Grátis</span>
+                <h3 style="margin-top:6px;">${m.icone} ${m.titulo_mapa}</h3>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="abrirQuestoesDaDisciplina('${m.disciplina}')">Praticar Questões →</button>
+            </div>
+            <div class="mm-center-wrap">
+              <div class="mm-center" style="background:${m.cor || '#dc2626'};">${m.icone} ${m.centro}</div>
+            </div>
+            <div class="mm-branches">
+              ${m.ramos.map(r => `
+                <div class="mm-branch" style="border-top-color:${m.cor || '#f59e0b'}">
+                  <h4>${r.titulo}</h4>
+                  <ul>${r.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+                </div>
+              `).join('')}
+            </div>
+            <h4 style="margin-top:18px;color:#fcd34d;font-size:0.95rem;">😂 Mnemônicos para Não Esquecer na Prova</h4>
+            <div class="mnem-grid">
+              ${m.mnemonicos.map(mn => `
+                <div class="mnem-card">
+                  <div class="mnem-title">${mn.apelido}</div>
+                  <div class="mnem-frase">"${mn.frase}"</div>
+                  <div class="mnem-humor">${mn.explicacao_engracada}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Degustação elegante para os outros 6 mapas (mostra 1 ramo + 1 mnemônico grátis e o completo no Kit PDF)
+      const r0 = m.ramos[0];
+      const mn0 = m.mnemonicos[0];
       return `
         <div class="mm-container">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
             <div>
               <span class="pill pill-red">${m.bloco} • ${m.peso_prova}</span>
+              <span class="pill pill-gold" style="margin-left:6px;">Prévia • Mapa Completo no Kit PDF</span>
               <h3 style="margin-top:6px;">${m.icone} ${m.titulo_mapa}</h3>
             </div>
             <button class="btn btn-outline btn-sm" onclick="abrirQuestoesDaDisciplina('${m.disciplina}')">Praticar Questões →</button>
           </div>
-          <div class="mm-center-wrap">
-            <div class="mm-center" style="background:${m.cor || '#dc2626'};">${m.icone} ${m.centro}</div>
-          </div>
           <div class="mm-branches">
-            ${m.ramos.map(r => `
-              <div class="mm-branch" style="border-top-color:${m.cor || '#f59e0b'}">
-                <h4>${r.titulo}</h4>
-                <ul>${r.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+            <div class="mm-branch" style="border-top-color:${m.cor || '#f59e0b'}">
+              <h4>${r0.titulo} (Amostra aberta)</h4>
+              <ul>${r0.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+            </div>
+            <div class="mm-branch" style="border-top-color:#374151;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <h4>🔒 +${m.ramos.length - 1} ramos completos e +${m.mnemonicos.length - 1} mnemônicos</h4>
+                <p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Inclui: ${m.ramos.slice(1).map(x => x.titulo).join(' • ')}.</p>
               </div>
-            `).join('')}
+              <button class="btn btn-gold btn-sm" style="margin-top:12px;" onclick="goView('kit')">Desbloquear os 9 Mapas no Kit PDF →</button>
+            </div>
           </div>
-          <h4 style="margin-top:18px;color:#fcd34d;font-size:0.95rem;">😂 Mnemônicos para Não Esquecer na Prova</h4>
+          <h4 style="margin-top:16px;color:#fcd34d;font-size:0.92rem;">😂 1 Mnemônico Degustação</h4>
           <div class="mnem-grid">
-            ${m.mnemonicos.map(mn => `
-              <div class="mnem-card">
-                <div class="mnem-title">${mn.apelido}</div>
-                <div class="mnem-frase">"${mn.frase}"</div>
-                <div class="mnem-humor">${mn.explicacao_engracada}</div>
-              </div>
-            `).join('')}
+            <div class="mnem-card">
+              <div class="mnem-title">${mn0.apelido}</div>
+              <div class="mnem-frase">"${mn0.frase}"</div>
+              <div class="mnem-humor">${mn0.explicacao_engracada}</div>
+            </div>
           </div>
         </div>
       `;
@@ -1289,11 +1371,130 @@
       renderEdital();
     });
 
+    /* SIMULADOR TAF CBM PE (6 PROVAS OFICIAIS - SALVO EM LOCALSTORAGE) */
+    const TAF_KEY = 'cbmpe2027_taf_v1';
+    const TAF_PROVAS = {
+      M: [
+        { id: 'barra', nome: '1. Barra Fixa Dinâmica', metaTxt: 'Mínimo: 8 repetições', tipo: 'min', meta: 8, unidade: 'reps', ph: 'Ex.: 8' },
+        { id: 'abd', nome: '2. Abdominal Remador (1 min)', metaTxt: 'Mínimo: 45 repetições', tipo: 'min', meta: 45, unidade: 'reps', ph: 'Ex.: 48' },
+        { id: 'salto', nome: '3. Salto Horizontal Estático', metaTxt: 'Mínimo: 1,70 metro', tipo: 'min', meta: 1.70, unidade: 'm', ph: 'Ex.: 1.85', step: '0.01' },
+        { id: 'shuttle', nome: '4. Shuttle Run (Agilidade)', metaTxt: 'Máximo: 11,40 segundos', tipo: 'max', meta: 11.40, unidade: 's', ph: 'Ex.: 10.9', step: '0.01' },
+        { id: 'corrida', nome: '5. Corrida 2.400 metros', metaTxt: 'Máximo: 12 min 36 seg (12:36)', tipo: 'max_tempo', meta: 756, unidade: 'mm:ss', ph: 'Ex.: 12:10' },
+        { id: 'natacao', nome: '6. Natação 100 metros', metaTxt: 'Máximo: 1 min 50 seg (01:50)', tipo: 'max_tempo', meta: 110, unidade: 'mm:ss', ph: 'Ex.: 01:42' }
+      ],
+      F: [
+        { id: 'barra', nome: '1. Barra Fixa (Isometria)', metaTxt: 'Mínimo: 22 segundos', tipo: 'min', meta: 22, unidade: 's', ph: 'Ex.: 25' },
+        { id: 'abd', nome: '2. Abdominal Remador (1 min)', metaTxt: 'Mínimo: 40 repetições', tipo: 'min', meta: 40, unidade: 'reps', ph: 'Ex.: 42' },
+        { id: 'salto', nome: '3. Salto Horizontal Estático', metaTxt: 'Mínimo: 1,30 metro', tipo: 'min', meta: 1.30, unidade: 'm', ph: 'Ex.: 1.45', step: '0.01' },
+        { id: 'shuttle', nome: '4. Shuttle Run (Agilidade)', metaTxt: 'Máximo: 13,40 segundos', tipo: 'max', meta: 13.40, unidade: 's', ph: 'Ex.: 12.8', step: '0.01' },
+        { id: 'corrida', nome: '5. Corrida 2.400 metros', metaTxt: 'Máximo: 14 min 49 seg (14:49)', tipo: 'max_tempo', meta: 889, unidade: 'mm:ss', ph: 'Ex.: 14:20' },
+        { id: 'natacao', nome: '6. Natação 100 metros', metaTxt: 'Máximo: 2 min 00 seg (02:00)', tipo: 'max_tempo', meta: 120, unidade: 'mm:ss', ph: 'Ex.: 01:55' }
+      ]
+    };
+
+    let tafState = { sexo: 'M', valores: {} };
+    function carregarTaf() {
+      try { const r = localStorage.getItem(TAF_KEY); if (r) tafState = JSON.parse(r) || tafState; } catch (_) {}
+      document.getElementById('tafSexo').value = tafState.sexo || 'M';
+    }
+    function salvarTaf() {
+      try { localStorage.setItem(TAF_KEY, JSON.stringify(tafState)); } catch (_) {}
+    }
+    function parseTempoSeg(str) {
+      if (!str) return null;
+      const s = String(str).trim().replace(',', '.');
+      if (s.includes(':')) {
+        const [m, seg] = s.split(':').map(Number);
+        if (Number.isNaN(m) || Number.isNaN(seg)) return null;
+        return m * 60 + seg;
+      }
+      const v = Number(s);
+      return Number.isNaN(v) ? null : v * 60;
+    }
+
+    function avaliarProvaTaf(p, rawVal) {
+      if (rawVal === undefined || String(rawVal).trim() === '') return null;
+      if (p.tipo === 'max_tempo') {
+        const seg = parseTempoSeg(rawVal);
+        if (seg === null) return null;
+        return seg <= p.meta;
+      }
+      const num = Number(String(rawVal).replace(',', '.'));
+      if (Number.isNaN(num)) return null;
+      return p.tipo === 'min' ? num >= p.meta : num <= p.meta;
+    }
+
+    function renderTaf() {
+      const lista = TAF_PROVAS[tafState.sexo || 'M'];
+      const grid = document.getElementById('tafGrid');
+      let preenchidas = 0, aptas = 0;
+
+      grid.innerHTML = lista.map(p => {
+        const val = tafState.valores[p.id] || '';
+        const ok = avaliarProvaTaf(p, val);
+        if (ok !== null) { preenchidas++; if (ok) aptas++; }
+        const badge = ok === null
+          ? '<span class="pill">Aguardando marca</span>'
+          : (ok ? '<span class="pill pill-green">✅ APTO</span>' : '<span class="pill pill-red">❌ ABAIXO DO ÍNDICE</span>');
+        return `
+          <div class="card" style="margin-bottom:0;border-color:${ok === true ? 'rgba(34,197,94,0.45)' : (ok === false ? 'rgba(220,38,38,0.5)' : 'var(--border)')};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:0.94rem;">${p.nome}</strong>
+              ${badge}
+            </div>
+            <div style="font-size:0.82rem;color:var(--gold);margin-bottom:10px;font-weight:700;">${p.metaTxt}</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input type="text" class="taf-inp" data-pid="${p.id}" value="${val}" placeholder="${p.ph}" style="flex:1;" />
+              <span style="font-size:0.8rem;color:var(--muted);min-width:44px;">${p.unidade}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.taf-inp').forEach(inp => {
+        inp.addEventListener('change', () => {
+          tafState.valores[inp.dataset.pid] = inp.value;
+          salvarTaf();
+          renderTaf();
+        });
+      });
+
+      const h3 = document.getElementById('tafStatusGeral');
+      const det = document.getElementById('tafDetalheGeral');
+      if (preenchidas === 0) {
+        h3.textContent = 'Preencha suas marcas abaixo para calcular seu resultado';
+        h3.style.color = '#fff';
+        det.textContent = 'No CBM PE o TAF é eliminatório: é necessário atingir o índice mínimo em todos os 6 testes.';
+      } else if (preenchidas === 6 && aptas === 6) {
+        h3.textContent = '✅ APTO EM TODOS OS 6 TESTES DO TAF!';
+        h3.style.color = 'var(--green)';
+        det.textContent = 'Excelente! Mantenha a constância nos treinos e cuide da técnica exigida pela banca.';
+      } else {
+        h3.textContent = `Apto em ${aptas} de ${preenchidas} prova(s) informada(s)`;
+        h3.style.color = aptas === preenchidas ? 'var(--gold)' : '#fca5a5';
+        det.textContent = preenchidas < 6
+          ? `Faltam ${6 - preenchidas} prova(s) para preencher o diagnóstico completo.`
+          : `Priorize nos seus treinos os ${6 - aptas} teste(s) marcados em vermelho.`;
+      }
+    }
+
+    document.getElementById('tafSexo').addEventListener('change', (e) => {
+      tafState.sexo = e.target.value;
+      salvarTaf();
+      renderTaf();
+    });
+    document.getElementById('btnLimparTaf').addEventListener('click', () => {
+      tafState.valores = {};
+      salvarTaf();
+      renderTaf();
+    });
+
     /* INIT */
     async function init() {
       atualizarCountdown();
       carregarProgresso();
       carregarEdital();
+      carregarTaf();
       const [rQ, rM, rP, rR, rE] = await Promise.all([
         fetch('./questoes.json').then(r => r.json()),
         fetch('./mapas_mentais.json').then(r => r.json()),
@@ -1327,6 +1528,7 @@
 
       renderDisciplinasHub();
       renderEdital();
+      renderTaf();
       renderMapas();
       renderTreino();
       renderSimulado();
