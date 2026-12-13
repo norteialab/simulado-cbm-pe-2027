@@ -359,27 +359,30 @@
       padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
     }
     .sound-dock {
-      position: fixed; bottom: 14px; left: 12px; right: auto; z-index: 55;
-      background: rgba(17, 19, 26, 0.98); border: 1px solid rgba(245, 158, 11, 0.5);
+      position: fixed; bottom: 14px; left: 10px; right: auto; z-index: 55;
+      background: rgba(17, 19, 26, 0.98); border: 1px solid rgba(245, 158, 11, 0.55);
       border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.65);
-      backdrop-filter: blur(10px); width: 244px; max-width: calc(100vw - 24px); transition: 0.2s ease;
+      backdrop-filter: blur(10px); width: 248px; max-width: calc(100vw - 20px);
+      overflow: hidden; transition: 0.2s ease;
     }
-    .sidebar { padding-bottom: 165px; }
-    .sound-dock.collapsed { width: auto; border-radius: 999px; }
+    .sidebar { padding-bottom: 205px; }
+    .sound-dock.collapsed { width: auto; max-width: 248px; border-radius: 999px; }
     .sound-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 15px; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; cursor: pointer; user-select: none; min-width: 0;
     }
-    .sound-body { padding: 0 15px 15px; display: grid; gap: 10px; }
+    .sound-head-left { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 800; min-width: 0; flex: 1; }
+    #soundTitleTxt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+    .sound-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .sound-dock.collapsed .sound-body { display: none; }
     .sound-motto {
-      font-size: 0.8rem; color: #fde68a; background: rgba(245,158,11,0.12);
-      border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 6px;
-      line-height: 1.45; white-space: normal; word-wrap: break-word; overflow-wrap: break-word;
+      font-size: 0.74rem; color: #fde68a; background: rgba(245,158,11,0.12);
+      border-left: 3px solid var(--gold); padding: 7px 8px; border-radius: 6px;
+      line-height: 1.38; width: 100%; overflow-wrap: break-word; word-break: break-word;
     }
-    .sound-row { display: flex; gap: 8px; align-items: center; }
-    .sound-row select { flex: 1; min-width: 0; padding: 8px 9px; font-size: 0.82rem; }
-    .vol-range { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .sound-select-full { width: 100%; padding: 7px 8px; font-size: 0.78rem; max-width: 100%; }
+    .sound-row { display: flex; gap: 8px; align-items: center; width: 100%; }
+    .vol-range { flex: 1; min-width: 0; accent-color: var(--gold); cursor: pointer; }
     @media (max-width: 960px) {
       .hero-banner { grid-template-columns: 1fr; }
       .hero-media::after { background: linear-gradient(180deg, #161114 0%, transparent 18%); }
@@ -919,26 +922,24 @@
   <!-- PLAYER FLUTUANTE DE SOM PARA ESTUDO + FRASE FIXA (0 KB - WEB AUDIO API) -->
   <div class="sound-dock" id="soundDock">
     <div class="sound-head" id="soundHead">
-      <div style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:800;">
+      <div class="sound-head-left">
         <span id="soundStatusDot">🎧</span>
         <span id="soundTitleTxt">Som de Estudo</span>
       </div>
-      <span id="soundToggleArrow" style="font-size:0.78rem;color:var(--muted);">▾</span>
+      <span id="soundToggleArrow" style="font-size:0.78rem;color:var(--muted);flex-shrink:0;">▾</span>
     </div>
     <div class="sound-body">
-      <div class="sound-motto">🔥 <strong>Foco total:</strong> 1% melhor hoje já te coloca na frente de quem só adia.</div>
+      <div class="sound-motto">🔥 <strong>Foco total:</strong> 1% melhor hoje já te coloca na frente.</div>
+      <select id="soundMode" class="sound-select-full" aria-label="Escolher som de estudo">
+        <option value="rain">🌧️ Chuva Suave</option>
+        <option value="brown">🎧 Ruído Marrom (Foco)</option>
+        <option value="white">🤍 Ruído Branco Leve</option>
+        <option value="pad">🎹 Instrumental Calmo</option>
+        <option value="fire">🔥 Lareira / Fogo Calmo</option>
+      </select>
       <div class="sound-row">
-        <select id="soundMode" aria-label="Escolher som de estudo">
-          <option value="rain">🌧️ Chuva Suave</option>
-          <option value="brown">🎧 Ruído Marrom (Foco TDAH)</option>
-          <option value="white">🤍 Ruído Branco Leve</option>
-          <option value="pad">🎹 Instrumental Calmo (Pad)</option>
-          <option value="fire">🔥 Lareira / Fogo Calmo</option>
-        </select>
-        <button class="btn btn-gold btn-sm" id="btnSoundPlay" style="min-width:68px;">▶ Tocar</button>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--muted);">
-        <span>Vol</span>
+        <button class="btn btn-gold btn-sm" id="btnSoundPlay" style="padding:6px 10px;font-size:0.76rem;flex-shrink:0;">▶ Tocar</button>
+        <span style="font-size:0.72rem;color:var(--muted);">Vol</span>
         <input type="range" id="soundVol" class="vol-range" min="0" max="100" value="35" />
       </div>
     </div>
