@@ -123,8 +123,81 @@ def render_simulado_html(titulo: str, questoes: list[dict]) -> str:
     return "\n".join(partes)
 
 
+ILUST_DIR = OUT_DIR / "ilustracoes"
+ILUST_POR_DISCIPLINA = {
+    "Língua Portuguesa": "ilust_01_portugues.jpg",
+    "Matemática": "ilust_02_matematica.jpg",
+    "Informática": "ilust_03_informatica.jpg",
+    "Raciocínio Lógico": "ilust_04_rlm.jpg",
+    "Física": "ilust_05_fisica.jpg",
+    "Biologia": "ilust_06_biologia.jpg",
+    "Direito Constitucional": "ilust_07_constitucional.jpg",
+    "Atualidades": "ilust_08_atualidades.jpg",
+}
+
+SVG_HISTORIA_PE = """
+<svg viewBox="0 0 880 440" width="100%" style="display:block;border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyPE" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="65%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="seaPE" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="440" fill="url(#skyPE)"/>
+  <circle cx="720" cy="95" r="52" fill="#facc15"/>
+  <circle cx="720" cy="95" r="66" fill="#fde047" opacity="0.35"/>
+  <rect y="290" width="880" height="150" fill="url(#seaPE)"/>
+  <path d="M0 320 Q120 305 240 320 T480 320 T720 320 T880 320 L880 440 L0 440 Z" fill="#0369a1" opacity="0.35"/>
+  <!-- Ladeira verde de Olinda -->
+  <path d="M0 240 Q180 185 380 265 L430 330 L0 330 Z" fill="#16a34a"/>
+  <path d="M0 275 Q170 225 360 295 L410 345 L0 345 Z" fill="#22c55e"/>
+  <!-- Casario colonial colorido de Olinda -->
+  <rect x="40" y="190" width="66" height="82" rx="4" fill="#ef4444"/>
+  <polygon points="34,192 73,156 112,192" fill="#991b1b"/>
+  <rect x="54" y="210" width="14" height="22" rx="2" fill="#fef3c7"/>
+  <rect x="78" y="210" width="14" height="22" rx="2" fill="#fef3c7"/>
+  <rect x="112" y="175" width="72" height="96" rx="4" fill="#f59e0b"/>
+  <polygon points="106,177 148,140 190,177" fill="#b45309"/>
+  <rect x="128" y="198" width="14" height="24" rx="2" fill="#fff"/>
+  <rect x="154" y="198" width="14" height="24" rx="2" fill="#fff"/>
+  <rect x="190" y="200" width="68" height="78" rx="4" fill="#3b82f6"/>
+  <polygon points="184,202 224,168 264,202" fill="#1d4ed8"/>
+  <rect x="206" y="220" width="14" height="22" rx="2" fill="#fef3c7"/>
+  <rect x="230" y="220" width="14" height="22" rx="2" fill="#fef3c7"/>
+  <rect x="264" y="215" width="64" height="72" rx="4" fill="#ec4899"/>
+  <polygon points="258,217 296,184 334,217" fill="#be185d"/>
+  <rect x="280" y="234" width="13" height="20" rx="2" fill="#fff"/>
+  <rect x="302" y="234" width="13" height="20" rx="2" fill="#fff"/>
+  <!-- Veleiro colonial no Porto do Recife -->
+  <path d="M520 330 L645 330 L625 362 L540 362 Z" fill="#78350f"/>
+  <rect x="578" y="228" width="7" height="104" fill="#451a03"/>
+  <path d="M585 235 Q640 270 585 318 Z" fill="#fffbeb"/>
+  <path d="M578 248 Q535 280 578 315 Z" fill="#fef3c7"/>
+  <!-- Sombrinha de Frevo vibrante flutuando -->
+  <g transform="translate(465,120) rotate(-14)">
+    <line x1="0" y1="0" x2="0" y2="110" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-85 10 Q-42 -58 0 -58 L0 10 Z" fill="#ef4444"/>
+    <path d="M0 -58 Q42 -58 85 10 L0 10 Z" fill="#2563eb"/>
+    <path d="M-45 10 Q-22 -55 0 -58 L-5 10 Z" fill="#facc15"/>
+    <path d="M0 -58 Q22 -55 45 10 L5 10 Z" fill="#22c55e"/>
+    <circle cx="0" cy="-60" r="6" fill="#f59e0b"/>
+  </g>
+</svg>
+"""
+
+
 def render_mapas_html(mapas: list[dict]) -> str:
     partes = []
+    postit_palettes = [
+        ("#fffbeb", "#f59e0b", "#b45309"),
+        ("#eff6ff", "#3b82f6", "#1d4ed8"),
+        ("#f0fdf4", "#22c55e", "#15803d"),
+    ]
     for idx, m in enumerate(mapas, 1):
         cor = m.get("cor") or "#b91c1c"
         mais_cai = "".join(
@@ -138,14 +211,8 @@ def render_mapas_html(mapas: list[dict]) -> str:
             + '</ul></div>'
             for r in m["ramos"]
         )
-        mnem_html = "".join(
-            f'<div class="mm-mnem">'
-            f'<div class="mm-mnem-title">😂 {esc(mn["apelido"])}</div>'
-            f'<div class="mm-mnem-frase">"{esc(mn["frase"])}"</div>'
-            f'<div class="mm-mnem-exp">{esc(mn["explicacao_engracada"])}</div>'
-            f'</div>'
-            for mn in m["mnemonicos"]
-        )
+
+        # PÁGINA A: MAPA MENTAL COLORIDO + O QUE A BANCA MAIS COBRA
         partes.append(
             f'<section class="page-break">'
             f'<div class="mm-banner" style="background:{esc(cor)};">'
@@ -155,7 +222,41 @@ def render_mapas_html(mapas: list[dict]) -> str:
             f'<div class="cai-box"><div class="cai-lbl">🎯 O que a banca Instituto AOCP mais cobra nesta disciplina:</div><div class="cai-list">{mais_cai}</div></div>'
             f'<div class="mm-center-wrap"><div class="mm-center-node" style="background:{esc(cor)};">{esc(m.get("icone",""))} {esc(m["centro"])}</div></div>'
             f'<div class="mm-grid">{ramos_html}</div>'
-            f'<div class="mm-mnem-wrap"><div class="mm-mnem-lbl">🔥 Mnemônicos Engraçados para Não Esquecer na Hora da Prova</div>{mnem_html}</div>'
+            f'<div class="map-tip" style="border-left-color:{esc(cor)};">'
+            f'<strong>📌 Como revisar esta folha:</strong> leia os 4 ramos em voz alta (2 minutos), tampe os itens e tente puxar os conceitos de cabeça. Na página seguinte está sua <strong>Folha A4 Ilustrada de Mnemônicos Engraçados</strong>!'
+            f'</div>'
+            f'</section>'
+        )
+
+        # PÁGINA B: FOLHA A4 PÔSTER ILUSTRADA DE MNEMÔNICOS ENGRAÇADOS
+        ilust_nome = ILUST_POR_DISCIPLINA.get(m["disciplina"])
+        if ilust_nome and (ILUST_DIR / ilust_nome).exists():
+            ilust_html = f'<img class="poster-img" src="{(ILUST_DIR / ilust_nome).as_uri()}" alt="{esc(m["disciplina"])}" />'
+        else:
+            ilust_html = SVG_HISTORIA_PE
+
+        mnem_cards = []
+        for mi, mn in enumerate(m["mnemonicos"]):
+            bg_c, bd_c, tit_c = postit_palettes[mi % len(postit_palettes)]
+            mnem_cards.append(
+                f'<div class="poster-card" style="background:{bg_c};border:2px solid {bd_c};">'
+                f'<div class="poster-card-title" style="color:{tit_c};">😂 {esc(mn["apelido"])}</div>'
+                f'<div class="poster-card-frase">"{esc(mn["frase"])}"</div>'
+                f'<div class="poster-card-exp">{esc(mn["explicacao_engracada"])}</div>'
+                f'</div>'
+            )
+
+        partes.append(
+            f'<section class="page-break">'
+            f'<div class="poster-frame" style="border-color:{esc(cor)};">'
+            f'<div class="poster-head" style="background:{esc(cor)};">'
+            f'<span>FOLHA A4 DE MEMORIZAÇÃO VISUAL • {esc(m["disciplina"]).upper()}</span>'
+            f'<h3>😂 Mnemônicos Engraçados para Nunca Mais Esquecer</h3>'
+            f'</div>'
+            f'<div class="poster-img-wrap">{ilust_html}</div>'
+            f'<div class="poster-cards">{"".join(mnem_cards)}</div>'
+            f'<div class="poster-foot">✂️ <strong>Dica de estudo:</strong> imprima esta folha A4 colorida e cole perto da sua mesa de estudos para revisar os macetes em 30 segundos!</div>'
+            f'</div>'
             f'</section>'
         )
     return "\n".join(partes)
@@ -275,6 +376,19 @@ def compilar() -> None:
     .mm-mnem-title {{ font-weight: 800; font-size: 8.8pt; color: #b45309; margin-bottom: 2px; }}
     .mm-mnem-frase {{ font-weight: 700; font-size: 8.5pt; color: #1c1917; margin-bottom: 2px; }}
     .mm-mnem-exp {{ font-size: 8.2pt; color: #57534e; }}
+    .map-tip {{ background: #f5f5f4; border-left: 4px solid #b91c1c; border-radius: 6px; padding: 10px 12px; font-size: 8.8pt; color: #44403c; margin-top: 10px; }}
+    .poster-frame {{ border: 2.5px dashed #b91c1c; border-radius: 12px; overflow: hidden; background: #ffffff; }}
+    .poster-head {{ color: #fff; padding: 10px 16px; }}
+    .poster-head span {{ font-size: 7.6pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.92; }}
+    .poster-head h3 {{ margin: 2px 0 0; font-size: 13pt; color: #fff; }}
+    .poster-img-wrap {{ padding: 12px 14px 6px; text-align: center; background: #fafaf9; }}
+    .poster-img {{ width: 100%; max-height: 78mm; object-fit: cover; border-radius: 10px; border: 1px solid #e7e5e4; display: block; }}
+    .poster-cards {{ padding: 10px 14px; display: grid; gap: 9px; }}
+    .poster-card {{ border-radius: 9px; padding: 10px 13px; }}
+    .poster-card-title {{ font-weight: 900; font-size: 10pt; margin-bottom: 3px; }}
+    .poster-card-frase {{ font-weight: 700; font-size: 9.2pt; color: #11131a; margin-bottom: 3px; }}
+    .poster-card-exp {{ font-size: 8.6pt; color: #44403c; line-height: 1.42; }}
+    .poster-foot {{ background: #fef3c7; border-top: 1.5px solid #fcd34d; padding: 8px 14px; font-size: 8.2pt; color: #78350f; text-align: center; }}
     .toc-box {{ border: 1.5px solid #d6d3d1; border-radius: 10px; padding: 18px 22px; background: #fafaf9; }}
     .toc-item {{ display: flex; justify-content: space-between; border-bottom: 1px dashed #d6d3d1; padding: 9px 0; font-size: 10pt; }}
     .toc-item:last-child {{ border-bottom: none; }}
