@@ -1,0 +1,98 @@
+{
+  "afiliados_config": {
+    "amazon_tag": "",
+    "ml_tracking": "",
+    "shopee_aff_id": ""
+  },
+  "destaques_lateral": [
+    {
+      "id": "dest_relogio",
+      "nome": "Relógio Digital Tático Preto (à prova d'água)",
+      "tag": "TAF & Curso",
+      "busca": "relogio digital tatico preto a prova dagua cronometro",
+      "url_ml": "",
+      "url_amazon": "",
+      "url_shopee": ""
+    },
+    {
+      "id": "dest_oculos",
+      "nome": "Óculos + Touca de Natação Silicone (100m TAF)",
+      "tag": "Natação TAF",
+      "busca": "kit oculos natacao antiembaçante touca silicone preto",
+      "url_ml": "",
+      "url_amazon": "",
+      "url_shopee": ""
+    },
+    {
+      "id": "dest_lanterna",
+      "nome": "Lanterna Tática LED Compacta Recarregável",
+      "tag": "Enxoval Campo",
+      "busca": "lanterna tatica led compacta recarregavel preta",
+      "url_ml": "",
+      "url_amazon": "",
+      "url_shopee": ""
+    },
+    {
+      "id": "dest_estudo",
+      "nome": "Kit Caneta Preta Transparente + Marca-Texto",
+      "tag": "Prova AOCP",
+      "busca": "kit caneta esferografica preta transparente marca texto pastel",
+      "url_ml": "",
+      "url_amazon": "",
+      "url_shopee": ""
+    }
+  ],
+  "categorias": [
+    {
+      "nome": "1. Preparação para o TAF (Uso Imediato)",
+      "icone": "🏃",
+      "itens": [
+        { "id": "enx_tenis", "nome": "Tênis de Corrida Preto/Discreto (amortecimento 2.400m)", "qtd_padrao": 1, "obs": "Amacie antes do TAF para evitar bolhas.", "busca": "tenis corrida amortecimento masculino feminino preto", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_oculos", "nome": "Óculos de Natação Antiembaçante (Preto/Fumê)", "qtd_padrao": 1, "obs": "Essencial para os 100m do TAF e salvamento aquático.", "busca": "oculos natacao antiembaçante preto fume", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_touca", "nome": "Touca de Natação Silicone (Preta)", "qtd_padrao": 1, "obs": "Reduz arrasto na piscina e protege o cabelo.", "busca": "touca natacao silicone preta", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_relogio", "nome": "Relógio Digital Preto à Prova d'Água com Cronômetro", "qtd_padrao": 1, "obs": "Modelo discreto estilo G-Shock/Casio (evite smartwatches chamativos).", "busca": "relogio digital esportivo preto a prova dagua cronometro", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_barra", "nome": "Luva / Grip de Proteção para Treino de Barra Fixa", "qtd_padrao": 1, "obs": "Para treinar barra dinâmica ou isometria sem rasgar as mãos.", "busca": "grip luva treino barra fixa crossfit", "url_ml": "", "url_amazon": "", "url_shopee": "" }
+      ]
+    },
+    {
+      "nome": "2. Equipamentos Táticos & Instrução de Campo",
+      "icone": "🎒",
+      "itens": [
+        { "id": "enx_mochila", "nome": "Mochila Tática Preta Resistente (30L a 45L)", "qtd_padrao": 1, "obs": "Impermeável e reforçada para rotina do curso.", "busca": "mochila tatica militar preta impermeavel 40l", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_lanterna", "nome": "Lanterna Tática LED Compacta Preta", "qtd_padrao": 1, "obs": "Recarregável USB ou pilha, uso noturno e vistorias.", "busca": "lanterna tatica led compacta preta recarregavel", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_canivete", "nome": "Canivete / Alicate Multifuncional Tático", "qtd_padrao": 1, "obs": "Útil para instruções de campo e reparos rápidos.", "busca": "alicate multifuncional canivete tatico inox", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_cantil", "nome": "Cantil Tático com Caneco ou Garrafa Térmica Preta", "qtd_padrao": 1, "obs": "Hidratação constante durante TFM e instruções.", "busca": "cantil tatico militar com caneco aluminio preto", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_paracord", "nome": "Corda Paracord 550 Preta (para treino de nós)", "qtd_padrao": 1, "obs": "Ideal para praticar nós e amarrações operacionais.", "busca": "corda paracord 550 preto 15 metros", "url_ml": "", "url_amazon": "", "url_shopee": "" }
+      ]
+    },
+    {
+      "nome": "3. Coturno, Manutenção & Revista de Armário",
+      "icone": "🥾",
+      "itens": [
+        { "id": "enx_engraxe", "nome": "Kit Engraxe (Graxa Preta Pasta + Escova + Flanela)", "qtd_padrao": 1, "obs": "Obrigatório para manter o coturno no padrão de revista.", "busca": "kit engraxe coturno graxa preta escova flanela", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_meias", "nome": "Meias Esportivas / Cano Alto Reforçadas (evita bolhas)", "qtd_padrao": 6, "obs": "Leve sobressalentes para marchas e TFM diário.", "busca": "kit meias cano alto reforçadas algodao preta", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_costura", "nome": "Kit Costura Portátil (Linhas Preta/Branca/Vermelha + Agulhas)", "qtd_padrao": 1, "obs": "Reparos de emergência em botões e costuras.", "busca": "kit costura portatil viagem linhas agulhas tesoura", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_organizador", "nome": "Organizadores Transparentes com Zíper / Nécessaire", "qtd_padrao": 3, "obs": "Padrão de organização de armário e mochila.", "busca": "kit organizador mala transparente ziper necessaire", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_cabides", "nome": "Cabides Pretos Padronizados Reforçados", "qtd_padrao": 10, "obs": "Padronização de armário no alojamento.", "busca": "kit 10 cabides pretos reforçados plastico", "url_ml": "", "url_amazon": "", "url_shopee": "" }
+      ]
+    },
+    {
+      "nome": "4. Alojamento, Cama & Higiene Pessoal",
+      "icone": "🛏️",
+      "itens": [
+        { "id": "enx_lencol", "nome": "Jogo de Lençol Branco Solteiro + Colcha Branca Piquet", "qtd_padrao": 2, "obs": "Confirme a especificação final no edital de matrícula.", "busca": "jogo lencol branco solteiro colcha piquet branca", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_toalha", "nome": "Toalha de Banho Secagem Rápida / Microfibra", "qtd_padrao": 2, "obs": "Seca rápido entre as instruções de natação e TFM.", "busca": "toalha microfibra secagem rapida natacao grande", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_psocorros", "nome": "Kit Primeiros Socorros Pessoal + Talco Antisséptico", "qtd_padrao": 1, "obs": "Esparadrapo, gaze, curativos e cuidado com os pés.", "busca": "kit primeiros socorros portatil estojo talco antiseptico", "url_ml": "", "url_amazon": "", "url_shopee": "" }
+      ]
+    },
+    {
+      "nome": "5. Reta Final de Estudos & Dia da Prova",
+      "icone": "📚",
+      "itens": [
+        { "id": "enx_caderneta", "nome": "Caderneta Tática de Bolso + Canetas Pretas Transparentes", "qtd_padrao": 1, "obs": "Caneta esferográfica transparente exigida pela banca AOCP.", "busca": "caderneta bolso impermeavel caneta preta transparente", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_marcatexto", "nome": "Kit Marca-Texto + Post-its para Revisões 24h/7d/30d", "qtd_padrao": 1, "obs": "Organize os pontos que mais caem em mapas e resumos.", "busca": "kit marca texto post it bloco adesivo estudos", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "enx_protetor", "nome": "Protetor Auricular de Silicone / Espuma para Foco", "qtd_padrao": 1, "obs": "Bloqueia barulho externo durante simulados em casa.", "busca": "protetor auricular espuma silicone foco estudo", "url_ml": "", "url_amazon": "", "url_shopee": "" }
+      ]
+    }
+  ]
+}

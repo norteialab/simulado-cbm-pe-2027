@@ -90,10 +90,54 @@
     }
     .overlay.open { display: block; }
 
-    /* MAIN */
+    /* MAIN + RIGHT RAIL (3 COLUNAS CLEAN EM DESKTOP, EMPILHADO EM TELAS MENORES) */
     .main {
-      margin-left: 268px; flex: 1; padding: 28px 34px 48px; max-width: 1220px; width: 100%;
+      margin-left: 268px; margin-right: 296px; flex: 1; padding: 26px 28px 48px; max-width: 1120px; width: 100%; min-width: 0;
     }
+    .right-rail {
+      width: 282px; position: fixed; top: 0; right: 0; bottom: 0;
+      background: var(--sidebar); border-left: 1px solid var(--border);
+      padding: 18px 14px 28px; overflow-y: auto; z-index: 30;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .rail-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 14px;
+    }
+    .rail-title { font-size: 0.88rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .rank-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 8px; font-size: 0.8rem; margin-bottom: 5px;
+      background: var(--surface-2); border: 1px solid transparent;
+    }
+    .rank-row.me {
+      background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.65); color: #fff; font-weight: 800;
+    }
+    .pts-legend { font-size: 0.7rem; color: var(--muted); line-height: 1.4; margin-top: 8px; background: var(--bg); padding: 7px 9px; border-radius: 8px; }
+    .deal-item {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    }
+    .deal-item:last-child { margin-bottom: 0; }
+    .aff-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+    .aff-btn {
+      font-size: 0.72rem; font-weight: 800; padding: 4px 8px; border-radius: 6px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: 0.14s;
+    }
+    .aff-ml { background: #ffe600; color: #1c1917; }
+    .aff-amz { background: #ff9900; color: #11131a; }
+    .aff-shp { background: #ee4d2d; color: #fff; }
+    .aff-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .enx-row {
+      padding: 13px 16px; border-bottom: 1px solid var(--border); display: grid; gap: 8px;
+    }
+    .enx-row:last-child { border-bottom: none; }
+    .enx-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .status-pill {
+      padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 800;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); cursor: pointer;
+    }
+    .status-pill.tenho { background: var(--green-soft); border-color: rgba(34,197,94,0.5); color: #86efac; }
+    .status-pill.comprar { background: var(--red-soft); border-color: rgba(220,38,38,0.5); color: #fca5a5; }
     .view { display: none; animation: fadeIn 0.16s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -302,11 +346,12 @@
       padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
     }
     .sound-dock {
-      position: fixed; bottom: 18px; right: 18px; z-index: 55;
-      background: rgba(17, 19, 26, 0.97); border: 1px solid rgba(245, 158, 11, 0.5);
-      border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
-      backdrop-filter: blur(10px); width: 325px; max-width: calc(100vw - 24px); transition: 0.2s ease;
+      position: fixed; bottom: 14px; left: 12px; right: auto; z-index: 55;
+      background: rgba(17, 19, 26, 0.98); border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+      backdrop-filter: blur(10px); width: 244px; max-width: calc(100vw - 24px); transition: 0.2s ease;
     }
+    .sidebar { padding-bottom: 165px; }
     .sound-dock.collapsed { width: auto; border-radius: 999px; }
     .sound-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -347,11 +392,20 @@
       font-size: 0.78rem; color: #6b7280;
     }
 
+    @media (max-width: 1280px) {
+      .main { margin-right: 0; }
+      .right-rail {
+        position: static; width: auto; border-left: none; border-top: 1px solid var(--border);
+        margin-left: 268px; padding: 20px 28px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      }
+      body { flex-direction: column; }
+    }
     @media (max-width: 960px) {
       .mobile-bar { display: flex; }
-      .sidebar { transform: translateX(-100%); }
+      .sidebar { transform: translateX(-100%); padding-bottom: 24px; }
       .sidebar.open { transform: translateX(0); }
-      .main { margin-left: 0; padding: 76px 16px 36px; }
+      .main { margin-left: 0; margin-right: 0; padding: 76px 16px 24px; }
+      .right-rail { margin-left: 0; grid-template-columns: 1fr; padding: 16px 16px 90px; }
       .offer-hero { grid-template-columns: 1fr; }
     }
   </style>
@@ -387,6 +441,7 @@
     <button class="nav-item" data-view="provas">📄 Provas Anteriores <span class="nav-badge">6</span></button>
     <button class="nav-item" data-view="redacao">✍️ Redação (15–20 linhas)</button>
     <button class="nav-item" data-view="taf">🏃 Simulador TAF <span class="nav-badge">6</span></button>
+    <button class="nav-item" data-view="enxoval">🎒 Enxoval Tático <span class="nav-badge" id="badgeEnxoval">21</span></button>
     <button class="nav-item" data-view="flashcards">⚡ Flashcards Rápidos</button>
 
     <button class="nav-item cta-nav" data-view="kit">📘 Kit Completo (180 Questões)</button>
@@ -674,6 +729,48 @@
       </div>
     </section>
 
+    <!-- 7C. ENXOVAL TÁTICO & TAF (COM LINKS ML / AMAZON / SHOPEE) -->
+    <section class="view" id="view-enxoval">
+      <div class="page-head">
+        <div>
+          <h1>Enxoval Tático — Preparação TAF & Curso de Formação</h1>
+          <p>Organize o que você <strong>já tem</strong>, o que <strong>precisa comprar</strong> e as <strong>quantidades</strong>. Itens universais usados em cursos de formação de Bombeiros Militares (aguarde o edital oficial de matrícula do CBM PE antes de comprar fardas específicas do estado).</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="filtroEnxStatus">
+            <option value="">Todos os itens</option>
+            <option value="comprar">Só o que preciso comprar</option>
+            <option value="tenho">Só o que já tenho</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="btnShareEnxoval">📤 Compartilhar Lista</button>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="stat-card">
+          <div class="stat-lbl">Itens que Já Tenho</div>
+          <div class="stat-val" style="color:var(--green)" id="enxTenho">0</div>
+          <div class="stat-sub" id="enxPct">0% do enxoval pronto</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Preciso Comprar</div>
+          <div class="stat-val" style="color:#fca5a5" id="enxComprar">0</div>
+          <div class="stat-sub">itens marcados para compra</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Total na Lista</div>
+          <div class="stat-val" id="enxTotal">21</div>
+          <div class="stat-sub">salvo no seu navegador</div>
+        </div>
+      </div>
+
+      <div id="listaEnxoval"></div>
+
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;">
+        <strong>Transparência:</strong> Links de indicação (Mercado Livre, Amazon e Shopee) — ao comprar pelos links desta página você não paga nada a mais e apoia a manutenção gratuita do portal.
+      </p>
+    </section>
+
     <!-- 8. FLASHCARDS -->
     <section class="view" id="view-flashcards">
       <div class="page-head">
@@ -753,6 +850,43 @@
     </footer>
   </main>
 
+  <!-- PAINEL LATERAL DIREITO: RANKING GAMIFICADO + OFERTAS AFILIADAS -->
+  <aside class="right-rail" id="rightRail">
+    <div class="rail-card">
+      <div class="rail-title">
+        <span>🏆 Ranking de Estudos</span>
+        <span class="pill pill-gold" id="rankMeusPts">0 pts</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;margin-bottom:6px;">
+        <span id="rankPatente" style="font-weight:800;color:#86efac;">Patente: Recruta</span>
+        <span id="rankProxNivel" style="color:var(--muted);">Próx.: 150 pts</span>
+      </div>
+      <div class="prog-track" style="margin-bottom:10px;"><div class="prog-fill" id="rankBar" style="width:0%;background:var(--gold);"></div></div>
+
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input type="text" id="inpApelidoRank" placeholder="Seu apelido no ranking..." maxlength="18" style="flex:1;min-width:0;padding:6px 8px;font-size:0.78rem;" />
+        <button class="btn btn-gold btn-sm" id="btnSalvarApelido" style="padding:6px 10px;font-size:0.74rem;">OK</button>
+      </div>
+
+      <div id="listaRanking"></div>
+
+      <div class="pts-legend">
+        <strong>Como pontuar:</strong> Estudado <b>+20</b> · Repetir <b>+10</b> · Rev 24h <b>+15</b> · 7d <b>+25</b> · 30d <b>+40</b> · Questão certa <b>+5</b> · TAF apto <b>+30</b>
+      </div>
+    </div>
+
+    <div class="rail-card">
+      <div class="rail-title">
+        <span>🛒 Ofertas p/ Concurseiro</span>
+        <button class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:0.7rem;" onclick="goView('enxoval')">Ver Enxoval</button>
+      </div>
+      <div id="listaOfertasDireita"></div>
+      <div style="font-size:0.68rem;color:var(--muted);margin-top:8px;line-height:1.35;">
+        Links de indicação (ML, Amazon e Shopee): você não paga nada a mais e ajuda a manter o portal grátis.
+      </div>
+    </div>
+  </aside>
+
   <!-- MODAL CHECKOUT / ATENDIMENTO -->
   <div class="modal-bg" id="modalCheckout">
     <div class="modal">
@@ -803,15 +937,24 @@
     // Link oficial do checkout Kiwify (Kit Completo R$ 47)
     const LINK_KIWIFY = 'https://pay.kiwify.com.br/QK5oruR';
     const EMAIL_SUPORTE = 'contato.norteialab@gmail.com';
+    // Opcional (grátis): cole URL e Anon Key do Supabase para sincronizar o ranking global entre todos os visitantes
+    const SUPABASE_URL = '';
+    const SUPABASE_ANON_KEY = '';
     const STORAGE_KEY = 'cbmpe2027_progresso_v2';
     const EDITAL_KEY = 'cbmpe2027_edital_rev_v1';
+    const ENXOVAL_KEY = 'cbmpe2027_enxoval_v1';
+    const RANK_USER_KEY = 'cbmpe2027_rank_user_v1';
 
     let questoes = [];
     let mapas = [];
     let provasData = null;
     let redacoesData = null;
     let editalData = [];
+    let enxovalData = null;
     let editalState = {};
+    let enxovalState = {};
+    let rankUser = { id: '', nome: 'Você' };
+    let rankingRemoto = [];
     let soPendentesRev = false;
 
     let filtradas = [];
@@ -1084,6 +1227,7 @@
             respondidas[q.id] = Number(btn.dataset.i);
             salvarProgresso();
             renderTreino();
+            renderRanking(true);
           }
         });
       });
@@ -1579,6 +1723,7 @@
           editalState[tid] = st;
           salvarEdital();
           renderEdital();
+          renderRanking(true);
         });
       });
 
@@ -1604,6 +1749,7 @@
           editalState[tid] = st;
           salvarEdital();
           renderEdital();
+          renderRanking(true);
         });
       });
     }
@@ -1707,6 +1853,7 @@
           tafState.valores[inp.dataset.pid] = inp.value;
           salvarTaf();
           renderTaf();
+          renderRanking(true);
         });
       });
 
@@ -1921,19 +2068,273 @@
       document.getElementById('soundToggleArrow').textContent = dock.classList.contains('collapsed') ? '▴' : '▾';
     });
 
+    /* GAMIFICAÇÃO & RANKING DE ESTUDOS (REAL NO DISPOSITIVO + PRONTO PARA SUPABASE GLOBAL) */
+    const REFERENCIAS_RITMO = [
+      { nome: 'Lucas_PE (Ref.)', pts: 620, ref: true },
+      { nome: 'Marina_Recife (Ref.)', pts: 440, ref: true },
+      { nome: 'Rafael_TAF (Ref.)', pts: 280, ref: true },
+      { nome: 'Ana_Foco (Ref.)', pts: 140, ref: true },
+      { nome: 'Diego_QBMG (Ref.)', pts: 60, ref: true }
+    ];
+
+    function carregarRankUser() {
+      try {
+        const r = localStorage.getItem(RANK_USER_KEY);
+        if (r) rankUser = JSON.parse(r) || rankUser;
+      } catch (_) {}
+      if (!rankUser.id) {
+        rankUser.id = 'u_' + Math.random().toString(36).slice(2, 10);
+        try { localStorage.setItem(RANK_USER_KEY, JSON.stringify(rankUser)); } catch (_) {}
+      }
+      document.getElementById('inpApelidoRank').value = rankUser.nome === 'Você' ? '' : rankUser.nome;
+    }
+
+    function calcularPontosUsuario() {
+      let pts = 0;
+      Object.values(editalState).forEach(st => {
+        if (st.estudado) {
+          pts += 20;
+          const v = st.vezes || 1;
+          if (v > 1) pts += (v - 1) * 10;
+          if (st.r24) pts += 15;
+          if (st.r7) pts += 25;
+          if (st.r30) pts += 40;
+        }
+      });
+      questoes.forEach(q => {
+        if (respondidas[q.id] === q.correta) pts += 5;
+      });
+      if (provasData && provasData.questoes_estilo_anterior) {
+        provasData.questoes_estilo_anterior.forEach(q => {
+          if (respAnteriores[q.id] === q.correta) pts += 5;
+        });
+      }
+      const listaTaf = TAF_PROVAS[tafState.sexo || 'M'] || [];
+      listaTaf.forEach(p => {
+        if (avaliarProvaTaf(p, tafState.valores[p.id]) === true) pts += 30;
+      });
+      return pts;
+    }
+
+    function patenteInfo(pts) {
+      if (pts >= 1500) return { nome: 'Oficial Padrão ⭐', prox: 1500, base: 1500 };
+      if (pts >= 800) return { nome: 'Sargento de Elite 🔥', prox: 1500, base: 800 };
+      if (pts >= 400) return { nome: 'Cabo Tático 🛡️', prox: 800, base: 400 };
+      if (pts >= 150) return { nome: 'Soldado Aluno 🚒', prox: 400, base: 150 };
+      return { nome: 'Recruta 🔰', prox: 150, base: 0 };
+    }
+
+    async function sincronizarRankingSupabase(meusPts) {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/ranking_estudos`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({ user_id: rankUser.id, apelido: rankUser.nome || 'Candidato', pontos: meusPts })
+        });
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ranking_estudos?select=user_id,apelido,pontos&order=pontos.desc&limit=10`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        if (res.ok) {
+          rankingRemoto = await res.json();
+          renderRanking(false);
+        }
+      } catch (_) {}
+    }
+
+    function renderRanking(dispararSync = true) {
+      const pts = calcularPontosUsuario();
+      const pat = patenteInfo(pts);
+      document.getElementById('rankMeusPts').textContent = `${pts} pts`;
+      document.getElementById('rankPatente').textContent = pat.nome;
+      document.getElementById('rankProxNivel').textContent = pts >= 1500 ? 'Nível Máximo!' : `Próx.: ${pat.prox} pts`;
+      const pct = pts >= 1500 ? 100 : Math.min(100, Math.round(((pts - pat.base) / (pat.prox - pat.base)) * 100));
+      document.getElementById('rankBar').style.width = `${pct}%`;
+
+      let entradas = [];
+      if (rankingRemoto.length) {
+        entradas = rankingRemoto.map(r => ({ nome: r.apelido, pts: r.pontos, me: r.user_id === rankUser.id }));
+        if (!entradas.some(e => e.me)) entradas.push({ nome: rankUser.nome || 'Você', pts, me: true });
+      } else {
+        entradas = [
+          ...REFERENCIAS_RITMO.map(r => ({ nome: r.nome, pts: r.pts, me: false })),
+          { nome: `${rankUser.nome || 'Você'} (Você)`, pts, me: true }
+        ];
+      }
+      entradas.sort((a, b) => b.pts - a.pts);
+
+      const medalhas = ['🥇', '🥈', '🥉'];
+      document.getElementById('listaRanking').innerHTML = entradas.slice(0, 7).map((e, i) => `
+        <div class="rank-row ${e.me ? 'me' : ''}">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${medalhas[i] || (i + 1) + 'º'} ${e.nome}</span>
+          <span style="font-variant-numeric:tabular-nums;color:${e.me ? 'var(--gold)' : 'var(--muted)'};flex-shrink:0;">${e.pts} pts</span>
+        </div>
+      `).join('');
+
+      if (dispararSync) sincronizarRankingSupabase(pts);
+    }
+
+    document.getElementById('btnSalvarApelido').addEventListener('click', () => {
+      const val = document.getElementById('inpApelidoRank').value.trim();
+      rankUser.nome = val || 'Você';
+      try { localStorage.setItem(RANK_USER_KEY, JSON.stringify(rankUser)); } catch (_) {}
+      renderRanking(true);
+      showToast('Apelido atualizado no ranking!');
+    });
+
+    /* AFILIADOS (ML / AMAZON / SHOPEE) & ENXOVAL TÁTICO */
+    function carregarEnxoval() {
+      try {
+        const r = localStorage.getItem(ENXOVAL_KEY);
+        if (r) enxovalState = JSON.parse(r) || {};
+      } catch (_) {}
+    }
+    function salvarEnxoval() {
+      try { localStorage.setItem(ENXOVAL_KEY, JSON.stringify(enxovalState)); } catch (_) {}
+    }
+
+    function buildLinksAfiliado(item) {
+      const cfg = (enxovalData && enxovalData.afiliados_config) || {};
+      const q = encodeURIComponent(item.busca || item.nome);
+      const qDash = encodeURIComponent((item.busca || item.nome).replace(/\s+/g, '-'));
+      const ml = item.url_ml || `https://lista.mercadolivre.com.br/${qDash}`;
+      const amzBase = item.url_amazon || `https://www.amazon.com.br/s?k=${q}`;
+      const amz = cfg.amazon_tag && !amzBase.includes('tag=') ? `${amzBase}${amzBase.includes('?') ? '&' : '?'}tag=${encodeURIComponent(cfg.amazon_tag)}` : amzBase;
+      const shp = item.url_shopee || `https://shopee.com.br/search?keyword=${q}`;
+      return { ml, amz, shp };
+    }
+
+    function renderOfertasDireita() {
+      if (!enxovalData) return;
+      const el = document.getElementById('listaOfertasDireita');
+      el.innerHTML = (enxovalData.destaques_lateral || []).map(item => {
+        const links = buildLinksAfiliado(item);
+        return `
+          <div class="deal-item">
+            <div style="font-size:0.68rem;color:var(--gold);font-weight:800;text-transform:uppercase;">${item.tag}</div>
+            <div style="font-size:0.8rem;font-weight:700;color:#fff;margin-top:2px;line-height:1.3;">${item.nome}</div>
+            <div class="aff-btns">
+              <a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">ML</a>
+              <a class="aff-btn aff-amz" href="${links.amz}" target="_blank" rel="noopener sponsored">Amazon</a>
+              <a class="aff-btn aff-shp" href="${links.shp}" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEnxoval() {
+      if (!enxovalData) return;
+      const filtro = document.getElementById('filtroEnxStatus').value;
+      let total = 0, tenho = 0, comprar = 0;
+      const cats = enxovalData.categorias || [];
+
+      cats.forEach(c => c.itens.forEach(it => {
+        total++;
+        const st = enxovalState[it.id] || { status: 'comprar', qtd: it.qtd_padrao };
+        if (st.status === 'tenho') tenho++; else comprar++;
+      }));
+
+      document.getElementById('enxTotal').textContent = total;
+      document.getElementById('badgeEnxoval').textContent = total;
+      document.getElementById('enxTenho').textContent = tenho;
+      document.getElementById('enxComprar').textContent = comprar;
+      document.getElementById('enxPct').textContent = `${total ? Math.round((tenho / total) * 100) : 0}% do enxoval pronto`;
+
+      let htmlOut = '';
+      cats.forEach(cat => {
+        const rows = [];
+        cat.itens.forEach(it => {
+          const st = enxovalState[it.id] || { status: 'comprar', qtd: it.qtd_padrao };
+          if (filtro && st.status !== filtro) return;
+          const links = buildLinksAfiliado(it);
+          rows.push(`
+            <div class="enx-row">
+              <div class="enx-top">
+                <div>
+                  <div style="font-weight:700;font-size:0.92rem;">${it.nome}</div>
+                  <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${it.obs}</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <div class="vezes-ctrl" title="Quantidade necessária">
+                    <button type="button" class="vezes-btn enx-qtd" data-id="${it.id}" data-d="-1">−</button>
+                    <span>${st.qtd} un</span>
+                    <button type="button" class="vezes-btn enx-qtd" data-id="${it.id}" data-d="1">+</button>
+                  </div>
+                  <button type="button" class="status-pill ${st.status === 'tenho' ? 'tenho' : ''}" data-id="${it.id}" data-st="tenho">✅ Já tenho</button>
+                  <button type="button" class="status-pill ${st.status === 'comprar' ? 'comprar' : ''}" data-id="${it.id}" data-st="comprar">🛒 Preciso comprar</button>
+                </div>
+              </div>
+              <div class="aff-btns">
+                <a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">Ver no Mercado Livre →</a>
+                <a class="aff-btn aff-amz" href="${links.amz}" target="_blank" rel="noopener sponsored">Ver na Amazon →</a>
+                <a class="aff-btn aff-shp" href="${links.shp}" target="_blank" rel="noopener sponsored">Ver na Shopee →</a>
+              </div>
+            </div>
+          `);
+        });
+        if (!rows.length) return;
+        htmlOut += `
+          <div class="card" style="padding:14px 0 4px;">
+            <h3 style="padding:0 16px 10px;border-bottom:1px solid var(--border);font-size:1rem;">${cat.icone} ${cat.nome}</h3>
+            ${rows.join('')}
+          </div>
+        `;
+      });
+
+      const cont = document.getElementById('listaEnxoval');
+      cont.innerHTML = htmlOut || '<div class="card"><p style="color:var(--muted);">Nenhum item neste filtro.</p></div>';
+
+      cont.querySelectorAll('.status-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const st = enxovalState[id] || { status: 'comprar', qtd: 1 };
+          st.status = btn.dataset.st;
+          enxovalState[id] = st;
+          salvarEnxoval();
+          renderEnxoval();
+        });
+      });
+      cont.querySelectorAll('.enx-qtd').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const defItem = cats.flatMap(c => c.itens).find(x => x.id === id);
+          const st = enxovalState[id] || { status: 'comprar', qtd: defItem ? defItem.qtd_padrao : 1 };
+          st.qtd = Math.max(1, (st.qtd || 1) + Number(btn.dataset.d));
+          enxovalState[id] = st;
+          salvarEnxoval();
+          renderEnxoval();
+        });
+      });
+    }
+
+    document.getElementById('filtroEnxStatus').addEventListener('change', renderEnxoval);
+    document.getElementById('btnShareEnxoval').addEventListener('click', () => {
+      const txt = `Estou organizando meu Enxoval Tático + TAF para o CBM PE 2027 neste checklist interativo grátis: https://norteialab.github.io/simulado-cbm-pe-2027/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    });
+
     /* INIT */
     async function init() {
       atualizarCountdown();
       carregarProgresso();
       carregarEdital();
       carregarTaf();
-      const [rQ, rM, rP, rR, rE, rMot] = await Promise.all([
+      carregarEnxoval();
+      carregarRankUser();
+      const [rQ, rM, rP, rR, rE, rMot, rEnx] = await Promise.all([
         fetch('./questoes.json').then(r => r.json()),
         fetch('./mapas_mentais.json').then(r => r.json()),
         fetch('./provas_anteriores.json').then(r => r.json()),
         fetch('./redacoes_site.json').then(r => r.json()),
         fetch('./edital_revisao.json').then(r => r.json()),
         fetch('./motivacao_diaria.json').then(r => r.json()).catch(() => []),
+        fetch('./enxoval_afiliados.json').then(r => r.json()).catch(() => null),
       ]);
       renderMotivacaoDia(rMot);
       questoes = rQ;
@@ -1941,6 +2342,7 @@
       provasData = rP;
       redacoesData = rR;
       editalData = rE;
+      enxovalData = rEnx;
 
       document.getElementById('badgeQ').textContent = questoes.length;
       filtradas = [...questoes];
@@ -1963,12 +2365,15 @@
       renderDisciplinasHub();
       renderEdital();
       renderTaf();
+      renderEnxoval();
+      renderOfertasDireita();
       renderMapas();
       renderTreino();
       renderSimulado();
       renderProvasAnteriores();
       renderRedacao();
       renderFlashcard();
+      renderRanking(true);
     }
     init();
   </script>
