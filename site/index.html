@@ -159,6 +159,8 @@
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             <label style="font-size:0.88rem;color:var(--muted);">Filtrar disciplina:</label>
             <select id="selDisciplina"><option value="">Todas (9 disciplinas do edital)</option></select>
+            <button class="btn btn-outline" id="btnSoErros" style="padding:7px 12px;font-size:0.82rem;">Refazer só as que errei (0)</button>
+            <button class="btn btn-outline" id="btnZerarTreino" style="padding:7px 12px;font-size:0.82rem;">Resetar progresso</button>
           </div>
           <div id="placarTreino" style="font-weight:800;color:var(--gold);font-size:0.9rem;">Acertos: 0 / 0</div>
         </div>
@@ -177,7 +179,11 @@
             <h3>Diagnóstico Oficial — Regra Eliminatória dos 3 Blocos</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Responda as 24 questões (amostra proporcional dos 3 blocos) e clique em Finalizar para saber se você seria APROVADO ou ELIMINADO na regra dos 30% por bloco.</p>
           </div>
-          <button class="btn btn-gold" id="btnFinalizarSim">Corrigir Simulado</button>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span id="timerSimulado" class="q-badge" style="font-size:0.92rem;font-variant-numeric:tabular-nums;">⏱️ 00:00</span>
+            <button class="btn btn-outline" id="btnTimerToggle" style="padding:8px 12px;font-size:0.82rem;">Iniciar Cronômetro</button>
+            <button class="btn btn-gold" id="btnFinalizarSim">Corrigir Simulado</button>
+          </div>
         </div>
         <div id="resultadoSim" style="display:none;margin-bottom:18px;"></div>
         <div id="listaSimulado" style="display:grid;gap:16px;"></div>
@@ -225,11 +231,13 @@
 
   <footer>
     <div class="container">
+      Norteia Lab Estudos • Suporte: <strong>contato.norteialab+estudos@gmail.com</strong><br/>
       Material educacional autoral e independente para estudo de concursos públicos, sem vínculo institucional com o CBM PE ou com o Instituto AOCP. Este material auxilia no treinamento, mas não garante aprovação. Confira sempre o edital oficial, conteúdo programático e eventuais retificações de cronograma diretamente no site oficial da banca e no Diário Oficial do Estado.
     </div>
   </footer>
 
   <script>
+    const STORAGE_KEY = 'cbmpe2027_progresso_v1';
     let questoes = [];
     let filtradas = [];
     let idxAtual = 0;
@@ -238,6 +246,42 @@
     let respostasSim = {};
     let fcIdx = 0;
     let fcVirado = false;
+    let modoSoErros = false;
+    let idsErrosSessao = new Set();
+    let timerSeg = 0;
+    let timerInt = null;
+
+    function salvarProgresso() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ respondidas }));
+      } catch (_) {}
+    }
+
+    function carregarProgresso() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.respondidas) respondidas = parsed.respondidas;
+        }
+      } catch (_) {}
+    }
+
+    function recalcularPlacar() {
+      acertos = 0;
+      let erros = 0;
+      questoes.forEach(q => {
+        if (respondidas[q.id] !== undefined) {
+          if (respondidas[q.id] === q.correta) acertos++;
+          else erros++;
+        }
+      });
+      const btnErros = document.getElementById('btnSoErros');
+      if (btnErros) {
+        btnErros.textContent = modoSoErros ? `Mostrar todas (${questoes.length})` : `Refazer só as que errei (${erros})`;
+      }
+      return erros;
+    }
 
     function atualizarCountdown() {
       const prova = new Date('2027-02-28T08:00:00-03:00');
@@ -249,13 +293,19 @@
     }
 
     function renderTreino() {
+      recalcularPlacar();
       const box = document.getElementById('boxQuestaoTreino');
-      if (!filtradas.length) { box.innerHTML = '<p>Sem questões.</p>'; return; }
+      if (!filtradas.length) {
+        box.innerHTML = '<p style="color:var(--muted);padding:16px 0;">Nenhuma questão neste filtro (ótimo sinal se estiver no modo de erros!).</p>';
+        document.getElementById('contadorTreino').textContent = '0 de 0';
+        return;
+      }
+      if (idxAtual >= filtradas.length) idxAtual = 0;
       const q = filtradas[idxAtual];
       const resp = respondidas[q.id];
       document.getElementById('contadorTreino').textContent = `Questão ${idxAtual + 1} de ${filtradas.length}`;
       const totResp = Object.keys(respondidas).length;
-      document.getElementById('placarTreino').textContent = `Acertos: ${acertos} / ${totResp}`;
+      document.getElementById('placarTreino').textContent = `Acertos: ${acertos} / ${totResp} (salvo automaticamente)`;
 
       box.innerHTML = `
         <div class="q-header">
@@ -283,7 +333,7 @@
           const escolha = Number(btn.dataset.i);
           if (respondidas[q.id] === undefined) {
             respondidas[q.id] = escolha;
-            if (escolha === q.correta) acertos++;
+            salvarProgresso();
             renderTreino();
           }
         });
@@ -382,24 +432,67 @@
       });
     });
 
-    document.getElementById('btnPrev').addEventListener('click', () => { idxAtual = Math.max(0, idxAtual - 1); renderTreino(); });
-    document.getElementById('btnNext').addEventListener('click', () => { idxAtual = Math.min(filtradas.length - 1, idxAtual + 1); renderTreino(); });
-    document.getElementById('selDisciplina').addEventListener('change', (e) => {
-      const d = e.target.value;
-      filtradas = d ? questoes.filter(q => q.disciplina === d) : [...questoes];
+    function aplicarFiltroTreino() {
+      const d = document.getElementById('selDisciplina').value;
+      filtradas = questoes.filter(q => {
+        if (d && q.disciplina !== d) return false;
+        if (modoSoErros) return idsErrosSessao.has(q.id);
+        return true;
+      });
       idxAtual = 0;
       renderTreino();
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', () => { idxAtual = Math.max(0, idxAtual - 1); renderTreino(); });
+    document.getElementById('btnNext').addEventListener('click', () => { idxAtual = Math.min(filtradas.length - 1, idxAtual + 1); renderTreino(); });
+    document.getElementById('selDisciplina').addEventListener('change', aplicarFiltroTreino);
+
+    document.getElementById('btnSoErros').addEventListener('click', () => {
+      modoSoErros = !modoSoErros;
+      if (modoSoErros) {
+        idsErrosSessao = new Set(
+          questoes.filter(q => respondidas[q.id] !== undefined && respondidas[q.id] !== q.correta).map(q => q.id)
+        );
+        idsErrosSessao.forEach(id => { delete respondidas[id]; });
+        salvarProgresso();
+      } else {
+        idsErrosSessao = new Set();
+      }
+      aplicarFiltroTreino();
     });
 
-    document.getElementById('btnCheckout').addEventListener('click', (e) => {
-      if (e.target.getAttribute('href') === '#checkout-configurar') {
-        e.preventDefault();
-        alert('Ação pendente: crie sua conta gratuita na Kiwify ou Cakto e cole seu link de checkout no botão btnCheckout do arquivo index.html!');
+    document.getElementById('btnZerarTreino').addEventListener('click', () => {
+      if (confirm('Deseja zerar seu histórico salvo de acertos e erros?')) {
+        respondidas = {};
+        modoSoErros = false;
+        salvarProgresso();
+        aplicarFiltroTreino();
+      }
+    });
+
+    function fmtTimer(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `⏱️ ${m}:${r}`;
+    }
+
+    document.getElementById('btnTimerToggle').addEventListener('click', (e) => {
+      if (timerInt) {
+        clearInterval(timerInt);
+        timerInt = null;
+        e.target.textContent = 'Continuar Cronômetro';
+      } else {
+        e.target.textContent = 'Pausar Cronômetro';
+        timerInt = setInterval(() => {
+          timerSeg++;
+          document.getElementById('timerSimulado').textContent = fmtTimer(timerSeg);
+        }, 1000);
       }
     });
 
     async function init() {
       atualizarCountdown();
+      carregarProgresso();
       const res = await fetch('./questoes.json');
       questoes = await res.json();
       filtradas = [...questoes];
