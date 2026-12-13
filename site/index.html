@@ -326,6 +326,11 @@
     <button class="nav-item cta-nav" data-view="kit">📘 Kit Completo (180 Questões)</button>
 
     <div class="sidebar-footer">
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button class="btn btn-outline btn-sm" id="btnExportProg" style="flex:1;padding:6px 8px;font-size:0.74rem;" title="Baixar cópia do seu progresso">💾 Salvar</button>
+        <button class="btn btn-outline btn-sm" id="btnImportProg" style="flex:1;padding:6px 8px;font-size:0.74rem;" title="Restaurar progresso em outro aparelho">📂 Restaurar</button>
+        <input type="file" id="inpImportProg" accept=".json" style="display:none;" />
+      </div>
       Suporte:<br/>
       <strong style="color:#d1d5db;">contato.norteialab@gmail.com</strong>
     </div>
@@ -561,7 +566,10 @@
           <h3 id="tafStatusGeral">Preencha suas marcas abaixo para calcular seu resultado</h3>
           <p id="tafDetalheGeral" style="color:var(--muted);font-size:0.86rem;">No CBM PE o TAF é eliminatório: é necessário atingir o índice mínimo em todos os 6 testes.</p>
         </div>
-        <button class="btn btn-outline btn-sm" id="btnLimparTaf">Limpar Marcas</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnShareTaf">📤 Compartilhar no WhatsApp</button>
+          <button class="btn btn-outline btn-sm" id="btnLimparTaf">Limpar Marcas</button>
+        </div>
       </div>
 
       <div class="grid-2" id="tafGrid"></div>
@@ -1049,6 +1057,10 @@
             }).join('')}
           </div>
           ${zeradas.length ? `<p style="margin-top:12px;color:#fca5a5;font-size:0.88rem;">⚠️ Disciplinas zeradas (eliminam no edital): <strong>${zeradas.join(', ')}</strong></p>` : ''}
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Fiz ${totalOk}/${simQuestoes.length} (${Math.round((totalOk/simQuestoes.length)*100)}%) no Simulado CBM PE 2027 (regra dos 3 Blocos AOCP)! Teste o seu grátis: https://norteialab.github.io/simulado-cbm-pe-2027/`)}">📤 Compartilhar Resultado no WhatsApp</a>
+            <button class="btn btn-gold btn-sm" onclick="goView('kit')">Quero os 3 Simulados Completos (180q) →</button>
+          </div>
         </div>
       `;
       box.scrollIntoView({ behavior: 'smooth' });
@@ -1487,6 +1499,43 @@
       tafState.valores = {};
       salvarTaf();
       renderTaf();
+    });
+    document.getElementById('btnShareTaf').addEventListener('click', () => {
+      const lista = TAF_PROVAS[tafState.sexo || 'M'];
+      let apt = 0;
+      lista.forEach(p => { if (avaliarProvaTaf(p, tafState.valores[p.id]) === true) apt++; });
+      const txt = `Estou APTO em ${apt}/6 provas no Simulador do TAF CBM PE 2027! Faça o teste grátis nos índices oficiais: https://norteialab.github.io/simulado-cbm-pe-2027/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    });
+
+    /* BACKUP / RESTAURAÇÃO DO PROGRESSO ENTRE APARELHOS (R$ 0, SEM LOGIN) */
+    document.getElementById('btnExportProg').addEventListener('click', () => {
+      const payload = { versao: 1, respondidas, editalState, tafState };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'meu-progresso-cbmpe-2027.json';
+      a.click();
+      showToast('Backup salvo! Use "Restaurar" se trocar de aparelho.');
+    });
+    document.getElementById('btnImportProg').addEventListener('click', () => document.getElementById('inpImportProg').click());
+    document.getElementById('inpImportProg').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.respondidas) { respondidas = data.respondidas; salvarProgresso(); }
+          if (data.editalState) { editalState = data.editalState; salvarEdital(); }
+          if (data.tafState) { tafState = data.tafState; salvarTaf(); document.getElementById('tafSexo').value = tafState.sexo || 'M'; }
+          renderTreino(); renderEdital(); renderTaf();
+          showToast('Progresso restaurado com sucesso!');
+        } catch (_) {
+          showToast('Arquivo de backup inválido.');
+        }
+      };
+      reader.readAsText(file);
     });
 
     /* INIT */
