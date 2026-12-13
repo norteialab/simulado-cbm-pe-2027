@@ -258,6 +258,23 @@
     .chk-pill input { width: 14px; height: 14px; accent-color: var(--green); cursor: pointer; }
     .chk-pill.checked { background: var(--green-soft); border-color: rgba(34,197,94,0.45); color: #86efac; }
     .chk-pill.due { background: var(--gold-soft); border-color: rgba(245,158,11,0.6); color: #fde68a; }
+    .vezes-ctrl {
+      display: inline-flex; align-items: center; gap: 4px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 8px; padding: 3px 6px; font-size: 0.76rem; font-weight: 800; color: #fcd34d;
+    }
+    .vezes-btn {
+      background: var(--bg); border: 1px solid var(--border); color: #fff; width: 20px; height: 20px;
+      border-radius: 5px; cursor: pointer; font-weight: 900; line-height: 1; display: grid; place-items: center;
+    }
+    .vezes-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .fw-spark {
+      position: fixed; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 9999;
+      animation: fwPop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fwPop {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
+    }
     .prog-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .prog-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.2s ease; }
 
@@ -376,6 +393,19 @@
         </div>
       </div>
 
+      <div class="card" id="cardMotivacaoDia" style="background:linear-gradient(135deg, rgba(220,38,38,0.16), rgba(22,25,34,0.95));border-color:rgba(245,158,11,0.4);margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+          <span class="pill pill-gold" id="motivGancho">🔥 MOTIVAÇÃO DO DIA</span>
+          <span style="font-size:0.78rem;color:var(--muted);" id="motivData">Atualizado diariamente até a prova</span>
+        </div>
+        <h2 style="font-size:1.25rem;margin-bottom:6px;color:#fff;" id="motivTitulo">Carregando mensagem do dia...</h2>
+        <p style="font-size:0.9rem;color:#e5e7eb;margin-bottom:10px;" id="motivTexto"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span class="pill pill-green" id="motivMissao">Missão do dia</span>
+          <button class="btn btn-outline btn-sm" id="btnShareMotiv">📤 Compartilhar Frase no WhatsApp</button>
+        </div>
+      </div>
+
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
@@ -393,11 +423,12 @@
       <div class="page-head">
         <div>
           <h1>Edital Verticalizado & Revisões (24h • 7d • 30d)</h1>
-          <p>Marque cada tópico estudado para calcular automaticamente as datas das revisões espaçadas de 24 horas, 7 dias e 30 dias. Tudo fica salvo no seu navegador.</p>
+          <p>Marque <strong>Estudado</strong> em qualquer tópico para agendar automaticamente as revisões de 24h, 7d e 30d e use o contador <strong>1x, 2x, 3x...</strong> para registrar quantas vezes já passou pela matéria.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="filtroEditalDisc"><option value="">Todas as 9 disciplinas</option></select>
-          <button class="btn btn-outline btn-sm" id="btnSoPendentesRev">🔔 Só revisões pendentes hoje</button>
+          <button class="btn btn-outline btn-sm" id="btnSoPendentesRev">🔔 Só pendentes hoje</button>
+          <button class="btn btn-primary btn-sm" id="btnShareEdital">📤 Compartilhar Edital</button>
         </div>
       </div>
 
@@ -1316,6 +1347,27 @@
       return `${y}-${m}-${d}`;
     }
 
+    function dispararFogos(el) {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const cores = ['#f59e0b', '#22c55e', '#ef4444', '#38bdf8', '#fde047', '#f472b6'];
+      for (let i = 0; i < 18; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'fw-spark';
+        const ang = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.25;
+        const dist = 26 + Math.random() * 34;
+        sp.style.left = `${cx}px`;
+        sp.style.top = `${cy}px`;
+        sp.style.background = cores[i % cores.length];
+        sp.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+        sp.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 750);
+      }
+    }
+
     function renderEdital() {
       const hoje = hojeISO();
       const filtro = document.getElementById('filtroEditalDisc').value;
@@ -1359,6 +1411,7 @@
 
         d.topicos.forEach(t => {
           const st = editalState[t.id] || {};
+          const vezes = st.vezes || (st.estudado ? 1 : 0);
           const dt24 = st.data ? addDiasISO(st.data, 1) : '';
           const dt7 = st.data ? addDiasISO(st.data, 7) : '';
           const dt30 = st.data ? addDiasISO(st.data, 30) : '';
@@ -1367,18 +1420,27 @@
           const due30 = st.estudado && !st.r30 && dt30 && hoje >= dt30;
           if (soPendentesRev && !(due24 || due7 || due30)) return;
 
+          const metaPartes = [];
+          if (st.estudado && st.data) {
+            metaPartes.push(`Último estudo: ${fmtDiaMes(st.data)}`);
+            metaPartes.push(st.r24 ? `24h ✓ (${fmtDiaMes(st.r24_em || st.data)})` : `24h: ${fmtDiaMes(dt24)}`);
+            metaPartes.push(st.r7 ? `7d ✓ (${fmtDiaMes(st.r7_em || st.data)})` : `7d: ${fmtDiaMes(dt7)}`);
+            metaPartes.push(st.r30 ? `30d ✓ (${fmtDiaMes(st.r30_em || st.data)})` : `30d: ${fmtDiaMes(dt30)}`);
+          }
+
           linhas.push(`
             <div class="edital-row">
               <div>
                 <div style="font-weight:600;font-size:0.9rem;">${t.titulo}</div>
-                <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">
-                  ${st.estudado && st.data
-                    ? `Estudado em ${fmtDiaMes(st.data)} • Próximas: 24h (${fmtDiaMes(dt24)}) · 7d (${fmtDiaMes(dt7)}) · 30d (${fmtDiaMes(dt30)})`
-                    : 'Marque "Estudado" para agendar automaticamente as revisões 24h, 7d e 30d'}
-                </div>
+                ${metaPartes.length ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">${metaPartes.join(' · ')}</div>` : ''}
               </div>
               <div class="edital-checks">
                 <label class="chk-pill ${st.estudado ? 'checked' : ''}"><input type="checkbox" data-tid="${t.id}" data-campo="estudado" ${st.estudado ? 'checked' : ''}/> Estudado</label>
+                <div class="vezes-ctrl" title="Quantas vezes já estudou este tópico">
+                  <button type="button" class="vezes-btn" data-tid="${t.id}" data-delta="-1">−</button>
+                  <span>${vezes}x</span>
+                  <button type="button" class="vezes-btn" data-tid="${t.id}" data-delta="1">+</button>
+                </div>
                 <label class="chk-pill ${st.r24 ? 'checked' : (due24 ? 'due' : '')}"><input type="checkbox" data-tid="${t.id}" data-campo="r24" ${st.r24 ? 'checked' : ''} ${!st.estudado ? 'disabled' : ''}/> ${due24 ? '🔔 ' : ''}24h</label>
                 <label class="chk-pill ${st.r7 ? 'checked' : (due7 ? 'due' : '')}"><input type="checkbox" data-tid="${t.id}" data-campo="r7" ${st.r7 ? 'checked' : ''} ${!st.estudado ? 'disabled' : ''}/> ${due7 ? '🔔 ' : ''}7d</label>
                 <label class="chk-pill ${st.r30 ? 'checked' : (due30 ? 'due' : '')}"><input type="checkbox" data-tid="${t.id}" data-campo="r30" ${st.r30 ? 'checked' : ''} ${!st.estudado ? 'disabled' : ''}/> ${due30 ? '🔔 ' : ''}30d</label>
@@ -1402,7 +1464,7 @@
         `;
       });
 
-      cont.innerHTML = htmlOut || '<div class="card"><p style="color:var(--muted);">Nenhuma revisão pendente para hoje. Marque novos tópicos como "Estudado" para agendar suas próximas revisões!</p></div>';
+      cont.innerHTML = htmlOut || '<div class="card"><p style="color:var(--muted);">Nenhuma revisão pendente para hoje!</p></div>';
 
       cont.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', () => {
@@ -1412,12 +1474,43 @@
           if (campo === 'estudado') {
             st.estudado = cb.checked;
             if (cb.checked) {
+              dispararFogos(cb.closest('.chk-pill'));
               st.data = hojeISO();
+              st.vezes = Math.max(1, st.vezes || 0);
             } else {
-              delete st.data; st.r24 = false; st.r7 = false; st.r30 = false;
+              delete st.data; st.vezes = 0;
+              st.r24 = false; st.r7 = false; st.r30 = false;
+              delete st.r24_em; delete st.r7_em; delete st.r30_em;
             }
           } else {
             st[campo] = cb.checked;
+            if (cb.checked) st[campo + '_em'] = hojeISO();
+            else delete st[campo + '_em'];
+          }
+          editalState[tid] = st;
+          salvarEdital();
+          renderEdital();
+        });
+      });
+
+      cont.querySelectorAll('.vezes-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.tid;
+          const delta = Number(btn.dataset.delta);
+          const st = editalState[tid] || {};
+          const novo = Math.max(0, (st.vezes || (st.estudado ? 1 : 0)) + delta);
+          st.vezes = novo;
+          if (novo > 0) {
+            if (!st.estudado || delta > 0) {
+              dispararFogos(btn);
+              st.data = hojeISO();
+            }
+            st.estudado = true;
+          } else {
+            st.estudado = false;
+            delete st.data;
+            st.r24 = false; st.r7 = false; st.r30 = false;
+            delete st.r24_em; delete st.r7_em; delete st.r30_em;
           }
           editalState[tid] = st;
           salvarEdital();
@@ -1425,6 +1518,13 @@
         });
       });
     }
+
+    document.getElementById('btnShareEdital').addEventListener('click', () => {
+      const pct = document.getElementById('editalPct').textContent;
+      const cont = document.getElementById('editalCont').textContent;
+      const txt = `Já concluí ${pct} (${cont}) do Edital Verticalizado CBM PE 2027 com revisões automáticas de 24h, 7d e 30d! Organize seus estudos grátis aqui: https://norteialab.github.io/simulado-cbm-pe-2027/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    });
 
     document.getElementById('filtroEditalDisc').addEventListener('change', renderEdital);
     document.getElementById('btnSoPendentesRev').addEventListener('click', (e) => {
@@ -1588,19 +1688,37 @@
       reader.readAsText(file);
     });
 
+    function renderMotivacaoDia(lista) {
+      if (!Array.isArray(lista) || !lista.length) return;
+      const d = new Date();
+      const hojeBR = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+      const item = lista.find(x => x.data_sugerida === hojeBR) || lista[0];
+      document.getElementById('motivGancho').textContent = `🔥 ${item.gancho_topo}`;
+      document.getElementById('motivData').textContent = `Mensagem diária • ${item.data_sugerida}`;
+      document.getElementById('motivTitulo').textContent = item.titulo_tela;
+      document.getElementById('motivTexto').textContent = item.texto_narracao;
+      document.getElementById('motivMissao').textContent = `🎯 ${item.dica_rodape}`;
+      document.getElementById('btnShareMotiv').addEventListener('click', () => {
+        const txt = `${item.gancho_topo}! "${item.titulo_tela}" — ${item.dica_rodape}. Estude grátis no Portal CBM PE 2027: https://norteialab.github.io/simulado-cbm-pe-2027/`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+      });
+    }
+
     /* INIT */
     async function init() {
       atualizarCountdown();
       carregarProgresso();
       carregarEdital();
       carregarTaf();
-      const [rQ, rM, rP, rR, rE] = await Promise.all([
+      const [rQ, rM, rP, rR, rE, rMot] = await Promise.all([
         fetch('./questoes.json').then(r => r.json()),
         fetch('./mapas_mentais.json').then(r => r.json()),
         fetch('./provas_anteriores.json').then(r => r.json()),
         fetch('./redacoes_site.json').then(r => r.json()),
         fetch('./edital_revisao.json').then(r => r.json()),
+        fetch('./motivacao_diaria.json').then(r => r.json()).catch(() => []),
       ]);
+      renderMotivacaoDia(rMot);
       questoes = rQ;
       mapas = rM;
       provasData = rP;

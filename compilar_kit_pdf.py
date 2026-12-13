@@ -124,27 +124,40 @@ def render_simulado_html(titulo: str, questoes: list[dict]) -> str:
 
 
 def render_mapas_html(mapas: list[dict]) -> str:
-    partes = ['<section class="page-break"><div class="section-banner">9 Mapas Mentais Visuais + 27 Mnemônicos Engraçados</div>']
-    for idx, m in enumerate(mapas):
-        brk = ' class="page-break"' if idx > 0 and idx % 2 == 0 else ''
+    partes = []
+    for idx, m in enumerate(mapas, 1):
+        cor = m.get("cor") or "#b91c1c"
+        mais_cai = "".join(
+            f'<span class="cai-pill" style="border-color:{esc(cor)};color:{esc(cor)};">{esc(t)}</span>'
+            for t in m.get("o_que_mais_cai", [])
+        )
         ramos_html = "".join(
-            f'<div class="mm-ramo"><h4>{esc(r["titulo"])}</h4><ul>'
+            f'<div class="mm-ramo" style="border-top:4px solid {esc(cor)};">'
+            f'<h4 style="color:{esc(cor)};">{esc(r["titulo"])}</h4><ul>'
             + "".join(f'<li>{esc(i)}</li>' for i in r["itens"])
             + '</ul></div>'
             for r in m["ramos"]
         )
         mnem_html = "".join(
-            f'<div class="mm-mnem"><strong>{esc(mn["apelido"])}</strong>: "{esc(mn["frase"])}" — <em>{esc(mn["explicacao_engracada"])}</em></div>'
+            f'<div class="mm-mnem">'
+            f'<div class="mm-mnem-title">😂 {esc(mn["apelido"])}</div>'
+            f'<div class="mm-mnem-frase">"{esc(mn["frase"])}"</div>'
+            f'<div class="mm-mnem-exp">{esc(mn["explicacao_engracada"])}</div>'
+            f'</div>'
             for mn in m["mnemonicos"]
         )
         partes.append(
-            f'<div{brk}><div class="mm-box">'
-            f'<div class="mm-head"><span>{esc(m["bloco"])} • {esc(m["peso_prova"])}</span><h3>{esc(m["disciplina"])} — {esc(m["titulo_mapa"])}</h3></div>'
+            f'<section class="page-break">'
+            f'<div class="mm-banner" style="background:{esc(cor)};">'
+            f'<div class="mm-banner-sub">MAPA MENTAL {idx:02d}/09 • {esc(m["bloco"])} • {esc(m["peso_prova"])} NA PROVA</div>'
+            f'<h2>{esc(m.get("icone",""))} {esc(m["disciplina"])} — {esc(m["titulo_mapa"])}</h2>'
+            f'</div>'
+            f'<div class="cai-box"><div class="cai-lbl">🎯 O que a banca Instituto AOCP mais cobra nesta disciplina:</div><div class="cai-list">{mais_cai}</div></div>'
+            f'<div class="mm-center-wrap"><div class="mm-center-node" style="background:{esc(cor)};">{esc(m.get("icone",""))} {esc(m["centro"])}</div></div>'
             f'<div class="mm-grid">{ramos_html}</div>'
-            f'<div class="mm-mnem-wrap"><div class="mm-mnem-lbl">Mnemônicos para Fixar na Hora da Prova</div>{mnem_html}</div>'
-            f'</div></div>'
+            f'<div class="mm-mnem-wrap"><div class="mm-mnem-lbl">🔥 Mnemônicos Engraçados para Não Esquecer na Hora da Prova</div>{mnem_html}</div>'
+            f'</section>'
         )
-    partes.append("</section>")
     return "\n".join(partes)
 
 
@@ -241,16 +254,30 @@ def compilar() -> None:
     .com-item {{ border-bottom: 1px solid #e7e5e4; padding: 5px 0; font-size: 8.6pt; page-break-inside: avoid; }}
     .com-tag {{ font-weight: 800; color: #991b1b; }}
 
-    .mm-box {{ border: 1.5px solid #d6d3d1; border-radius: 8px; padding: 11px 13px; margin-bottom: 14px; page-break-inside: avoid; }}
-    .mm-head span {{ font-size: 7.8pt; font-weight: 800; color: #b91c1c; text-transform: uppercase; }}
-    .mm-head h3 {{ margin: 2px 0 8px; font-size: 11pt; color: #11131a; }}
-    .mm-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }}
-    .mm-ramo {{ background: #fafaf9; border: 1px solid #e7e5e4; border-top: 3px solid #b91c1c; border-radius: 6px; padding: 7px 9px; }}
-    .mm-ramo h4 {{ margin: 0 0 4px; font-size: 9pt; color: #7f1d1d; }}
-    .mm-ramo ul {{ margin: 0; padding-left: 14px; font-size: 8.2pt; }}
-    .mm-mnem-wrap {{ background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 7px 10px; }}
-    .mm-mnem-lbl {{ font-size: 8.2pt; font-weight: 800; color: #92400e; text-transform: uppercase; margin-bottom: 4px; }}
-    .mm-mnem {{ font-size: 8.3pt; margin-bottom: 4px; }}
+    .mm-banner {{ color: #fff; padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; }}
+    .mm-banner-sub {{ font-size: 7.8pt; font-weight: 800; letter-spacing: 0.06em; opacity: 0.92; text-transform: uppercase; }}
+    .mm-banner h2 {{ margin: 3px 0 0; font-size: 13.5pt; color: #fff; }}
+    .cai-box {{ background: #fafaf9; border: 1px solid #d6d3d1; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }}
+    .cai-lbl {{ font-size: 8.2pt; font-weight: 800; color: #44403c; text-transform: uppercase; margin-bottom: 5px; }}
+    .cai-list {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+    .cai-pill {{ font-size: 8.2pt; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1.5px solid #b91c1c; background: #fff; }}
+    .mm-center-wrap {{ text-align: center; margin: 8px 0 10px; }}
+    .mm-center-node {{ display: inline-block; color: #fff; font-weight: 900; font-size: 10.5pt; padding: 7px 22px; border-radius: 999px; }}
+    .mm-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }}
+    .mm-ramo {{ background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 7px; padding: 9px 11px; }}
+    .mm-ramo h4 {{ margin: 0 0 5px; font-size: 9.4pt; }}
+    .mm-ramo ul {{ margin: 0; padding-left: 15px; font-size: 8.4pt; }}
+    .mm-ramo li {{ margin-bottom: 3px; }}
+    .mm-mnem-wrap {{ background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 10px 12px; }}
+    .mm-mnem-lbl {{ font-size: 8.6pt; font-weight: 900; color: #92400e; text-transform: uppercase; margin-bottom: 7px; }}
+    .mm-mnem {{ background: #fff; border: 1px solid #fde68a; border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; }}
+    .mm-mnem:last-child {{ margin-bottom: 0; }}
+    .mm-mnem-title {{ font-weight: 800; font-size: 8.8pt; color: #b45309; margin-bottom: 2px; }}
+    .mm-mnem-frase {{ font-weight: 700; font-size: 8.5pt; color: #1c1917; margin-bottom: 2px; }}
+    .mm-mnem-exp {{ font-size: 8.2pt; color: #57534e; }}
+    .toc-box {{ border: 1.5px solid #d6d3d1; border-radius: 10px; padding: 18px 22px; background: #fafaf9; }}
+    .toc-item {{ display: flex; justify-content: space-between; border-bottom: 1px dashed #d6d3d1; padding: 9px 0; font-size: 10pt; }}
+    .toc-item:last-child {{ border-bottom: none; }}
 
     .study-card {{ border: 1px solid #d6d3d1; border-radius: 6px; padding: 9px 12px; margin-bottom: 9px; page-break-inside: avoid; }}
     .study-card h4 {{ margin: 0 0 5px; color: #7f1d1d; font-size: 9.8pt; }}
@@ -286,12 +313,24 @@ def compilar() -> None:
     </div>
   </div>
 
-  {render_simulado_html("SIMULADO COMPLETO 01 — SOLDADO CBM PE (60 QUESTÕES)", sim1)}
-  {render_simulado_html("SIMULADO COMPLETO 02 — SOLDADO CBM PE (60 QUESTÕES)", sim2)}
-  {render_simulado_html("SIMULADO COMPLETO 03 — SOLDADO CBM PE (60 QUESTÕES)", sim3)}
+  <section class="page-break">
+    <div class="section-banner">Sumário — Como Aproveitar Este Caderno ao Máximo</div>
+    <div class="toc-box">
+      <div class="toc-item"><strong>Parte 1 — 9 Mapas Mentais Coloridos + 27 Mnemônicos Engraçados (com o que a AOCP mais cobra)</strong><span>Logo a seguir</span></div>
+      <div class="toc-item"><strong>Parte 2 — Caderno de Revisão Direcionada (Constitucional Arts. 5º e 144, História de PE e 10 Fórmulas)</strong><span>Após os Mapas</span></div>
+      <div class="toc-item"><strong>Parte 3 — Guia Rápido de Estrutura da Redação (15 a 20 linhas • 40 pontos)</strong><span>Antes dos Simulados</span></div>
+      <div class="toc-item"><strong>Parte 4 — Simulado Completo 01 (60 Questões Inéditas AOCP + Gabarito Comentado)</strong><span>Exclusivo do PDF</span></div>
+      <div class="toc-item"><strong>Parte 5 — Simulado Completo 02 (60 Questões Inéditas AOCP + Gabarito Comentado)</strong><span>Exclusivo do PDF</span></div>
+      <div class="toc-item"><strong>Parte 6 — Simulado Completo 03 (60 Questões Inéditas AOCP + Gabarito Comentado)</strong><span>Exclusivo do PDF</span></div>
+    </div>
+  </section>
+
   {render_mapas_html(mapas)}
   {render_revisao_html(guia)}
   {render_guia_rapido_redacao_html(red10)}
+  {render_simulado_html("SIMULADO COMPLETO 01 — SOLDADO CBM PE (60 QUESTÕES)", sim1)}
+  {render_simulado_html("SIMULADO COMPLETO 02 — SOLDADO CBM PE (60 QUESTÕES)", sim2)}
+  {render_simulado_html("SIMULADO COMPLETO 03 — SOLDADO CBM PE (60 QUESTÕES)", sim3)}
 </body>
 </html>
 """
