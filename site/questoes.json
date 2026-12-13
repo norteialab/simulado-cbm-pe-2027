@@ -45,7 +45,52 @@
     "comentario": "Gabarito D. Com verbo transitivo indireto ('precisar de') + 'se' (índice de indeterminação do sujeito), o verbo fica obrigatoriamente na 3ª pessoa do singular. Em A e B, 'fazer' (tempo decorrido) e 'haver' (existir) são impessoais (singular). Em C e E, o sujeito plural exige verbo no plural ('Alugam-se', 'Existiam')."
   },
   {
-    "id": 4,
+    "bloco": "Bloco I",
+    "disciplina": "Língua Portuguesa",
+    "enunciado": "Leia o trecho a seguir:\n\n\"Durante o período de estiagem no interior nordestino, a redução da umidade relativa do ar e o aumento das temperaturas elevam expressivamente a vulnerabilidade da vegetação seca. Nessas condições, pequenas faíscas decorrentes da limpeza irregular de terrenos com fogo podem se transformar, em poucos minutos, em incêndios de grandes proporções. Por essa razão, ações educativas continuadas junto às comunidades rurais têm se mostrado tão decisivas quanto o próprio aparato de combate às chamas, pois evitam a origem do sinistro e protegem nascentes e lavouras.\"\n\nCom base exclusivamente nas informações do texto, infere-se corretamente que:",
+    "alternativas": [
+      "A) o aparato de combate a incêndios torna-se dispensável quando há campanhas educativas na zona rural.",
+      "B) a umidade elevada no período de estiagem dificulta a propagação do fogo em áreas de vegetação seca.",
+      "C) os incêndios florestais no período seco ocorrem exclusivamente em decorrência de fenômenos climáticos naturais.",
+      "D) a prevenção por meio da educação comunitária atua na causa dos sinistros e complementa a resposta operacional.",
+      "E) a limpeza de terrenos com fogo é recomendada quando realizada de forma controlada durante a estiagem."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. O texto afirma que ações educativas são 'tão decisivas quanto o próprio aparato de combate às chamas, pois evitam a origem do sinistro', o que permite inferir corretamente que a prevenção educativa atua na causa e complementa (não substitui) a resposta operacional. As demais alternativas contradizem ou extrapolam o trecho.",
+    "id": 4
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Língua Portuguesa",
+    "enunciado": "Assinale a alternativa que preenche, correta e respectivamente, as lacunas do período a seguir, conforme as regras de emprego do acento indicativo de crase:\n\n\"O comando dirigiu-se ___ imprensa local para esclarecer que, ___ partir da próxima semana, as orientações preventivas estarão disponíveis ___ toda a população.\"",
+    "alternativas": [
+      "A) a – à – à",
+      "B) à – a – à",
+      "C) à – a – a",
+      "D) à – à – a",
+      "E) a – a – à"
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Na primeira lacuna, o verbo 'dirigir-se' exige preposição 'a', que se funde ao artigo feminino 'a' de 'imprensa' ('à imprensa'). Na segunda, não ocorre crase antes de verbo ('a partir'). Na terceira, não se emprega crase antes do pronome indefinido 'toda' ('a toda a população').",
+    "id": 5
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Língua Portuguesa",
+    "enunciado": "Assinale a alternativa em que a concordância verbal está inteiramente de acordo com a norma-padrão da Língua Portuguesa.",
+    "alternativas": [
+      "A) Houveram diversos chamados de emergência durante o temporal de ontem.",
+      "B) Fazem dois anos que o batalhão incorporou as novas viaturas de resgate.",
+      "C) Aluga-se salas comerciais nas proximidades do centro de treinamento.",
+      "D) Devem existir, naquele quartel, equipamentos adequados para salvamento em altura.",
+      "E) Faltou os documentos comprobatórios exigidos na etapa de inspeção."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. O verbo 'existir' é pessoal e concorda com o sujeito plural 'equipamentos adequados', levando o auxiliar 'dever' ao plural ('Devem existir'). Em A e B, 'haver' (sentido de existir) e 'fazer' (tempo decorrido) são impessoais ('Houve', 'Faz'). Em C, com VTD + 'se' apassivador, o verbo vai ao plural ('Alugam-se salas'). Em E, o sujeito plural exige 'Faltaram'.",
+    "id": 6
+  },
+  {
+    "id": 7,
     "bloco": "Bloco I",
     "disciplina": "Matemática",
     "enunciado": "Um reservatório de água tem capacidade para 12.000 litros. Se uma bomba injeta água à vazão constante de 250 litros por minuto, quanto tempo levará para encher exatamente 75% do reservatório, partindo dele vazio?",
@@ -60,7 +105,7 @@
     "comentario": "Gabarito B. 75% de 12.000 L = 0,75 × 12.000 = 9.000 litros. Dividindo pela vazão: 9.000 / 250 = 36 minutos."
   },
   {
-    "id": 5,
+    "id": 8,
     "bloco": "Bloco I",
     "disciplina": "Matemática",
     "enunciado": "Em um concurso com 570 vagas, a razão entre o número de vagas de Soldado e o número de vagas de Oficial é de 17 para 2. Qual é a diferença entre o número de vagas de Soldado e o de Oficial?",
@@ -75,7 +120,7 @@
     "comentario": "Gabarito C. Soma das partes: 17 + 2 = 19 partes. Cada parte vale 570 / 19 = 30 vagas. Soldado = 17 × 30 = 510; Oficial = 2 × 30 = 60. Diferença: 510 − 60 = 450 vagas."
   },
   {
-    "id": 6,
+    "id": 9,
     "bloco": "Bloco I",
     "disciplina": "Matemática",
     "enunciado": "Um equipamento que custava R$ 800,00 sofreu um aumento de 20% e, no mês seguinte, recebeu um desconto de 20% sobre o novo valor. O preço final do equipamento passou a ser:",
@@ -90,7 +135,52 @@
     "comentario": "Gabarito C. Aumento de 20%: 800 × 1,20 = R$ 960,00. Desconto de 20% sobre 960: 960 × 0,80 = R$ 768,00. Pegadinha clássica de porcentagens sucessivas!"
   },
   {
-    "id": 7,
+    "bloco": "Bloco I",
+    "disciplina": "Matemática",
+    "enunciado": "Um equipamento de proteção individual custava originalmente R$ 800,00. Após sofrer um reajuste de 15%, o fornecedor concedeu um desconto de 10% sobre o novo valor para pagamento à vista. Qual foi o valor final pago pelo equipamento?",
+    "alternativas": [
+      "A) R$ 836,00",
+      "B) R$ 812,00",
+      "C) R$ 840,00",
+      "D) R$ 828,00",
+      "E) R$ 848,00"
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. Com o aumento de 15%, o preço passou para 800 × 1,15 = R$ 920,00. Aplicando o desconto de 10% sobre esse novo valor, obtém-se 920 × 0,90 = R$ 828,00.",
+    "id": 10
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Matemática",
+    "enunciado": "Em um centro de logística, 6 militares organizam 720 kits de emergência em 4 horas de trabalho. Mantendo-se o mesmo ritmo produtivo, quantas horas serão necessárias para que 9 militares organizem 1.350 kits?",
+    "alternativas": [
+      "A) 5 horas",
+      "B) 4,5 horas",
+      "C) 3,5 horas",
+      "D) 7,5 horas",
+      "E) 6 horas"
+    ],
+    "correta": 0,
+    "comentario": "Gabarito A. Cada militar organiza 720 / (6 × 4) = 30 kits por hora. Logo, 9 militares organizam 9 × 30 = 270 kits por hora. Para organizar 1.350 kits, o tempo necessário será 1.350 / 270 = 5 horas.",
+    "id": 11
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Matemática",
+    "enunciado": "Um lote de 420 litros de líquido gerador de espuma será distribuído entre três postos operacionais em partes diretamente proporcionais às suas frotas, que possuem 2, 3 e 5 viaturas, respectivamente. Quantos litros receberá o posto com a maior frota?",
+    "alternativas": [
+      "A) 252 litros",
+      "B) 126 litros",
+      "C) 210 litros",
+      "D) 168 litros",
+      "E) 84 litros"
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. A soma das partes proporcionais é 2 + 3 + 5 = 10. A constante de proporcionalidade é k = 420 / 10 = 42 litros por viatura. Assim, o posto com 5 viaturas receberá 5 × 42 = 210 litros.",
+    "id": 12
+  },
+  {
+    "id": 13,
     "bloco": "Bloco I",
     "disciplina": "Informática",
     "enunciado": "No Microsoft Excel (ou LibreOffice Calc), qual fórmula retorna a média aritmética apenas das células do intervalo A1:A10 cujo valor seja maior ou igual a 7?",
@@ -105,7 +195,7 @@
     "comentario": "Gabarito B. A função MÉDIASE(intervalo; critério) calcula a média condicional das células que atendem ao critério informado."
   },
   {
-    "id": 8,
+    "id": 14,
     "bloco": "Bloco I",
     "disciplina": "Informática",
     "enunciado": "Qual ataque de segurança da informação consiste no sequestro de arquivos do computador por meio de criptografia, exigindo pagamento de resgate para liberação da chave?",
@@ -120,7 +210,67 @@
     "comentario": "Gabarito D. Ransomware ('ransom' = resgate) criptografa os dados da vítima e cobra pagamento para devolver o acesso. Phishing é engenharia social para roubo de credenciais."
   },
   {
-    "id": 9,
+    "bloco": "Bloco I",
+    "disciplina": "Informática",
+    "enunciado": "No sistema operacional Microsoft Windows 10/11 (configuração padrão), qual atalho de teclado permite bloquear imediatamente a sessão do usuário, exigindo nova autenticação para retornar à área de trabalho?",
+    "alternativas": [
+      "A) Tecla Windows + E",
+      "B) Tecla Windows + L",
+      "C) Tecla Windows + D",
+      "D) Ctrl + Shift + Esc",
+      "E) Alt + F4"
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. O atalho 'Tecla Windows + L' (de Lock) bloqueia a tela/sessão instantaneamente. 'Windows + D' exibe/oculta a Área de Trabalho; 'Windows + E' abre o Explorador de Arquivos; 'Ctrl + Shift + Esc' abre o Gerenciador de Tarefas; e 'Alt + F4' fecha a janela ativa.",
+    "id": 15
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Informática",
+    "enunciado": "No Microsoft Word (versão em português), qual ferramenta permite copiar exclusivamente os atributos de formatação de um trecho de texto (como tipo e tamanho da fonte, cor e alinhamento) e aplicá-los diretamente a outro trecho do documento?",
+    "alternativas": [
+      "A) Mala Direta",
+      "B) Referência Cruzada",
+      "C) Controlar Alterações",
+      "D) Quebra de Seção",
+      "E) Pincel de Formatação"
+    ],
+    "correta": 4,
+    "comentario": "Gabarito E. O 'Pincel de Formatação' copia toda a formatação de um trecho selecionado e a aplica a outro trecho sem alterar o conteúdo textual. Um clique duplo no botão permite aplicá-la em vários trechos sucessivos.",
+    "id": 16
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Informática",
+    "enunciado": "Considere uma planilha no Microsoft Excel (em português) com os seguintes valores preenchidos: A1 = 10, A2 = 20, A3 = 15, A4 = 25 e A5 = 30. Ao inserir em uma célula vazia a fórmula =SOMA(A1:A3)+MÉDIA(A4:A5), qual será o resultado exibido?",
+    "alternativas": [
+      "A) 72,5",
+      "B) 70",
+      "C) 100",
+      "D) 75",
+      "E) 67,5"
+    ],
+    "correta": 0,
+    "comentario": "Gabarito A. A função SOMA(A1:A3) soma 10 + 20 + 15 = 45. A função MÉDIA(A4:A5) calcula a média aritmética entre 25 e 30, resultando em (25 + 30) / 2 = 27,5. Somando os resultados: 45 + 27,5 = 72,5.",
+    "id": 17
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Informática",
+    "enunciado": "Em Segurança da Informação, qual categoria de código malicioso (malware) caracteriza-se por criptografar os arquivos armazenados no computador ou servidor da vítima, tornando-os inacessíveis, e exigir o pagamento de resgate para a liberação da chave de descriptografia?",
+    "alternativas": [
+      "A) Rootkit",
+      "B) Ransomware",
+      "C) Keylogger",
+      "D) Spyware",
+      "E) Adware"
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. O Ransomware sequestra dados ou sistemas por meio de criptografia e cobra resgate (ransom) para restaurar o acesso. Adware exibe anúncios; Spyware e Keylogger monitoram atividades e teclas digitadas; e Rootkit oculta a presença de invasões no sistema.",
+    "id": 18
+  },
+  {
+    "id": 19,
     "bloco": "Bloco I",
     "disciplina": "Raciocínio Lógico",
     "enunciado": "A negação lógica da proposição composta 'Se chover forte, então a pista ficará escorregadia' é corretamente expressa por:",
@@ -135,7 +285,7 @@
     "comentario": "Gabarito C. Regra do 'MANÉ' para negar condicional (P → Q): MAntém a primeira (P) E NEga a segunda (~Q): 'Chove forte E a pista NÃO fica escorregadia'."
   },
   {
-    "id": 10,
+    "id": 20,
     "bloco": "Bloco I",
     "disciplina": "Raciocínio Lógico",
     "enunciado": "Considere a sequência numérica: 3, 7, 15, 31, 63, ___. Qual é o próximo termo lógico dessa sequência?",
@@ -150,7 +300,67 @@
     "comentario": "Gabarito D. Cada termo é o dobro do anterior somado a 1 (ou diferenças que dobram: +4, +8, +16, +32, +64). Logo: 63 × 2 + 1 = 127."
   },
   {
-    "id": 11,
+    "bloco": "Bloco I",
+    "disciplina": "Raciocínio Lógico",
+    "enunciado": "Considere a proposição composta: \"Se o alarme dispara, então a equipe sai em prontidão.\"\n\nAssinale a alternativa que apresenta corretamente a negação lógica dessa proposição.",
+    "alternativas": [
+      "A) Se o alarme não dispara, então a equipe não sai em prontidão.",
+      "B) O alarme dispara e a equipe não sai em prontidão.",
+      "C) O alarme não dispara ou a equipe sai em prontidão.",
+      "D) Se a equipe não sai em prontidão, então o alarme não dispara.",
+      "E) O alarme não dispara e a equipe não sai em prontidão."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. A negação de uma condicional (P → Q) equivale à conjunção 'P ∧ ¬Q' (mantém-se o antecedente 'E' nega-se o consequente). Assim, a negação correta é: 'O alarme dispara e a equipe não sai em prontidão.' As alternativas C e D são equivalentes à original, não sua negação.",
+    "id": 21
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Raciocínio Lógico",
+    "enunciado": "Assinale a alternativa que apresenta uma proposição logicamente equivalente à sentença: \"Se chove forte na região serrana, então o risco de deslizamento aumenta.\"",
+    "alternativas": [
+      "A) Se o risco de deslizamento aumenta, então chove forte na região serrana.",
+      "B) Se não chove forte na região serrana, então o risco de deslizamento não aumenta.",
+      "C) Chove forte na região serrana ou o risco de deslizamento aumenta.",
+      "D) Chove forte na região serrana e o risco de deslizamento não aumenta.",
+      "E) Se o risco de deslizamento não aumenta, então não chove forte na região serrana."
+    ],
+    "correta": 4,
+    "comentario": "Gabarito E. Pela equivalência da contrapositiva, toda condicional (P → Q) é logicamente equivalente a (¬Q → ¬P). Invertendo e negando ambas as proposições, obtém-se: 'Se o risco de deslizamento não aumenta, então não chove forte na região serrana.'",
+    "id": 22
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Raciocínio Lógico",
+    "enunciado": "Considere verdadeiras as duas premissas abaixo:\n\nI. Todo guarda-vidas é excelente nadador.\nII. Alguns bombeiros são guarda-vidas.\n\nCom base exclusivamente nessas premissas, é necessariamente correto concluir que:",
+    "alternativas": [
+      "A) alguns bombeiros são excelentes nadadores.",
+      "B) todo excelente nadador é guarda-vidas.",
+      "C) nenhum bombeiro é excelente nadador.",
+      "D) todo excelente nadador é bombeiro.",
+      "E) todo bombeiro é excelente nadador."
+    ],
+    "correta": 0,
+    "comentario": "Gabarito A. Como o conjunto dos guarda-vidas está totalmente contido no conjunto dos excelentes nadadores (I) e existe ao menos um bombeiro pertencente ao conjunto dos guarda-vidas (II), esses bombeiros pertencem necessariamente ao conjunto dos excelentes nadadores. Portanto, alguns bombeiros são excelentes nadadores.",
+    "id": 23
+  },
+  {
+    "bloco": "Bloco I",
+    "disciplina": "Raciocínio Lógico",
+    "enunciado": "Observe a sequência numérica a seguir, construída segundo uma lei de formação lógica:\n\n4, 7, 13, 25, 49, ...\n\nMantendo-se o mesmo padrão, qual é o próximo número dessa sequência?",
+    "alternativas": [
+      "A) 99",
+      "B) 97",
+      "C) 85",
+      "D) 95",
+      "E) 73"
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. Cada termo a partir do segundo é obtido dobrando o anterior e subtraindo 1 (aₙ₊₁ = 2·aₙ − 1), o que equivale a somar diferenças que dobram a cada passo (+3, +6, +12, +24, +48). Assim, o próximo termo é 2 × 49 − 1 = 97 (ou 49 + 48 = 97).",
+    "id": 24
+  },
+  {
+    "id": 25,
     "bloco": "Bloco II",
     "disciplina": "Física",
     "enunciado": "Uma viatura de resgate parte do repouso e acelera uniformemente a 2 m/s² durante 10 segundos em uma via retilínea. Qual distância total ela percorre nesse intervalo?",
@@ -165,7 +375,7 @@
     "comentario": "Gabarito C. No MRUV partindo do repouso (v0 = 0): ΔS = (a × t²) / 2 = (2 × 10²) / 2 = 100 metros."
   },
   {
-    "id": 12,
+    "id": 26,
     "bloco": "Bloco II",
     "disciplina": "Física",
     "enunciado": "Sobre a pressão hidrostática em um líquido homogêneo em equilíbrio (Teorema de Stevin), considerando g = 10 m/s² e densidade da água = 1.000 kg/m³, qual é o acréscimo de pressão a 10 metros de profundidade?",
@@ -180,7 +390,7 @@
     "comentario": "Gabarito C. ΔP = d × g × h = 1.000 × 10 × 10 = 100.000 Pa (≈ 1 atm). A cada 10 metros de coluna d'água, a pressão aumenta aproximadamente 1 atmosfera!"
   },
   {
-    "id": 13,
+    "id": 27,
     "bloco": "Bloco II",
     "disciplina": "Física",
     "enunciado": "Na transmissão de calor durante um incêndio em ambiente fechado, o processo que ocorre predominantemente pela movimentação de massas de ar quente (menos denso) subindo e ar frio descendo chama-se:",
@@ -195,7 +405,52 @@
     "comentario": "Gabarito B. A convecção ocorre em fluidos (líquidos e gases) devido às diferenças de densidade provocadas pelo aquecimento. É o principal mecanismo de propagação vertical de fumaça e calor."
   },
   {
-    "id": 14,
+    "bloco": "Bloco II",
+    "disciplina": "Física",
+    "enunciado": "Durante um deslocamento de emergência em uma avenida retilínea no Recife, uma viatura Auto Bomba Tanque (ABT) do CBM PE parte do repouso com aceleração escalar constante de 2,0 m/s² durante 10 s. Ao final desse intervalo, o motorista mantém a velocidade alcançada constante por mais 20 s. Qual é a distância total percorrida pela viatura nesses 30 s?",
+    "alternativas": [
+      "A) 300 m",
+      "B) 400 m",
+      "C) 500 m",
+      "D) 600 m",
+      "E) 900 m"
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Na primeira etapa (MRUV), com v₀ = 0, a = 2,0 m/s² e t₁ = 10 s, temos Δs₁ = v₀·t₁ + (a·t₁²)/2 = 0 + (2,0 × 100)/2 = 100 m, e a velocidade atingida é v = v₀ + a·t₁ = 2,0 × 10 = 20 m/s. Na segunda etapa (MRU), por t₂ = 20 s a 20 m/s, temos Δs₂ = v·t₂ = 20 × 20 = 400 m. Somando os trechos: Δs_total = 100 + 400 = 500 m.",
+    "id": 28
+  },
+  {
+    "bloco": "Bloco II",
+    "disciplina": "Física",
+    "enunciado": "Em um treinamento operacional, dois bombeiros arrastam horizontalmente uma caixa de equipamentos de massa 40 kg sobre um piso plano e horizontal cujo coeficiente de atrito cinético é μc = 0,25. Considerando a aceleração da gravidade g = 10 m/s² e sabendo que a força horizontal resultante exercida pela dupla sobre a caixa é de 180 N, qual é o módulo da aceleração adquirida pela caixa?",
+    "alternativas": [
+      "A) 1,5 m/s²",
+      "B) 2,0 m/s²",
+      "C) 2,5 m/s²",
+      "D) 4,5 m/s²",
+      "E) 7,0 m/s²"
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. Como o piso é horizontal, a força normal equilibra o peso: N = P = m·g = 40 × 10 = 400 N. A força de atrito cinético vale Fat = μc·N = 0,25 × 400 = 100 N. Pela 2ª Lei de Newton, F_R = F - Fat = 180 - 100 = 80 N. Logo, a = F_R / m = 80 / 40 = 2,0 m/s².",
+    "id": 29
+  },
+  {
+    "bloco": "Bloco II",
+    "disciplina": "Física",
+    "enunciado": "Uma motobomba empregada em uma operação de abastecimento eleva 600 litros de água (densidade 1,0 kg/L) a uma altura vertical de 15 m em exatamente 30 s, com velocidade constante. Adotando g = 10 m/s² e desprezando perdas dissipativas, qual é a potência mecânica útil desenvolvida pela motobomba?",
+    "alternativas": [
+      "A) 1,0 kW",
+      "B) 1,5 kW",
+      "C) 2,5 kW",
+      "D) 3,0 kW",
+      "E) 4,5 kW"
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. A massa de água elevada é m = 600 kg. O trabalho realizado contra a gravidade é τ = m·g·h = 600 × 10 × 15 = 90.000 J. A potência útil é dada por P = τ / Δt = 90.000 / 30 = 3.000 W = 3,0 kW.",
+    "id": 30
+  },
+  {
+    "id": 31,
     "bloco": "Bloco II",
     "disciplina": "Biologia",
     "enunciado": "No sistema circulatório humano, qual vaso sanguíneo transporta sangue RICO em oxigênio dos pulmões de volta para o átrio esquerdo do coração?",
@@ -210,7 +465,7 @@
     "comentario": "Gabarito D. Pegadinha clássica de Biologia! As veias pulmonares trazem sangue arterial (oxigenado) dos pulmões para o átrio esquerdo, enquanto a artéria pulmonar leva sangue venoso do ventrículo direito aos pulmões."
   },
   {
-    "id": 15,
+    "id": 32,
     "bloco": "Bloco II",
     "disciplina": "Biologia",
     "enunciado": "A organela citoplasmática responsável pela maior parte da produção de energia (ATP) por meio da respiração celular aeróbica é:",
@@ -225,7 +480,7 @@
     "comentario": "Gabarito C. As mitocôndrias executam o Ciclo de Krebs e a cadeia respiratória, sintetizando a maior parcela do ATP celular."
   },
   {
-    "id": 16,
+    "id": 33,
     "bloco": "Bloco II",
     "disciplina": "Biologia",
     "enunciado": "Em relação às arboviroses de relevância sanitária no Brasil (como dengue, zika e chikungunya), assinale a afirmação CORRETA:",
@@ -240,7 +495,52 @@
     "comentario": "Gabarito B. Dengue, zika e chikungunya são viroses transmitidas pela fêmea do Aedes aegypti (que precisa de sangue para maturação dos ovos). Plasmodium causa malária."
   },
   {
-    "id": 17,
+    "bloco": "Bloco II",
+    "disciplina": "Biologia",
+    "enunciado": "No interior das células eucarióticas animais, diferentes organelas atuam de forma coordenada para garantir o metabolismo e a homeostase celular. Acerca da estrutura e da função dessas organelas, assinale a alternativa correta.",
+    "alternativas": [
+      "A) Os ribossomos são organelas membranosas exclusivas de eucariontes e atuam na digestão intracelular de partículas fagocitadas.",
+      "B) As mitocôndrias apresentam dupla membrana e DNA próprio, constituindo o principal sítio da respiração celular aeróbica e da síntese de ATP.",
+      "C) O complexo golgiense é responsável pela replicação do DNA nuclear durante a fase S da interfase.",
+      "D) O retículo endoplasmático liso (agranular) possui ribossomos aderidos à sua superfície e atua exclusivamente na tradução de proteínas secretórias.",
+      "E) Os lisossomos realizam a fotossíntese em células vegetais por abrigarem pigmentos de clorofila em seus tilacoides."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. As mitocôndrias têm dupla membrana, DNA circular próprio e ribossomos 70S (evidência da teoria endossimbiótica), sendo responsáveis pela respiração celular aeróbica (ciclo de Krebs e cadeia respiratória) e grande produção de ATP. Ribossomos não são membranosos e sintetizam proteínas (A); complexo golgiense empacota e secreta substâncias (C); retículo liso não tem ribossomos e sintetiza lipídios/desintoxica (D); fotossíntese ocorre nos cloroplastos (E).",
+    "id": 34
+  },
+  {
+    "bloco": "Bloco II",
+    "disciplina": "Biologia",
+    "enunciado": "No atendimento pré-hospitalar a vítimas de inalação de fumaça ou parada cardiorrespiratória, é fundamental compreender o trajeto do sangue e as trocas gasosas humanas. Em relação aos sistemas circulatório e respiratório, assinale a alternativa correta.",
+    "alternativas": [
+      "A) A hematose ocorre nos brônquios principais, onde o gás carbônico é convertido quimicamente em oxigênio por enzimas respiratórias.",
+      "B) As artérias pulmonares conduzem sangue arterial, rico em oxigênio, dos pulmões diretamente para o átrio esquerdo do coração.",
+      "C) O sangue venoso trazido pelas veias cavas entra no átrio direito, passa ao ventrículo direito e segue pela artéria pulmonar até os pulmões para realizar a hematose nos alvéolos.",
+      "D) O sangue arterial bombeado pelo ventrículo esquerdo deixa o coração pela veia aorta em direção aos tecidos sistêmicos.",
+      "E) Durante a inspiração normal, o músculo diafragma relaxa e se eleva, ampliando o volume torácico e permitindo a entrada de ar nos pulmões."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Na pequena circulação (pulmonar), o sangue venoso chega ao átrio direito pelas veias cavas superior e inferior, passa pela valva tricúspide ao ventrículo direito e sai pela artéria pulmonar rumo aos pulmões, onde ocorre a hematose (troca gasosa por difusão) nos alvéolos. Em (A), hematose ocorre nos alvéolos por difusão, sem conversão química; em (B), artérias pulmonares levam sangue venoso; em (D), a aorta é uma artéria; em (E), na inspiração o diafragma contrai e desce.",
+    "id": 35
+  },
+  {
+    "bloco": "Bloco II",
+    "disciplina": "Biologia",
+    "enunciado": "A fibrose cística é uma condição genética humana determinada por herança autossômica recessiva (alelo 'a'). Considere um casal fenotipicamente normal em que ambos os cônjuges são heterozigotos (Aa) para essa característica. A probabilidade de o primeiro filho do casal nascer afetado pela doença e a probabilidade de, sabendo-se que a criança nasceu fenotipicamente normal, ela ser heterozigota (portadora do alelo recessivo) são, respectivamente:",
+    "alternativas": [
+      "A) 1/4 e 1/2.",
+      "B) 1/2 e 1/4.",
+      "C) 1/4 e 1/3.",
+      "D) 1/4 e 2/3.",
+      "E) 3/4 e 2/3."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. Do cruzamento Aa × Aa resultam 4 combinações equiprováveis: 1 AA (normal), 2 Aa (normais portadores) e 1 aa (afetado). Assim, a probabilidade de o primeiro filho ser afetado (aa) é 1/4. Já sabendo-se que a criança é fenotipicamente normal, exclui-se o genótipo aa e restam 3 possibilidades igualmente prováveis (AA, Aa, Aa), das quais 2 são heterozigotas: probabilidade condicional = 2/3.",
+    "id": 36
+  },
+  {
+    "id": 37,
     "bloco": "Bloco III",
     "disciplina": "Direito Constitucional",
     "enunciado": "Conforme o art. 144 da Constituição Federal de 1988, aos Corpos de Bombeiros Militares, além das atribuições definidas em lei, incumbe expressamente a execução de atividades de:",
@@ -255,7 +555,7 @@
     "comentario": "Gabarito C. Art. 144, § 5º da CF/88: 'às polícias militares cabem a polícia ostensiva e a preservação da ordem pública; aos corpos de bombeiros militares, além das atribuições definidas em lei, incumbe a execução de atividades de defesa civil.' Questão obrigatória em provas de CBM!"
   },
   {
-    "id": 18,
+    "id": 38,
     "bloco": "Bloco III",
     "disciplina": "Direito Constitucional",
     "enunciado": "Segundo o art. 5º, inciso XI, da Constituição Federal, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, SALVO em caso de:",
@@ -270,7 +570,7 @@
     "comentario": "Gabarito B. Texto literal do art. 5º, XI da CF/88. Em caso de flagrante delito, desastre ou para prestar socorro, a entrada pode ocorrer a qualquer hora (dia ou noite). Por determinação judicial, APENAS durante o dia."
   },
   {
-    "id": 19,
+    "id": 39,
     "bloco": "Bloco III",
     "disciplina": "Direito Constitucional",
     "enunciado": "De acordo com o art. 144, § 6º, da Constituição Federal, as polícias militares e os corpos de bombeiros militares são forças auxiliares e reserva do Exército, subordinando-se, juntamente com as polícias civis e as polícias penais estaduais e distrital, aos:",
@@ -285,7 +585,7 @@
     "comentario": "Gabarito D. Art. 144, § 6º da CF/88: subordinação direta aos Governadores dos Estados, do Distrito Federal e dos Territórios."
   },
   {
-    "id": 20,
+    "id": 40,
     "bloco": "Bloco III",
     "disciplina": "Direito Constitucional",
     "enunciado": "Qual dos remédios constitucionais previstos no art. 5º da CF/88 é cabível para proteger direito líquido e certo, NÃO amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública?",
@@ -300,37 +600,37 @@
     "comentario": "Gabarito C. Art. 5º, LXIX da CF/88 define exatamente o Mandado de Segurança com caráter residual (quando não couber HC nem HD)."
   },
   {
-    "id": 21,
     "bloco": "Bloco III",
-    "disciplina": "História de Pernambuco",
-    "enunciado": "O movimento emancipacionista ocorrido em Pernambuco em 1817, que chegou a instalar um governo provisório republicano por cerca de 75 dias no Recife antes de ser reprimido pela Coroa Portuguesa, ficou conhecido como:",
+    "disciplina": "Direito Constitucional",
+    "enunciado": "A Constituição da República Federativa do Brasil de 1988 estabelece, em seu Título I, os princípios fundamentais que estruturam o Estado brasileiro, distinguindo fundamentos, objetivos fundamentais e princípios das relações internacionais. Nos termos expressos do art. 3º da Constituição Federal, constitui um dos objetivos fundamentais da República Federativa do Brasil:",
     "alternativas": [
-      "A) Guerra dos Mascates.",
-      "B) Revolução Pernambucana de 1817.",
-      "C) Confederação do Equador.",
-      "D) Revolução Praieira.",
-      "E) Insurreição Pernambucana."
+      "A) a dignidade da pessoa humana e o pluralismo político.",
+      "B) a autodeterminação dos povos e a não intervenção.",
+      "C) erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais.",
+      "D) o repúdio ao terrorismo e ao racismo.",
+      "E) os valores sociais do trabalho e da livre iniciativa."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. O art. 3º, III, da CF/88 elenca expressamente entre os objetivos fundamentais da República Federativa do Brasil erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais. As alternativas A e E trazem fundamentos (art. 1º), enquanto B e D trazem princípios que regem as relações internacionais (art. 4º).",
+    "id": 41
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "Direito Constitucional",
+    "enunciado": "Durante um plantão noturno no Recife, uma guarnição do Corpo de Bombeiros Militar de Pernambuco é acionada para conter um princípio de incêndio em uma residência fechada, cujo morador encontra-se desacordado no interior do imóvel. À luz do art. 5º, XI, da Constituição Federal de 1988, sobre a inviolabilidade do domicílio, assinale a alternativa correta.",
+    "alternativas": [
+      "A) A guarnição somente poderá ingressar no imóvel após obter autorização judicial expressa, ainda que haja risco imediato à vida.",
+      "B) O ingresso sem consentimento do morador é constitucionalmente admitido a qualquer hora do dia ou da noite em caso de flagrante delito ou desastre, ou para prestar socorro, reservando-se o ingresso por determinação judicial apenas ao período diurno.",
+      "C) A Constituição autoriza a entrada na casa sem consentimento do morador apenas durante o dia, inclusive nas hipóteses de desastre e prestação de socorro.",
+      "D) A inviolabilidade domiciliar não admite exceções durante o período noturno, devendo a guarnição aguardar o amanhecer ou a autorização de um familiar.",
+      "E) A determinação judicial autoriza a entrada no domicílio sem consentimento do morador em qualquer horário, desde que acompanhada por agente de segurança pública."
     ],
     "correta": 1,
-    "comentario": "Gabarito B. A Revolução Pernambucana de 1817 (6 de março — Data Magna de Pernambuco!) teve caráter republicano e emancipacionista. A Confederação do Equador ocorreu em 1824 e a Praieira em 1848."
+    "comentario": "Gabarito B. Conforme o art. 5º, XI, da CF/88, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, ou para prestar socorro (a qualquer hora do dia ou da noite), ou, durante o dia, por determinação judicial.",
+    "id": 42
   },
   {
-    "id": 22,
-    "bloco": "Bloco III",
-    "disciplina": "História de Pernambuco",
-    "enunciado": "A Guerra dos Mascates (1710–1711), conflito colonial marcante na história de Pernambuco, opôs principalmente:",
-    "alternativas": [
-      "A) Senhores de engenho de Olinda contra comerciantes portugueses do Recife.",
-      "B) Invasores holandeses contra tropas espanholas no sertão do Araripe.",
-      "C) Quilombolas de Palmares contra a Confederação do Equador.",
-      "D) Trabalhadores portuários de Suape contra fazendeiros de Petrolina.",
-      "E) Militares republicanos contra forças imperiais de Dom Pedro II."
-    ],
-    "correta": 0,
-    "comentario": "Gabarito A. A disputa envolveu a aristocracia açucareira decadente de Olinda e os comerciantes ('mascates') do Recife, que buscavam emancipação política com a elevação do Recife à condição de vila."
-  },
-  {
-    "id": 23,
+    "id": 43,
     "bloco": "Bloco III",
     "disciplina": "Atualidades",
     "enunciado": "No contexto das mudanças climáticas e gestão de desastres no Brasil, os eventos de chuvas extremas em áreas urbanas densamente ocupadas têm reforçado a importância integrada da Defesa Civil em qual pilar prioritário?",
@@ -345,7 +645,7 @@
     "comentario": "Gabarito B. A Política Nacional de Proteção e Defesa Civil prioriza a gestão integrada de riscos: prevenção, mitigação, preparação, alertas precoces (Cell Broadcast / Defesa Civil Alerta) e resposta."
   },
   {
-    "id": 24,
+    "id": 44,
     "bloco": "Bloco III",
     "disciplina": "Atualidades",
     "enunciado": "Em relação à matriz energética brasileira e à transição energética global debatida em conferências climáticas (COPs), o Nordeste brasileiro — incluindo Pernambuco — destaca-se estrategicamente pela expansão de:",
@@ -358,5 +658,155 @@
     ],
     "correta": 1,
     "comentario": "Gabarito B. O Nordeste lidera a geração eólica e solar no Brasil e concentra hubs estratégicos (como o Complexo de Suape em PE) para projetos de hidrogênio verde e transição energética."
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "Atualidades",
+    "enunciado": "No fortalecimento das políticas brasileiras de prevenção e resposta a desastres climáticos, o Governo Federal implementou a ferramenta 'Defesa Civil Alerta', progressivamente expandida para todo o território nacional. Qual é a principal inovação operacional desse sistema em comparação ao antigo envio de avisos por SMS?",
+    "alternativas": [
+      "A) Substitui a atuação presencial dos Corpos de Bombeiros por notificações enviadas exclusivamente por e-mail institucional.",
+      "B) Utiliza a tecnologia cell broadcast nas redes móveis 4G e 5G para emitir alertas sonoros e visuais sobrepostos na tela de celulares localizados na área de risco, sem necessidade de cadastro prévio do cidadão.",
+      "C) Exige que o morador instale um aplicativo pago e mantenha o aparelho conectado a uma rede Wi-Fi residencial para receber o aviso.",
+      "D) Funciona apenas mediante solicitação individual da prefeitura após a ocorrência do desastre, sem finalidade preventiva.",
+      "E) Restringe-se à comunicação interna entre quartéis militares, sendo vedado o envio de mensagens à população civil."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. O Defesa Civil Alerta utiliza a tecnologia de transmissão via célula (cell broadcast) nas redes 4G e 5G, disparando alertas sonoros (mesmo no modo silencioso, em níveis extremos) e pop-ups diretamente nos celulares dentro da área georreferenciada de risco, dispensando cadastro prévio.",
+    "id": 45
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "Atualidades",
+    "enunciado": "Nos últimos anos, eventos climáticos extremos — como chuvas intensas em áreas urbanas de encosta na Região Metropolitana do Recife, enchentes históricas no Rio Grande do Sul e secas severas na Amazônia e no Pantanal — colocaram a gestão de riscos de desastres no centro da agenda pública brasileira. Sobre esse cenário, assinale a alternativa correta.",
+    "alternativas": [
+      "A) Os desastres socioambientais decorrem exclusivamente de fenômenos naturais imprevisíveis, sem relação com ocupação desordenada do solo ou infraestrutura urbana.",
+      "B) O monitoramento hidrometeorológico foi desativado no Brasil, transferindo-se toda a análise de risco para empresas privadas estrangeiras.",
+      "C) A mitigação de danos exige integração entre monitoramento científico de alertas, ordenamento territorial preventivo, adaptação climática e resposta coordenada do Sistema Nacional de Proteção e Defesa Civil.",
+      "D) A urbanização acelerada em áreas de várzea e encostas íngremes reduz a vulnerabilidade populacional diante de chuvas extremas.",
+      "E) A ocorrência simultânea de enchentes no Sul e estiagens no Norte demonstra que as mudanças climáticas não afetam o regime hidrológico brasileiro."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. A gestão moderna de riscos de desastres combina monitoramento técnico-científico (como o realizado pelo Cemaden), planejamento urbano e adaptação climática para reduzir vulnerabilidades, além de resposta integrada do SINPDEC e dos Corpos de Bombeiros.",
+    "id": 46
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "Atualidades",
+    "enunciado": "A Região Nordeste consolidou-se como protagonista da transição energética brasileira, atraindo investimentos estratégicos em complexos industriais portuários, como Suape (PE) e Pecém (CE). Nesse contexto, o chamado 'hidrogênio verde' (H2V) destaca-se porque:",
+    "alternativas": [
+      "A) é produzido por meio da eletrólise da água utilizando eletricidade gerada por fontes renováveis, como a solar e a eólica, com baixíssima emissão de gases de efeito estufa.",
+      "B) depende exclusivamente da queima de carvão mineral e petróleo bruto em termelétricas costeiras.",
+      "C) é um combustível fóssil extraído do pré-sal nordestino por meio de refinarias convencionais.",
+      "D) substitui integralmente o uso da energia solar fotovoltaica, tornando dispensáveis os parques eólicos da região.",
+      "E) não possui aplicação industrial ou logística, sendo empregado apenas na iluminação pública residencial."
+    ],
+    "correta": 0,
+    "comentario": "Gabarito A. O hidrogênio verde (H2V) é obtido pela separação das moléculas de água (eletrólise) alimentada por energia elétrica de fontes limpas e renováveis (como solar e eólica, abundantes no Nordeste), sendo vetor-chave para descarbonizar setores industriais e de transporte pesado.",
+    "id": 47
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "Atualidades",
+    "enunciado": "A adoção crescente de sistemas de Inteligência Artificial (IA) na administração pública brasileira — empregados desde a triagem de atendimentos digitais até a análise preditiva de emergências — impõe desafios relevantes de governança. À luz dos debates contemporâneos sobre regulação de IA e da Lei Geral de Proteção de Dados Pessoais (LGPD), assinale a alternativa correta.",
+    "alternativas": [
+      "A) Órgãos públicos estão integralmente dispensados de cumprir a LGPD quando utilizam ferramentas automatizadas de análise de dados.",
+      "B) A adoção de algoritmos no setor público elimina automaticamente qualquer possibilidade de erro ou viés discriminatório nas decisões estatais.",
+      "C) A transparência algorítmica e a supervisão humana devem ser dispensadas em serviços públicos para acelerar o processamento de dados sensíveis.",
+      "D) O uso responsável de IA no setor público exige proteção de dados pessoais, segurança da informação, transparência, auditabilidade e supervisão humana para mitigar riscos de vieses e violações de direitos.",
+      "E) A Constituição Federal proíbe o emprego de qualquer tecnologia de automação ou aprendizado de máquina em atividades administrativas estatais."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. A governança ética e jurídica da IA no setor público deve alinhar-se à LGPD (Lei nº 13.709/2018) e ao direito fundamental à proteção de dados (art. 5º, LXXIX, CF/88), assegurando transparência, segurança, mitigação de vieses e supervisão humana.",
+    "id": 48
+  },
+  {
+    "id": 49,
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "O movimento emancipacionista ocorrido em Pernambuco em 1817, que chegou a instalar um governo provisório republicano por cerca de 75 dias no Recife antes de ser reprimido pela Coroa Portuguesa, ficou conhecido como:",
+    "alternativas": [
+      "A) Guerra dos Mascates.",
+      "B) Revolução Pernambucana de 1817.",
+      "C) Confederação do Equador.",
+      "D) Revolução Praieira.",
+      "E) Insurreição Pernambucana."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. A Revolução Pernambucana de 1817 (6 de março — Data Magna de Pernambuco!) teve caráter republicano e emancipacionista. A Confederação do Equador ocorreu em 1824 e a Praieira em 1848."
+  },
+  {
+    "id": 50,
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "A Guerra dos Mascates (1710–1711), conflito colonial marcante na história de Pernambuco, opôs principalmente:",
+    "alternativas": [
+      "A) Senhores de engenho de Olinda contra comerciantes portugueses do Recife.",
+      "B) Invasores holandeses contra tropas espanholas no sertão do Araripe.",
+      "C) Quilombolas de Palmares contra a Confederação do Equador.",
+      "D) Trabalhadores portuários de Suape contra fazendeiros de Petrolina.",
+      "E) Militares republicanos contra forças imperiais de Dom Pedro II."
+    ],
+    "correta": 0,
+    "comentario": "Gabarito A. A disputa envolveu a aristocracia açucareira decadente de Olinda e os comerciantes ('mascates') do Recife, que buscavam emancipação política com a elevação do Recife à condição de vila."
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "No sistema de capitanias hereditárias instituído pela Coroa Portuguesa na década de 1530, a Capitania de Pernambuco destacou-se como a mais próspera da América Portuguesa durante o período colonial. Assinale a alternativa que identifica corretamente o seu primeiro donatário e os fatores estruturais desse êxito econômico.",
+    "alternativas": [
+      "A) Martim Afonso de Sousa; exploração intensiva de ouro de aluvião no sertão do São Francisco.",
+      "B) Tomé de Sousa; comércio exclusivo de especiarias orientais em portos livres de tributação.",
+      "C) Duarte Coelho; combinação de solo fértil de massapê, clima favorável à cana-de-açúcar, proximidade relativa da Europa e sistema de engenhos baseado em latifúndio, monocultura exportadora e trabalho escravizado.",
+      "D) Mem de Sá; predomínio de pequenas propriedades familiares voltadas unicamente ao mercado interno colonial.",
+      "E) Pedro Álvares Cabral; extração mecanizada de algodão destinada às indústrias têxteis inglesas já no século XVI."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Duarte Coelho recebeu a Capitania de Pernambuco em 1534 (chegando em 1535) e fundou Igarassu e Olinda. O êxito açucareiro resultou do solo de massapê na Zona da Mata, do clima tropical úmido, da menor distância marítima até a Europa e do modelo de plantation (latifúndio, monocultura para exportação e mão de obra escravizada).",
+    "id": 51
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "Durante o domínio neerlandês no Nordeste brasileiro (1630–1654), a administração de João Maurício de Nassau-Siegen (1637–1644) marcou profundamente a história de Pernambuco. Entre as características do governo de Nassau no Recife, destaca-se:",
+    "alternativas": [
+      "A) o impulsionamento urbano do Recife (Cidade Maurícia) com obras públicas e pontes, a relativa tolerância religiosa — que permitiu o funcionamento da primeira sinagoga das Américas — e o patrocínio de artistas e cientistas europeus.",
+      "B) a imediata abolição da escravidão africana nos engenhos pernambucanos e a distribuição igualitária das terras açucareiras aos indígenas.",
+      "C) a transferência definitiva da capital holandesa para Salvador e o abandono total da produção açucareira na Zona da Mata.",
+      "D) a proibição absoluta do culto católico e a expulsão imediata de todos os senhores de engenho luso-brasileiros da capitania.",
+      "E) a ruptura militar de Nassau com a Companhia das Índias Ocidentais para proclamar a independência republicana de Pernambuco em 1640."
+    ],
+    "correta": 0,
+    "comentario": "Gabarito A. Sob Maurício de Nassau (1637–1644), Recife passou por grande modernização urbanística (Cidade Maurícia, pontes, palácios e jardins), viveu relativa tolerância religiosa (incluindo a Sinagoga Kahal Zur Israel) e recebeu artistas e naturalistas como Frans Post, Albert Eckhout, Willem Piso e Georg Marcgrave.",
+    "id": 52
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "Formado no final do século XVI e consolidado ao longo do século XVII na Serra da Barriga — região então pertencente à Capitania de Pernambuco —, o Quilombo dos Palmares representou o mais emblemático e duradouro foco de resistência negra à escravidão nas Américas. Sobre a história de Palmares, assinale a alternativa correta.",
+    "alternativas": [
+      "A) Tratava-se de um pequeno acampamento temporário que resistiu apenas por cinco anos antes de ser desfeito pelas tropas holandesas.",
+      "B) Era formado exclusivamente por indígenas catequizados, sem participação de africanos escravizados fugidos dos engenhos.",
+      "C) Foi dissolvido pacificamente por meio de um acordo definitivo assinado por Zumbi dos Palmares com o governador de Pernambuco, que libertou todos os escravizados da capitania.",
+      "D) Estruturava-se como uma confederação de mocambos, como o de Macaco, teve em Ganga Zumba e Zumbi dos Palmares suas principais lideranças e foi destruído em 1694 pela expedição liderada pelo bandeirante Domingos Jorge Velho.",
+      "E) Surgiu somente no século XIX, durante o Segundo Reinado, em apoio direto às reivindicações da Revolução Praieira."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. O Quilombo dos Palmares, situado na Serra da Barriga (território da antiga Capitania de Pernambuco, atual Alagoas), organizava-se em diversos mocambos (destacando-se Macaco), resistiu por cerca de um século sob lideranças como Ganga Zumba e Zumbi, e teve seu principal núcleo destruído em 1694 pelas forças comandadas por Domingos Jorge Velho.",
+    "id": 53
+  },
+  {
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "Celebrada oficialmente como a Data Magna de Pernambuco, a data de 6 de março remete à eclosão da Revolução Pernambucana de 1817. Assinale a alternativa que apresenta corretamente as características desse movimento histórico.",
+    "alternativas": [
+      "A) Foi uma revolta de caráter monarquista e conservador que buscou reforçar os tributos enviados à Corte joanina no Rio de Janeiro.",
+      "B) Teve caráter republicano, separatista e emancipacionista, influenciado por ideais iluministas e impulsionado pela crise econômica regional e pela elevada carga tributária imposta pela Corte no Rio de Janeiro, chegando a instalar um Governo Provisório republicano no Recife.",
+      "C) Limitou-se a uma disputa local entre comerciantes de Recife e senhores de engenho de Olinda pela elevação do povoado do Recife à condição de vila.",
+      "D) Foi deflagrada em reação direta à promulgação da Constituição republicana brasileira de 1891.",
+      "E) Obteve apoio militar imediato de Dom João VI, que reconheceu a independência de Pernambuco sem repressão aos líderes do movimento."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. Deflagrada em 6 de março de 1817 (Data Magna de Pernambuco), a Revolução Pernambucana teve inspiração iluminista, caráter republicano e emancipacionista, mobilizou diferentes setores sociais (como Domingos José Martins, Padre João Ribeiro e Frei Caneca) e manteve um Governo Provisório por mais de dois meses antes de ser duramente reprimida pelas forças reais.",
+    "id": 54
   }
 ]

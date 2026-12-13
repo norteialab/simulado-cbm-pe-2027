@@ -1,0 +1,227 @@
+{
+  "guia_geral": {
+    "regras": "Texto dissertativo-argumentativo em prosa, de 15 a 20 linhas (mínimo rigoroso: 15; máximo: 20), valendo até 40 pontos. Evite 1ª pessoa ('eu acho'), gírias e rasuras.",
+    "distribuicao_linhas": [
+      {
+        "etapa": "1º Parágrafo — Introdução",
+        "linhas": "3 a 4 linhas",
+        "funcao": "Contextualizar o tema + apresentar tese clara com 2 pontos que serão desenvolvidos."
+      },
+      {
+        "etapa": "2º Parágrafo — Desenvolvimento 1",
+        "linhas": "5 a 6 linhas",
+        "funcao": "Aprofundar o 1º argumento (causa/problema) com repertório ou exemplo concreto."
+      },
+      {
+        "etapa": "3º Parágrafo — Desenvolvimento 2",
+        "linhas": "5 a 6 linhas",
+        "funcao": "Aprofundar o 2º argumento (consequência/obstáculo) conectado por operador argumentativo."
+      },
+      {
+        "etapa": "4º Parágrafo — Conclusão",
+        "linhas": "4 linhas",
+        "funcao": "Retomar a tese + proposta de intervenção completa (Quem faz + O quê + Como + Para quê)."
+      }
+    ],
+    "conectivos_coringa": {
+      "introducao": [
+        "Sob essa ótica",
+        "Diante desse cenário",
+        "Nesse contexto"
+      ],
+      "desenvolvimento_1": [
+        "Em primeiro plano",
+        "Sob uma primeira análise",
+        "Inicialmente"
+      ],
+      "desenvolvimento_2": [
+        "Ademais",
+        "Além disso",
+        "Outrossim",
+        "Em contrapartida"
+      ],
+      "conclusao": [
+        "Portanto",
+        "Logo",
+        "Diante do exposto",
+        "Em suma"
+      ]
+    }
+  },
+  "propostas_gratuitas": [
+    {
+      "id": 1,
+      "gratuita": true,
+      "eixo": "Defesa Civil & Clima",
+      "titulo": "Eventos climáticos extremos e atuação preventiva da Defesa Civil em áreas urbanas",
+      "frase_tema": "Os desafios da prevenção a desastres climáticos e da atuação da Defesa Civil diante da ocupação desordenada nos centros urbanos brasileiros",
+      "espelho": {
+        "p1_introducao": {
+          "linhas": "3–4 linhas",
+          "o_que_escrever": "Contextualize o agravamento de chuvas extremas e deslizamentos nas cidades brasileiras (especialmente em regiões de morros e encostas, como a Região Metropolitana do Recife) e apresente a tese em dois eixos: (1) déficit de planejamento urbano e moradia segura; (2) insuficiência de ações preventivas permanentes em comparação às respostas meramente emergenciais.",
+          "modelo_pronto": "A intensificação das mudanças climáticas tem ampliado a frequência de alagamentos e deslizamentos nos centros urbanos brasileiros. Diante desse cenário, a prevenção a desastres enfrenta graves entraves ligados tanto à ocupação irregular de áreas de risco quanto à priorização de respostas emergenciais em detrimento do planejamento preventivo."
+        },
+        "p2_desenvolvimento_1": {
+          "linhas": "5–6 linhas",
+          "o_que_escrever": "Inicie com 'Em primeiro plano' e explique como a desigualdade socioespacial empurra populações de baixa renda para encostas íngremes e margens de rios sem drenagem ou contenção. Mostre que o desastre não é apenas 'natural', mas socioambiental, pois o risco é agravado pela ausência histórica de política habitacional e fiscalização do solo.",
+          "repertorio_ou_dado": "Geógrafo Milton Santos (urbanização desigual/excludente) ou a Lei nº 12.608/2012 (Política Nacional de Proteção e Defesa Civil — PNPDEC), que determina a integração entre planejamento urbano e gestão de riscos, lembrando tragédias recentes como as chuvas de maio de 2022 em Pernambuco."
+        },
+        "p3_desenvolvimento_2": {
+          "linhas": "5–6 linhas",
+          "o_que_escrever": "Conecte com 'Ademais' e aborde a cultura reativa da gestão pública: grande parte dos investimentos ocorre apenas após a tragédia, sobrecarregando o Corpo de Bombeiros e a Defesa Civil em resgates de altíssimo risco. Destaque a carência de mapeamento atualizado, obras estruturais de drenagem e planos de contingência treinados com os moradores.",
+          "repertorio_ou_dado": "Princípio da prevenção da PNPDEC (Lei nº 12.608/2012) aliado aos alertas da APAC (Agência Pernambucana de Águas e Clima) e do CEMADEN, demonstrando que o monitoramento só salva vidas quando acompanhado de infraestrutura e evacuação organizada."
+        },
+        "p4_conclusao": {
+          "linhas": "4 linhas",
+          "o_que_escrever": "Retome a tese com 'Portanto' afirmando a urgência de romper o ciclo de tragédias anunciadas e feche com intervenção direta envolvendo poder público municipal/estadual e Defesa Civil integrada ao CBM.",
+          "intervencao_4_elementos": "Agente: Prefeituras, em parceria com a Defesa Civil e o Corpo de Bombeiros Militar. Ação: Ampliar obras de contenção de encostas, realocação habitacional e simulados comunitários de evacuação. Meio: Por meio do direcionamento contínuo de verbas orçamentárias com base no mapeamento de áreas de risco. Finalidade: A fim de reduzir a vulnerabilidade urbana e preservar vidas antes da ocorrência das chuvas extremas."
+        }
+      },
+      "cuidados_no_tema": [
+        "Não culpar apenas a chuva ou a natureza: a banca AOCP valoriza o reconhecimento de fatores urbanos e sociais.",
+        "Não culpabilizar as vítimas que moram em encostas; trate a ocupação irregular como reflexo do déficit habitacional.",
+        "Evitar narrar relatos emocionais ou em 1ª pessoa sobre enchentes; mantenha o tom objetivo e impessoal."
+      ]
+    },
+    {
+      "id": 2,
+      "gratuita": true,
+      "eixo": "Segurança Contra Incêndio",
+      "titulo": "Prevenção de incêndios e construção de uma cultura preventiva na sociedade",
+      "frase_tema": "A importância da fiscalização e da educação preventiva para a redução de incêndios em edificações urbanas no Brasil",
+      "espelho": {
+        "p1_introducao": {
+          "linhas": "3–4 linhas",
+          "o_que_escrever": "Contextualize que grandes incêndios urbanos quase sempre resultam de falhas evitáveis em instalações elétricas, saídas de emergência e ausência de regularização. Apresente a tese com dois pilares: (1) negligência de proprietários e lacunas na fiscalização técnica; (2) baixa difusão da cultura preventiva entre a população.",
+          "modelo_pronto": "Embora o Brasil disponha de normas técnicas rigorosas de segurança contra incêndio, sinistros em edificações ainda causam perdas humanas e materiais evitáveis. Sob essa ótica, o problema persiste devido à irregularidade estrutural de imóveis aliada à fragilidade de uma cultura preventiva no cotidiano da sociedade."
+        },
+        "p2_desenvolvimento_1": {
+          "linhas": "5–6 linhas",
+          "o_que_escrever": "Comece com 'Sob uma primeira análise' e demonstre que muitos estabelecimentos comerciais e residenciais operam sem o Atestado de Regularidade do Corpo de Bombeiros, com extintores vencidos, sobrecarga elétrica e rotas de fuga obstruídas. Explique que tratar a regularização como 'burocracia' ou custo desnecessário multiplica o potencial letal de um foco inicial de fogo.",
+          "repertorio_ou_dado": "Lei nº 13.425/2017 (conhecida como Lei Kiss), que estabeleceu diretrizes gerais sobre medidas de prevenção e combate a incêndio e a desastres em estabelecimentos de reunião de público, além do Código de Segurança Contra Incêndio e Pânico (COSCIP) de Pernambuco."
+        },
+        "p3_desenvolvimento_2": {
+          "linhas": "5–6 linhas",
+          "o_que_escrever": "Use 'Além disso' para abordar o desconhecimento da população sobre condutas básicas de prevenção e reação segura (como manuseio de botijão de GLP, abandono ordenado de ambientes e acionamento rápido pelo 193). Sem educação preventiva desde cedo, o pânico coletivo agrava ocorrências que poderiam ser controladas nos primeiros minutos.",
+          "repertorio_ou_dado": "Conceito de 'prevenção primária' na gestão de riscos e o art. 144, § 5º, da Constituição Federal de 1988, que atribui aos Corpos de Bombeiros Militares a execução de atividades de defesa civil e prevenção, cujo alcance depende da colaboração ativa do cidadão."
+        },
+        "p4_conclusao": {
+          "linhas": "4 linhas",
+          "o_que_escrever": "Com 'Logo', sintetize que prevenir incêndios exige aliar rigor normativo e conscientização cidadã, fechando com proposta de intervenção objetiva em 4 elementos.",
+          "intervencao_4_elementos": "Agente: Poder Executivo estadual e municipal, por intermédio dos Corpos de Bombeiros Militares e secretarias de educação. Ação: Intensificar vistorias periódicas em edificações e promover campanhas educativas sobre segurança doméstica e abandono de área. Meio: Mediante sistemas digitais de controle de regularidade e oficinas anuais em escolas e condomínios. Finalidade: Com o intuito de consolidar a cultura preventiva e minimizar mortes e prejuízos por incêndios."
+        }
+      },
+      "cuidados_no_tema": [
+        "Não restringir o texto apenas a incêndios florestais; o recorte central aqui são edificações urbanas e prevenção estrutural/comportamental.",
+        "Não afirmar que não existem leis no Brasil — as normas existem (Lei 13.425/2017, COSCIP, NBRs), o desafio está no cumprimento e na cultura preventiva.",
+        "Evitar termos vagos como 'falta consciência de todos'; especifique condutas concretas (manutenção elétrica, rotas de fuga, vistoria)."
+      ]
+    },
+    {
+      "id": 3,
+      "gratuita": true,
+      "eixo": "Segurança Pública & Saúde",
+      "titulo": "Saúde mental dos agentes de segurança pública e bombeiros militares",
+      "frase_tema": "Os desafios para a promoção da saúde mental dos profissionais de segurança pública e salvamento no Brasil",
+      "espelho": {
+        "p1_introducao": {
+          "linhas": "3–4 linhas",
+          "o_que_escrever": "Contextualize que policiais e bombeiros militares lidam diariamente com risco de morte, tragédias, jornadas exaustivas e sofrimento humano extremo. Apresente a tese com duas causas centrais: (1) exposição contínua ao estresse ocupacional e a traumas; (2) estigma institucional que dificulta a busca por acompanhamento psicológico.",
+          "modelo_pronto": "Os profissionais de segurança pública e salvamento atuam na linha de frente de ocorrências marcadas por risco iminente e forte carga emocional. Nesse contexto, a preservação da saúde mental dessa categoria encontra obstáculos tanto na rotina de estresse extremo quanto no estigma que ainda cerca o cuidado psicológico nas corporações."
+        },
+        "p2_desenvolvimento_1": {
+          "linhas": "5–6 linhas",
+          "o_que_escrever": "Inicie com 'Em primeiro plano' e analise o desgaste físico e psíquico decorrente de plantões prolongados, déficit de efetivo e contato recorrente com vítimas graves ou fatais em resgates e desastres. Explique como esse acúmulo eleva os índices de ansiedade, depressão, síndrome de burnout e transtorno de estresse pós-traumático (TEPT).",
+          "repertorio_ou_dado": "Organização Mundial da Saúde (OMS), que reconhece a síndrome de burnout como fenômeno ocupacional ligado ao estresse crônico no trabalho, e o art. 196 da Constituição Federal de 1988 (saúde como direito de todos e dever do Estado)."
+        },
+        "p3_desenvolvimento_2": {
+          "linhas": "5–6 linhas",
+          "o_que_escrever": "Introduza com 'Outrossim' a barreira cultural dentro do ambiente operacional: o ideal de invulnerabilidade ('herói inabalável') faz muitos agentes esconderem o adoecimento por medo de julgamento pelos pares, afastamento punitivo ou prejuízo à carreira. Sem escuta sigilosa e preventiva, o sofrimento se agrava e compromete inclusive a tomada de decisão em serviço.",
+          "repertorio_ou_dado": "Lei nº 13.675/2018 (Sistema Único de Segurança Pública — SUSP), que prevê a valorização profissional e a qualidade de vida dos agentes, evidenciando a necessidade de transformar o cuidado psíquico em política permanente e não apenas em resposta tardia."
+        },
+        "p4_conclusao": {
+          "linhas": "4 linhas",
+          "o_que_escrever": "Use 'Portanto' para reafirmar que cuidar de quem salva vidas é condição para a eficiência do serviço público, apresentando uma proposta de intervenção exequível.",
+          "intervencao_4_elementos": "Agente: Secretarias Estaduais de Defesa Social em conjunto com os comandos das corporações militares. Ação: Estruturar programas contínuos de acompanhamento psicológico preventivo e protocolo de acolhimento pós-ocorrências críticas. Meio: Por meio da ampliação de equipes multidisciplinares de saúde com garantia de sigilo funcional e campanhas internas contra o preconceito. Finalidade: A fim de reduzir o adoecimento ocupacional e assegurar o bem-estar e a plena capacidade operacional da tropa."
+        }
+      },
+      "cuidados_no_tema": [
+        "Evitar discurso que desqualifique a hierarquia ou a disciplina militar; foque em política institucional de cuidado e valorização profissional.",
+        "Não usar clichês dramáticos ('ninguém se importa com os heróis'); argumente com clareza sobre carga ocupacional, prevenção e saúde do trabalhador.",
+        "Garantir coerência de 15 a 20 linhas sem misturar estatísticas inventadas: se não souber um percentual exato, cite tendências reais sem inventar números."
+      ]
+    }
+  ],
+  "lista_10_propostas": [
+    {
+      "id": 1,
+      "gratuita": true,
+      "eixo": "Defesa Civil & Clima",
+      "titulo": "Eventos climáticos extremos e atuação preventiva da Defesa Civil em áreas urbanas",
+      "frase_tema": "Os desafios da prevenção a desastres climáticos e da atuação da Defesa Civil diante da ocupação desordenada nos centros urbanos brasileiros"
+    },
+    {
+      "id": 2,
+      "gratuita": true,
+      "eixo": "Segurança Contra Incêndio",
+      "titulo": "Prevenção de incêndios e construção de uma cultura preventiva na sociedade",
+      "frase_tema": "A importância da fiscalização e da educação preventiva para a redução de incêndios em edificações urbanas no Brasil"
+    },
+    {
+      "id": 3,
+      "gratuita": true,
+      "eixo": "Segurança Pública & Saúde",
+      "titulo": "Saúde mental dos agentes de segurança pública e bombeiros militares",
+      "frase_tema": "Os desafios para a promoção da saúde mental dos profissionais de segurança pública e salvamento no Brasil"
+    },
+    {
+      "id": 4,
+      "gratuita": false,
+      "eixo": "Tecnologia & Gestão de Riscos",
+      "titulo": "Tecnologia e sistemas de alerta precoce na mitigação de desastres",
+      "frase_tema": "O papel das tecnologias de monitoramento e dos sistemas de alerta precoce na redução de danos em desastres socioambientais"
+    },
+    {
+      "id": 5,
+      "gratuita": false,
+      "eixo": "Informação & Emergências",
+      "titulo": "Desinformação e fake news em situações de emergência e calamidade pública",
+      "frase_tema": "Os impactos da disseminação de informações falsas durante situações de emergência e calamidade pública no Brasil"
+    },
+    {
+      "id": 6,
+      "gratuita": false,
+      "eixo": "Mobilidade & Trânsito",
+      "titulo": "Mobilidade urbana e redução de sinistros de trânsito",
+      "frase_tema": "Caminhos para a redução de sinistros de trânsito e seus impactos na saúde pública e nos serviços de resgate urbano"
+    },
+    {
+      "id": 7,
+      "gratuita": false,
+      "eixo": "Meio Ambiente & Caatinga",
+      "titulo": "Preservação ambiental, combate a queimadas e proteção dos biomas brasileiros",
+      "frase_tema": "Os desafios do combate às queimadas e da preservação dos biomas brasileiros frente ao avanço das mudanças climáticas"
+    },
+    {
+      "id": 8,
+      "gratuita": false,
+      "eixo": "Cidadania & Prevenção",
+      "titulo": "Educação em primeiros socorros e o papel social dos bombeiros comunitários",
+      "frase_tema": "A relevância da difusão de noções de primeiros socorros e da participação comunitária na redução de mortes evitáveis"
+    },
+    {
+      "id": 9,
+      "gratuita": false,
+      "eixo": "Energia & Sustentabilidade",
+      "titulo": "Transição energética e sustentabilidade no Nordeste brasileiro",
+      "frase_tema": "A transição energética no Nordeste brasileiro: oportunidades de desenvolvimento sustentável e desafios socioambientais e de segurança"
+    },
+    {
+      "id": 10,
+      "gratuita": false,
+      "eixo": "Recursos Hídricos & Urbanismo",
+      "titulo": "Segurança hídrica, saneamento básico e ocupação urbana desordenada",
+      "frase_tema": "Os desafios para garantir a segurança hídrica e o saneamento básico diante da ocupação urbana desordenada no Brasil"
+    }
+  ]
+}

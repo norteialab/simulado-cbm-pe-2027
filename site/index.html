@@ -3,435 +3,770 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulado CBM PE 2027 — Treino Estilo Instituto AOCP</title>
+  <title>Preparatório CBM PE 2027 — Questões, Mapas Mentais, Provas e Redação</title>
   <style>
     :root {
-      --bg: #0f0c0c;
-      --surface: #191414;
-      --surface-2: #241d1d;
-      --border: #382c2c;
-      --text: #fafaf9;
-      --muted: #a8a29e;
+      --bg: #0c0e13;
+      --sidebar: #11131a;
+      --surface: #161922;
+      --surface-2: #1e222e;
+      --border: #272c3a;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
       --red: #dc2626;
-      --red-bright: #ef4444;
+      --red-soft: rgba(220, 38, 38, 0.14);
       --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
       --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --blue: #38bdf8;
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg); color: var(--text); line-height: 1.55;
+      display: flex; min-height: 100vh;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    header {
-      border-bottom: 1px solid var(--border); background: rgba(15, 12, 12, 0.94);
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 268px; flex-shrink: 0; background: var(--sidebar);
+      border-right: 1px solid var(--border); padding: 20px 14px;
+      display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0;
+      z-index: 40; overflow-y: auto; transition: transform 0.22s ease;
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 14px; }
-    .brand { font-weight: 900; font-size: 1.08rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
-    .brand-tag { background: var(--red); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; font-weight: 800; }
+    .brand {
+      display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px;
+      border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--red);
+      display: grid; place-items: center; font-weight: 900; font-size: 1rem; color: #fff;
+    }
+    .brand-title { font-weight: 800; font-size: 0.98rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); }
+
+    .nav-group-label {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #6b7280; font-weight: 700; padding: 10px 12px 6px;
+    }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; background: transparent; border: none; color: #d1d5db;
+      padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; text-align: left; transition: 0.14s ease; margin-bottom: 3px;
+    }
+    .nav-item:hover { background: var(--surface-2); color: #fff; }
+    .nav-item.active { background: var(--red-soft); color: #fff; border: 1px solid rgba(220,38,38,0.35); }
+    .nav-item.cta-nav {
+      margin-top: 10px; background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #11131a; font-weight: 800;
+    }
+    .nav-item.cta-nav:hover { filter: brightness(1.06); }
+    .nav-badge {
+      font-size: 0.72rem; background: var(--surface-2); color: var(--muted);
+      padding: 2px 7px; border-radius: 999px; font-weight: 700;
+    }
+    .nav-item.active .nav-badge { background: var(--red); color: #fff; }
+    .sidebar-footer {
+      margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 0.75rem; color: var(--muted); padding-left: 8px;
+    }
+
+    /* MOBILE TOPBAR */
+    .mobile-bar {
+      display: none; position: fixed; top: 0; left: 0; right: 0; height: 58px;
+      background: rgba(17,19,26,0.95); border-bottom: 1px solid var(--border);
+      padding: 0 16px; align-items: center; justify-content: space-between; z-index: 35;
+      backdrop-filter: blur(8px);
+    }
+    .menu-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: #fff;
+      padding: 8px 12px; border-radius: 9px; font-weight: 700; cursor: pointer;
+    }
+    .overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 38;
+    }
+    .overlay.open { display: block; }
+
+    /* MAIN */
+    .main {
+      margin-left: 268px; flex: 1; padding: 28px 34px 48px; max-width: 1220px; width: 100%;
+    }
+    .view { display: none; animation: fadeIn 0.16s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-head { margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+    .page-head h1 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); letter-spacing: -0.03em; line-height: 1.15; }
+    .page-head p { color: var(--muted); font-size: 0.94rem; margin-top: 4px; max-width: 680px; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
-      border: none; cursor: pointer; text-decoration: none; transition: 0.16s ease;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      border: none; cursor: pointer; text-decoration: none; transition: 0.15s ease;
     }
     .btn-primary { background: var(--red); color: #fff; }
-    .btn-primary:hover { background: var(--red-bright); transform: translateY(-1px); }
-    .btn-gold { background: var(--gold); color: #1c1917; }
-    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-primary:hover { background: #ef4444; transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: #11131a; }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { border-color: var(--red-bright); color: #fff; }
+    .btn-outline:hover { border-color: var(--gold); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
 
-    .hero { padding: 48px 0 28px; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 28px; align-items: center; }
-    .pill-alert {
-      display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
     }
-    h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 22px; }
-    .countdown-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
-    }
-    .countdown-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
-    .cd-cell { background: var(--surface-2); border-radius: 10px; padding: 12px; text-align: center; }
-    .cd-num { font-size: 1.6rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .cd-lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
 
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 16px; }
-    .tab-btn {
-      padding: 10px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
-      color: var(--muted); font-weight: 700; cursor: pointer;
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
     }
-    .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .stat-lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 1.65rem; font-weight: 900; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 24px; }
-    .q-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .q-badge { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--gold); }
-    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; }
-    .alt-list { display: grid; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill-red { background: var(--red-soft); border-color: rgba(220,38,38,0.35); color: #fca5a5; }
+    .pill-gold { background: var(--gold-soft); border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+    .pill-green { background: var(--green-soft); border-color: rgba(34,197,94,0.35); color: #86efac; }
+
+    /* DISCIPLINE CARDS */
+    .disc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; cursor: pointer; transition: 0.16s ease; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .disc-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .disc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .disc-icon { font-size: 1.6rem; }
+
+    /* MIND MAP VISUAL */
+    .mm-container {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px;
+    }
+    .mm-center-wrap { text-align: center; margin-bottom: 20px; }
+    .mm-center {
+      display: inline-block; padding: 12px 26px; border-radius: 999px;
+      font-weight: 900; font-size: 1.1rem; color: #fff; box-shadow: 0 0 24px rgba(0,0,0,0.35);
+    }
+    .mm-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .mm-branch {
+      background: var(--surface-2); border-radius: 12px; padding: 15px; border-top: 3px solid var(--gold);
+    }
+    .mm-branch h4 { font-size: 0.95rem; margin-bottom: 8px; color: #fff; }
+    .mm-branch ul { padding-left: 17px; color: #d1d5db; font-size: 0.86rem; display: grid; gap: 5px; }
+    .mnem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+    .mnem-card {
+      background: linear-gradient(145deg, rgba(245,158,11,0.10), rgba(22,25,34,0.9));
+      border: 1px solid rgba(245,158,11,0.35); border-radius: 12px; padding: 15px;
+    }
+    .mnem-title { font-weight: 800; color: #fcd34d; font-size: 0.92rem; margin-bottom: 6px; }
+    .mnem-frase { font-size: 0.88rem; color: #fff; font-weight: 600; margin-bottom: 6px; }
+    .mnem-humor { font-size: 0.83rem; color: #d1d5db; }
+
+    /* QUESTIONS */
+    .alt-list { display: grid; gap: 9px; margin-top: 14px; }
     .alt-btn {
-      text-align: left; padding: 13px 15px; border-radius: 11px; background: var(--surface-2);
-      border: 1px solid var(--border); color: var(--text); font-size: 0.94rem; cursor: pointer; transition: 0.12s;
+      text-align: left; padding: 12px 15px; border-radius: 10px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text); font-size: 0.92rem; cursor: pointer; transition: 0.12s;
     }
     .alt-btn:hover:not(:disabled) { border-color: var(--gold); }
-    .alt-btn.selected { border-color: var(--gold); background: rgba(245, 158, 11, 0.14); }
-    .alt-btn.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.16); color: #dcfce7; }
-    .alt-btn.wrong { border-color: var(--red-bright); background: rgba(239, 68, 68, 0.18); color: #fee2e2; }
+    .alt-btn.selected { border-color: var(--gold); background: var(--gold-soft); }
+    .alt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #dcfce7; }
+    .alt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #fee2e2; }
     .comment-box {
-      margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(34, 197, 94, 0.1);
-      border-left: 4px solid var(--green); font-size: 0.92rem; color: #e7e5e4; display: none;
+      margin-top: 14px; padding: 13px 15px; border-radius: 10px;
+      background: rgba(34, 197, 94, 0.1); border-left: 4px solid var(--green);
+      font-size: 0.9rem; color: #e5e7eb;
+    }
+    select, input {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 9px; font-size: 0.9rem;
     }
 
-    .sim-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-    .blocos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
-    .bloco-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .status-ok { color: var(--green); font-weight: 800; }
-    .status-fail { color: var(--red-bright); font-weight: 800; }
+    /* ESSAY MIRROR */
+    .espelho-step {
+      background: var(--surface-2); border-radius: 11px; padding: 14px; margin-bottom: 10px;
+      border-left: 4px solid var(--gold);
+    }
+    .espelho-step h4 { font-size: 0.92rem; color: #fcd34d; margin-bottom: 5px; }
+    .espelho-step p { font-size: 0.88rem; color: #e5e7eb; margin-bottom: 5px; }
+    .espelho-quote {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; font-size: 0.85rem; color: #cbd5e1; font-style: italic; margin-top: 6px;
+    }
 
+    /* ANSWER SHEET (PROVAS ANTERIORES) */
+    .gabarito-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 12px;
+    }
+    .gab-row {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 8px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem;
+    }
+    .gab-row select { padding: 3px 6px; font-size: 0.78rem; }
+
+    /* FLASHCARD */
     .flashcard {
-      min-height: 220px; background: linear-gradient(145deg, #241d1d, #191414);
+      min-height: 230px; background: linear-gradient(145deg, #1f2433, #151821);
       border: 1px solid var(--border); border-radius: 16px; padding: 28px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
       cursor: pointer; user-select: none;
     }
-    .offer-box {
-      background: linear-gradient(135deg, #2b0f0f 0%, #191414 100%);
-      border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 18px; padding: 28px;
-      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; margin: 26px 0;
-    }
-    .offer-price { font-size: 2.3rem; font-weight: 900; color: var(--gold); }
-    .offer-list { list-style: none; display: grid; gap: 7px; margin: 14px 0; color: #e7e5e4; font-size: 0.94rem; }
-    .offer-list li::before { content: "🔥 "; }
-    select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 9px 12px; border-radius: 9px; }
-    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.84rem; margin-top: 30px; }
 
-    @media (max-width: 860px) {
-      .hero, .offer-box { grid-template-columns: 1fr; }
+    /* OFFER SECTION */
+    .offer-hero {
+      background: linear-gradient(135deg, #2b0f13 0%, #161922 65%);
+      border: 1px solid rgba(220,38,38,0.45); border-radius: 18px; padding: 28px;
+      display: grid; grid-template-columns: 1.3fr 0.75fr; gap: 24px; align-items: center; margin-bottom: 20px;
+    }
+    .offer-list { list-style: none; display: grid; gap: 9px; margin: 16px 0; font-size: 0.94rem; color: #e5e7eb; }
+    .offer-list li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+    .price-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-align: center;
+    }
+    .price-big { font-size: 2.5rem; font-weight: 900; color: var(--gold); line-height: 1.1; margin: 6px 0; }
+    .guarantee-box {
+      background: var(--surface); border: 1px solid rgba(34,197,94,0.35); border-radius: 14px;
+      padding: 18px 20px; display: flex; gap: 16px; align-items: center; margin-bottom: 18px;
+    }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 700; color: #fff; margin-bottom: 4px; font-size: 0.94rem; }
+    .faq-a { color: var(--muted); font-size: 0.88rem; }
+
+    /* MODAL & TOAST */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; z-index: 60; padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; max-width: 480px; width: 100%;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--green); color: #052e16;
+      padding: 11px 18px; border-radius: 10px; font-weight: 800; display: none; z-index: 70;
+    }
+
+    footer {
+      margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: #6b7280;
+    }
+
+    @media (max-width: 960px) {
+      .mobile-bar { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 76px 16px 36px; }
+      .offer-hero { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand"><span class="brand-tag">CBM PE 2027</span> Simulado Tático AOCP</div>
-      <div style="display:flex;gap:10px;align-items:center;">
-        <a href="#app" class="btn btn-outline" style="padding:8px 14px;font-size:0.85rem;">Treinar Grátis</a>
-        <a href="#kit" class="btn btn-gold" style="padding:8px 14px;font-size:0.85rem;">Sobre o Banco Completo</a>
+  <!-- MOBILE TOPBAR -->
+  <div class="mobile-bar">
+    <button class="menu-btn" id="btnMenuMobile">☰ Menu</button>
+    <strong style="font-size:0.94rem;">CBM PE 2027 • Portal AOCP</strong>
+    <button class="btn btn-gold btn-sm" onclick="goView('kit')">Kit PDF</button>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🔥</div>
+      <div>
+        <div class="brand-title">CBM PE 2027</div>
+        <div class="brand-sub">Treino Estilo Instituto AOCP</div>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <div class="pill-alert">🚒 570 Vagas • Banca Instituto AOCP • Prova: 28/02/2027</div>
-        <h1>Treine no padrão exato da banca AOCP e passe nos 3 Blocos eliminatórios do CBM PE.</h1>
-        <p>Resolva agora nosso simulado gratuito com cálculo automático da regra oficial do edital (mínimo de 30% por bloco e não zerar nenhuma disciplina) + gabarito comentado questão a questão.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="#app" class="btn btn-primary">Iniciar Simulado Gratuito Agora</a>
-          <a href="#kit" class="btn btn-outline">Saiba Como Funciona</a>
+    <div class="nav-group-label">Orientação</div>
+    <button class="nav-item active" data-view="inicio">🏠 Início & Painel</button>
+    <button class="nav-item" data-view="disciplinas">📚 Todas as Disciplinas <span class="nav-badge">9</span></button>
+    <button class="nav-item" data-view="mapas">🧠 Mapas Mentais <span class="nav-badge">9</span></button>
+
+    <div class="nav-group-label">Prática de Prova</div>
+    <button class="nav-item" data-view="questoes">🎯 Banco de Questões <span class="nav-badge" id="badgeQ">54</span></button>
+    <button class="nav-item" data-view="simulado">⏱️ Simulado 3 Blocos</button>
+    <button class="nav-item" data-view="provas">📄 Provas Anteriores <span class="nav-badge">6</span></button>
+    <button class="nav-item" data-view="redacao">✍️ Redação (15–20 linhas)</button>
+    <button class="nav-item" data-view="flashcards">⚡ Flashcards Rápidos</button>
+
+    <button class="nav-item cta-nav" data-view="kit">📘 Kit Completo (180 Questões)</button>
+
+    <div class="sidebar-footer">
+      Suporte:<br/>
+      <strong style="color:#d1d5db;">contato.norteialab@gmail.com</strong>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- 1. INÍCIO -->
+    <section class="view active" id="view-inicio">
+      <div class="page-head">
+        <div>
+          <span class="pill pill-red" style="margin-bottom:10px;">🚒 Soldado CBM PE • 570 Vagas • Banca Instituto AOCP</span>
+          <h1>Seu painel completo de preparação para o CBM PE 2027.</h1>
+          <p>Use a barra lateral para navegar pelas 9 disciplinas do edital, revisar com mapas mentais e mnemônicos, treinar com questões comentadas, refazer provas anteriores e dominar a redação de 15 a 20 linhas.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="goView('questoes')">Resolver Questões Agora</button>
+          <button class="btn btn-gold" onclick="goView('kit')">Ver Kit Completo (PDF)</button>
         </div>
       </div>
-      <div class="countdown-box">
-        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Contagem Regressiva — Prova CBM PE</div>
-        <div class="countdown-grid">
-          <div class="cd-cell"><div class="cd-num" id="cdDias">--</div><div class="cd-lbl">Dias</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cdHoras">--</div><div class="cd-lbl">Horas</div></div>
-          <div class="cd-cell"><div class="cd-num">570</div><div class="cd-lbl">Vagas</div></div>
+
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="stat-card">
+          <div class="stat-lbl">Prova Prevista</div>
+          <div class="stat-val" style="color:var(--gold)" id="cdDias">--</div>
+          <div class="stat-sub">dias para 28/02/2027</div>
         </div>
-        <div style="font-size:0.85rem;color:var(--muted);">
-          <strong>Estrutura oficial (Soldado):</strong> 60 questões (Bloco I: 30 | Bloco II: 10 | Bloco III: 20) + Redação (15–20 linhas, 40 pts).
+        <div class="stat-card">
+          <div class="stat-lbl">Seu Progresso</div>
+          <div class="stat-val" style="color:var(--green)" id="kpiAcertos">0 / 0</div>
+          <div class="stat-sub">questões acertadas (salvo)</div>
         </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Conteúdo Aberto</div>
+          <div class="stat-val">72</div>
+          <div class="stat-sub">questões grátis + 9 mapas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Regra Eliminatória</div>
+          <div class="stat-val" style="color:#fca5a5;">30%</div>
+          <div class="stat-sub">mínimo por bloco e não zerar</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h3>Mapa Rápido das 9 Disciplinas do Edital</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Clique em qualquer matéria para abrir o mapa mental, mnemônicos engraçados e questões comentadas dela.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="goView('mapas')">Ver todos os Mapas →</button>
+        </div>
+        <div class="grid-3" id="gridInicioDisciplinas"></div>
       </div>
     </section>
 
-    <section id="app">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="treino">🎯 Treino Comentado (24 Questões Grátis)</button>
-        <button class="tab-btn" data-tab="simulado">⏱️ Simulado com Regra dos 3 Blocos</button>
-        <button class="tab-btn" data-tab="flashcards">⚡ Flashcards de Revisão Rápida</button>
+    <!-- 2. TODAS AS DISCIPLINAS -->
+    <section class="view" id="view-disciplinas">
+      <div class="page-head">
+        <div>
+          <h1>Todas as 9 Disciplinas — Soldado CBM PE</h1>
+          <p>Selecione uma matéria abaixo para estudar o que mais cai na banca AOCP, revisar o mapa mental com mnemônicos e praticar questões comentadas.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnVoltarListaDisc" style="display:none;">← Todas as Disciplinas</button>
       </div>
+      <div class="grid-3" id="hubDisciplinas"></div>
+      <div id="detalheDisciplina" style="display:none;"></div>
+    </section>
 
-      <!-- ABA 1: TREINO COMENTADO -->
-      <div class="panel" id="tab-treino">
-        <div class="q-header">
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <label style="font-size:0.88rem;color:var(--muted);">Filtrar disciplina:</label>
-            <select id="selDisciplina"><option value="">Todas (9 disciplinas do edital)</option></select>
-            <button class="btn btn-outline" id="btnSoErros" style="padding:7px 12px;font-size:0.82rem;">Refazer só as que errei (0)</button>
-            <button class="btn btn-outline" id="btnZerarTreino" style="padding:7px 12px;font-size:0.82rem;">Resetar progresso</button>
-          </div>
-          <div id="placarTreino" style="font-weight:800;color:var(--gold);font-size:0.9rem;">Acertos: 0 / 0</div>
+    <!-- 3. MAPAS MENTAIS & MNEMÔNICOS -->
+    <section class="view" id="view-mapas">
+      <div class="page-head">
+        <div>
+          <h1>Mapas Mentais & Mnemônicos Engraçados</h1>
+          <p>Memorize os pontos mais cobrados das 9 disciplinas sem decoreba chata. Filtre por matéria ou percorra o guia completo.</p>
+        </div>
+        <select id="filtroMapaDisc"><option value="">Todas as 9 disciplinas</option></select>
+      </div>
+      <div id="listaMapasMentais"></div>
+    </section>
+
+    <!-- 4. BANCO DE QUESTÕES -->
+    <section class="view" id="view-questoes">
+      <div class="page-head">
+        <div>
+          <h1>Banco de Questões Comentadas (Estilo AOCP)</h1>
+          <p>54 questões inéditas (6 por disciplina) com gabarito comentado imediato e progresso salvo automaticamente no navegador.</p>
+        </div>
+        <div id="placarTreino" class="pill pill-gold" style="font-size:0.86rem;">Acertos: 0 / 0</div>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+          <select id="selDisciplina"><option value="">Todas as 9 disciplinas</option></select>
+          <button class="btn btn-outline btn-sm" id="btnSoErros">Refazer só as que errei (0)</button>
+          <button class="btn btn-outline btn-sm" id="btnZerarTreino">Resetar progresso</button>
         </div>
         <div id="boxQuestaoTreino"></div>
-        <div class="sim-bar">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;">
           <button class="btn btn-outline" id="btnPrev">← Anterior</button>
           <span id="contadorTreino" style="color:var(--muted);font-size:0.9rem;"></span>
           <button class="btn btn-primary" id="btnNext">Próxima →</button>
         </div>
       </div>
+    </section>
 
-      <!-- ABA 2: SIMULADO OFICIAL -->
-      <div class="panel" id="tab-simulado" style="display:none;">
-        <div class="q-header">
+    <!-- 5. SIMULADO 3 BLOCOS -->
+    <section class="view" id="view-simulado">
+      <div class="page-head">
+        <div>
+          <h1>Simulado Oficial — Regra Eliminatória dos 3 Blocos</h1>
+          <p>Resolva 27 questões (3 de cada uma das 9 disciplinas) e descubra se você passa nos critérios mínimos de 30% por bloco e zero disciplina zerada.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <span id="timerSimulado" class="pill pill-gold" style="font-size:0.92rem;font-variant-numeric:tabular-nums;">⏱️ 00:00</span>
+          <button class="btn btn-outline btn-sm" id="btnTimerToggle">Iniciar Cronômetro</button>
+          <button class="btn btn-gold btn-sm" id="btnFinalizarSim">Corrigir Simulado</button>
+        </div>
+      </div>
+      <div id="resultadoSim" style="display:none;margin-bottom:18px;"></div>
+      <div id="listaSimulado" style="display:grid;gap:14px;"></div>
+    </section>
+
+    <!-- 6. PROVAS ANTERIORES -->
+    <section class="view" id="view-provas">
+      <div class="page-head">
+        <div>
+          <h1>Provas Anteriores — CBM PE & Banca Instituto AOCP</h1>
+          <p>Acesse os cadernos oficiais das provas anteriores para baixar e treinar, use o cartão-resposta abaixo ou resolva nossas 18 questões no padrão exato das provas passadas.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:12px;">1. Cadernos Oficiais de Provas Anteriores</h3>
+      <div class="grid-2" id="listaProvasOficiais" style="margin-bottom:24px;"></div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
           <div>
-            <h3>Diagnóstico Oficial — Regra Eliminatória dos 3 Blocos</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Responda as 24 questões (amostra proporcional dos 3 blocos) e clique em Finalizar para saber se você seria APROVADO ou ELIMINADO na regra dos 30% por bloco.</p>
+            <h3>2. Cartão-Resposta Interativo (para usar com o PDF oficial)</h3>
+            <p style="color:var(--muted);font-size:0.86rem;">Baixou uma prova anterior de 60 questões da banca AOCP? Marque suas respostas aqui sem gastar papel.</p>
           </div>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <span id="timerSimulado" class="q-badge" style="font-size:0.92rem;font-variant-numeric:tabular-nums;">⏱️ 00:00</span>
-            <button class="btn btn-outline" id="btnTimerToggle" style="padding:8px 12px;font-size:0.82rem;">Iniciar Cronômetro</button>
-            <button class="btn btn-gold" id="btnFinalizarSim">Corrigir Simulado</button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="contCartao" class="pill pill-gold">Marcadas: 0 / 60</span>
+            <button class="btn btn-outline btn-sm" id="btnLimparCartao">Limpar Cartão</button>
           </div>
         </div>
-        <div id="resultadoSim" style="display:none;margin-bottom:18px;"></div>
-        <div id="listaSimulado" style="display:grid;gap:16px;"></div>
+        <div class="gabarito-grid" id="cartaoResposta"></div>
       </div>
 
-      <!-- ABA 3: FLASHCARDS -->
-      <div class="panel" id="tab-flashcards" style="display:none;">
-        <div class="q-header">
-          <h3>Flashcards de Memorização Ativa (Clique no cartão para virar)</h3>
-          <span id="fcCount" class="q-badge">1 / 24</span>
+      <h3 style="margin:24px 0 12px;">3. Treino Interativo — 18 Questões no Padrão das Provas Anteriores</h3>
+      <div id="listaQuestoesAnteriores" style="display:grid;gap:14px;"></div>
+    </section>
+
+    <!-- 7. REDAÇÃO -->
+    <section class="view" id="view-redacao">
+      <div class="page-head">
+        <div>
+          <h1>Redação Dissertativa (15 a 20 Linhas • 40 Pontos)</h1>
+          <p>Domine o formato enxuto cobrado no CBM PE com estrutura calibrada parágrafo por parágrafo, conectivos coringa e espelhos prontos de temas quentes.</p>
         </div>
+      </div>
+      <div id="boxGuiaRedacao"></div>
+      <h3 style="margin:20px 0 12px;">Espelhos Completos Abertos (Parágrafo por Parágrafo)</h3>
+      <div id="listaRedacoesGratis"></div>
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-bottom:8px;">Mais 7 Propostas com Espelho Completo no Kit PDF</h3>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">Além dos 3 temas abertos acima, o Kit Completo traz mais 7 temas inéditos com o roteiro exato de cada parágrafo:</p>
+        <div class="grid-2" id="listaOutrosTemas"></div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-gold" onclick="goView('kit')">Ver Kit Completo com os 10 Espelhos →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FLASHCARDS -->
+    <section class="view" id="view-flashcards">
+      <div class="page-head">
+        <div>
+          <h1>Flashcards de Revisão Rápida</h1>
+          <p>Clique no cartão para virar e testar sua memória ativa nas 9 matérias.</p>
+        </div>
+        <span id="fcCount" class="pill pill-gold">1 / 54</span>
+      </div>
+      <div class="card">
         <div class="flashcard" id="flashcardBox">
-          <div id="fcTag" class="q-badge" style="margin-bottom:14px;">Disciplina</div>
-          <div id="fcContent" style="font-size:1.12rem;font-weight:700;max-width:720px;">Carregando...</div>
-          <div id="fcHint" style="margin-top:16px;font-size:0.82rem;color:var(--muted);">Clique para ver o gabarito comentado</div>
+          <div id="fcTag" class="pill pill-red" style="margin-bottom:14px;">Disciplina</div>
+          <div id="fcContent" style="font-size:1.1rem;font-weight:700;max-width:740px;">Carregando...</div>
+          <div id="fcHint" style="margin-top:16px;font-size:0.82rem;color:var(--muted);">Clique para revelar a resposta e o comentário</div>
         </div>
-        <div class="sim-bar">
-          <button class="btn btn-outline" id="fcPrev">← Cartão Anterior</button>
-          <button class="btn btn-primary" id="fcNext">Próximo Cartão →</button>
+        <div style="display:flex;justify-content:space-between;margin-top:16px;">
+          <button class="btn btn-outline" id="fcPrev">← Anterior</button>
+          <button class="btn btn-primary" id="fcNext">Próximo →</button>
         </div>
       </div>
     </section>
 
-    <section class="offer-box" id="kit">
-      <div>
-        <div class="pill-alert" style="margin-bottom:10px;">📘 MATERIAL COMPLETO EM PDF (51 PÁGINAS) • ENTREGA EXATA</div>
-        <h2 style="font-size:1.65rem;margin-bottom:8px;">Kit Reta Final CBM PE 2027 — 2 Simulados Completos (120 Questões AOCP)</h2>
-        <p style="color:var(--muted);font-size:0.95rem;">Gostou do simulado gratuito de 24 questões acima? O PDF completo de <strong>51 páginas</strong> entrega exatamente os 4 itens abaixo, sem promessas exageradas e pronto para imprimir ou estudar no celular:</p>
-        <ul class="offer-list">
-          <li><strong>Simulado Completo 01 (60 questões inéditas comentadas)</strong> no peso exato dos 3 Blocos do Instituto AOCP</li>
-          <li><strong>Simulado Completo 02 (60 questões inéditas comentadas)</strong> cobrindo todas as 9 disciplinas do edital</li>
-          <li><strong>Caderno de Revisão Direcionada:</strong> Direito Constitucional (Arts. 5º e 144), Linha do Tempo de História de PE e 10 Fórmulas de Física/Matemática</li>
-          <li><strong>Guia Prático da Redação (15 a 20 linhas • 40 pts):</strong> estrutura em 4 parágrafos + checklist + 5 propostas inéditas</li>
-        </ul>
+    <!-- 9. KIT COMPLETO (OFERTA CLEAN) -->
+    <section class="view" id="view-kit">
+      <div class="offer-hero">
+        <div>
+          <span class="pill pill-gold" style="margin-bottom:12px;">🔥 EDIÇÃO RETA FINAL 2027 • PDF IMPRIMÍVEL</span>
+          <h1 style="font-size:clamp(1.55rem,2.7vw,2.2rem);line-height:1.15;margin-bottom:10px;">Kit Completo CBM PE 2027: 3 Simulados Oficiais, 9 Mapas Mentais e 10 Espelhos de Redação.</h1>
+          <p style="color:#d1d5db;font-size:0.96rem;">Reunimos em um único caderno digital organizado tudo o que você precisa para treinar no ritmo real da banca Instituto AOCP — sem perder semanas filtrando materiais genéricos.</p>
+          <ul class="offer-list">
+            <li><strong>180 Questões Inéditas Comentadas</strong> divididas em <strong>3 Simulados Completos (60 questões cada)</strong> no peso exato dos 3 Blocos</li>
+            <li><strong>9 Mapas Mentais Visuais + 27 Mnemônicos Engraçados</strong> cobrindo todas as disciplinas para revisar em minutos</li>
+            <li><strong>10 Propostas de Redação (15–20 linhas)</strong> com espelho detalhado do que escrever em cada um dos 4 parágrafos</li>
+            <li><strong>Caderno de Revisão Direcionada:</strong> Direito Constitucional (Arts. 5º e 144), Linha do Tempo de História de PE e Folha de Fórmulas</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div style="font-size:0.82rem;color:var(--muted);text-decoration:line-through;">De R$ 97,00</div>
+          <div class="price-big">R$ 47</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:18px;">Pagamento único • Pix ou Cartão<br/>Download imediato em PDF</div>
+          <button class="btn btn-gold" id="btnComprarKit" style="width:100%;padding:14px;font-size:1rem;">Garantir Meu Kit Completo</button>
+          <div style="font-size:0.78rem;color:#86efac;margin-top:12px;font-weight:700;">🔒 Compra segura • Garantia de 7 dias</div>
+        </div>
       </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">PDF Completo • 51 Páginas</div>
-        <div class="offer-price">R$ 47</div>
-        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;">Pagamento único via Kiwify • Garantia legal de 7 dias</div>
-        <a href="mailto:contato.norteialab+estudos@gmail.com?subject=Interesse%20no%20Kit%20Completo%20CBM%20PE%202027" id="btnCheckout" class="btn btn-gold" style="width:100%;padding:14px;font-size:1rem;">Solicitar Acesso / Link Kiwify</a>
-        <div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">Material independente • Sem garantia de aprovação</div>
+
+      <div class="guarantee-box">
+        <div style="font-size:2rem;">🛡️</div>
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:3px;">Garantia Incondicional de 7 Dias</h3>
+          <p style="color:var(--muted);font-size:0.88rem;">Você acessa o PDF completo e avalia o material com calma. Se achar que não ajudou nos seus estudos, basta solicitar o reembolso integral em até 7 dias — sem burocracia.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Perguntas Frequentes</h3>
+        <div class="faq-item">
+          <div class="faq-q">Como recebo o Kit Completo após o pagamento?</div>
+          <div class="faq-a">A entrega é imediata por e-mail e pela área de membros da Kiwify em formato PDF, pronto para ler no celular, tablet, computador ou imprimir.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">As 180 questões possuem gabarito comentado?</div>
+          <div class="faq-a">Sim. Todos os 3 simulados completos (60 questões cada) trazem grade de gabarito oficial e explicação objetiva alternativa por alternativa.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">O guia de redação segue o limite de 15 a 20 linhas do CBM PE?</div>
+          <div class="faq-a">Sim. As 10 propostas foram montadas especificamente para textos enxutos de 15 a 20 linhas, indicando o papel exato de cada um dos 4 parágrafos.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Posso tirar dúvidas sobre meu acesso?</div>
+          <div class="faq-a">Sim, basta escrever para nosso atendimento em <strong>contato.norteialab@gmail.com</strong>.</div>
+        </div>
       </div>
     </section>
+
+    <footer>
+      Norteia Lab Estudos • Atendimento: contato.norteialab@gmail.com — Material educacional autoral e independente, sem vínculo institucional com o CBM PE ou Instituto AOCP. Acompanhe sempre o edital e retificações no site oficial da banca.
+    </footer>
   </main>
 
-  <footer>
-    <div class="container">
-      Norteia Lab Estudos • Suporte: <strong>contato.norteialab+estudos@gmail.com</strong><br/>
-      Material educacional autoral e independente para estudo de concursos públicos, sem vínculo institucional com o CBM PE ou com o Instituto AOCP. Este material auxilia no treinamento, mas não garante aprovação. Confira sempre o edital oficial, conteúdo programático e eventuais retificações de cronograma diretamente no site oficial da banca e no Diário Oficial do Estado.
+  <!-- MODAL CHECKOUT / ATENDIMENTO -->
+  <div class="modal-bg" id="modalCheckout">
+    <div class="modal">
+      <h3 style="margin-bottom:8px;">Garantir o Kit Completo CBM PE 2027 (R$ 47)</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">O link direto de checkout da Kiwify está sendo finalizado. Para receber o link assim que liberar (ou solicitar atendimento imediato), use nosso e-mail oficial:</p>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-weight:800;color:var(--gold);margin-bottom:14px;">
+        contato.norteialab@gmail.com
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn btn-primary" id="btnCopiarEmail">Copiar E-mail</button>
+        <a class="btn btn-outline" href="mailto:contato.norteialab@gmail.com?subject=Quero%20o%20Kit%20Completo%20CBM%20PE%202027">Abrir App de E-mail</a>
+        <button class="btn btn-outline" id="btnFecharCheckout">Fechar</button>
+      </div>
     </div>
-  </footer>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
 
   <script>
-    const STORAGE_KEY = 'cbmpe2027_progresso_v1';
+    // Cole aqui o link do checkout da Kiwify quando criar o produto (ex: 'https://pay.kiwify.com.br/XXXXXX')
+    const LINK_KIWIFY = '';
+    const EMAIL_SUPORTE = 'contato.norteialab@gmail.com';
+    const STORAGE_KEY = 'cbmpe2027_progresso_v2';
+
     let questoes = [];
+    let mapas = [];
+    let provasData = null;
+    let redacoesData = null;
+
     let filtradas = [];
     let idxAtual = 0;
-    let acertos = 0;
     let respondidas = {};
-    let respostasSim = {};
-    let fcIdx = 0;
-    let fcVirado = false;
     let modoSoErros = false;
     let idsErrosSessao = new Set();
+
+    let simQuestoes = [];
+    let respostasSim = {};
     let timerSeg = 0;
     let timerInt = null;
 
-    function salvarProgresso() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ respondidas }));
-      } catch (_) {}
+    let respAnteriores = {};
+    let fcIdx = 0;
+    let fcVirado = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
     }
 
+    function goView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + name);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => goView(btn.dataset.view));
+    });
+    document.getElementById('btnMenuMobile').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    });
+    document.getElementById('overlay').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    });
+
+    function salvarProgresso() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ respondidas })); } catch (_) {}
+    }
     function carregarProgresso() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.respondidas) respondidas = parsed.respondidas;
-        }
+        if (raw) { const p = JSON.parse(raw); if (p && p.respondidas) respondidas = p.respondidas; }
       } catch (_) {}
-    }
-
-    function recalcularPlacar() {
-      acertos = 0;
-      let erros = 0;
-      questoes.forEach(q => {
-        if (respondidas[q.id] !== undefined) {
-          if (respondidas[q.id] === q.correta) acertos++;
-          else erros++;
-        }
-      });
-      const btnErros = document.getElementById('btnSoErros');
-      if (btnErros) {
-        btnErros.textContent = modoSoErros ? `Mostrar todas (${questoes.length})` : `Refazer só as que errei (${erros})`;
-      }
-      return erros;
     }
 
     function atualizarCountdown() {
       const prova = new Date('2027-02-28T08:00:00-03:00');
-      const diff = Math.max(0, prova - new Date());
-      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const dias = Math.max(0, Math.floor((prova - new Date()) / (1000 * 60 * 60 * 24)));
       document.getElementById('cdDias').textContent = dias;
-      document.getElementById('cdHoras').textContent = horas;
     }
 
-    function renderTreino() {
-      recalcularPlacar();
-      const box = document.getElementById('boxQuestaoTreino');
-      if (!filtradas.length) {
-        box.innerHTML = '<p style="color:var(--muted);padding:16px 0;">Nenhuma questão neste filtro (ótimo sinal se estiver no modo de erros!).</p>';
-        document.getElementById('contadorTreino').textContent = '0 de 0';
-        return;
-      }
-      if (idxAtual >= filtradas.length) idxAtual = 0;
-      const q = filtradas[idxAtual];
-      const resp = respondidas[q.id];
-      document.getElementById('contadorTreino').textContent = `Questão ${idxAtual + 1} de ${filtradas.length}`;
-      const totResp = Object.keys(respondidas).length;
-      document.getElementById('placarTreino').textContent = `Acertos: ${acertos} / ${totResp} (salvo automaticamente)`;
-
-      box.innerHTML = `
-        <div class="q-header">
-          <span class="q-badge">${q.bloco} • ${q.disciplina}</span>
-          <span style="color:var(--muted);font-size:0.82rem;">Questão #${q.id} • Padrão AOCP</span>
-        </div>
-        <div class="q-text">${q.enunciado}</div>
-        <div class="alt-list">
-          ${q.alternativas.map((alt, i) => {
-            let cls = 'alt-btn';
-            if (resp !== undefined) {
-              if (i === q.correta) cls += ' correct';
-              else if (i === resp) cls += ' wrong';
-            }
-            return `<button class="${cls}" data-i="${i}" ${resp !== undefined ? 'disabled' : ''}>${alt}</button>`;
-          }).join('')}
-        </div>
-        <div class="comment-box" style="display:${resp !== undefined ? 'block' : 'none'}">
-          <strong>Comentário da Banca:</strong> ${q.comentario}
-        </div>
-      `;
-
-      box.querySelectorAll('.alt-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const escolha = Number(btn.dataset.i);
-          if (respondidas[q.id] === undefined) {
-            respondidas[q.id] = escolha;
-            salvarProgresso();
-            renderTreino();
-          }
-        });
+    function atualizarPlacares() {
+      let ac = 0, er = 0, tot = 0;
+      questoes.forEach(q => {
+        if (respondidas[q.id] !== undefined) {
+          tot++;
+          if (respondidas[q.id] === q.correta) ac++; else er++;
+        }
       });
+      document.getElementById('kpiAcertos').textContent = `${ac} / ${tot}`;
+      document.getElementById('placarTreino').textContent = `Acertos: ${ac} / ${tot}`;
+      document.getElementById('btnSoErros').textContent = modoSoErros ? `Mostrar todas (${questoes.length})` : `Refazer só as que errei (${er})`;
     }
 
-    function renderSimulado() {
-      const el = document.getElementById('listaSimulado');
-      el.innerHTML = questoes.map((q, n) => `
-        <div style="padding:16px;background:var(--surface-2);border-radius:12px;border:1px solid var(--border);">
-          <div class="q-header" style="margin-bottom:8px;">
-            <span class="q-badge">${q.bloco} • ${q.disciplina}</span>
-            <span style="font-size:0.8rem;color:var(--muted);">#${n + 1}</span>
+    /* MAPA MENTAL CARD HELPER */
+    function buildMapaHTML(m) {
+      return `
+        <div class="mm-container">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <div>
+              <span class="pill pill-red">${m.bloco} • ${m.peso_prova}</span>
+              <h3 style="margin-top:6px;">${m.icone} ${m.titulo_mapa}</h3>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="abrirQuestoesDaDisciplina('${m.disciplina}')">Praticar Questões →</button>
           </div>
-          <div style="font-weight:600;margin-bottom:10px;">${q.enunciado}</div>
-          <div class="alt-list">
-            ${q.alternativas.map((alt, i) => `
-              <button class="alt-btn ${respostasSim[q.id] === i ? 'selected' : ''}" data-qid="${q.id}" data-i="${i}">${alt}</button>
+          <div class="mm-center-wrap">
+            <div class="mm-center" style="background:${m.cor || '#dc2626'};">${m.icone} ${m.centro}</div>
+          </div>
+          <div class="mm-branches">
+            ${m.ramos.map(r => `
+              <div class="mm-branch" style="border-top-color:${m.cor || '#f59e0b'}">
+                <h4>${r.titulo}</h4>
+                <ul>${r.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+              </div>
+            `).join('')}
+          </div>
+          <h4 style="margin-top:18px;color:#fcd34d;font-size:0.95rem;">😂 Mnemônicos para Não Esquecer na Prova</h4>
+          <div class="mnem-grid">
+            ${m.mnemonicos.map(mn => `
+              <div class="mnem-card">
+                <div class="mnem-title">${mn.apelido}</div>
+                <div class="mnem-frase">"${mn.frase}"</div>
+                <div class="mnem-humor">${mn.explicacao_engracada}</div>
+              </div>
             `).join('')}
           </div>
         </div>
-      `).join('');
-
-      el.querySelectorAll('.alt-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          respostasSim[Number(btn.dataset.qid)] = Number(btn.dataset.i);
-          renderSimulado();
-        });
-      });
+      `;
     }
 
-    document.getElementById('btnFinalizarSim').addEventListener('click', () => {
-      const blocos = { 'Bloco I': { ok: 0, tot: 0 }, 'Bloco II': { ok: 0, tot: 0 }, 'Bloco III': { ok: 0, tot: 0 } };
-      const discOk = {};
-      let totalOk = 0;
+    function abrirQuestoesDaDisciplina(disc) {
+      document.getElementById('selDisciplina').value = disc;
+      modoSoErros = false;
+      aplicarFiltroTreino();
+      goView('questoes');
+    }
 
-      questoes.forEach(q => {
-        blocos[q.bloco].tot++;
-        discOk[q.disciplina] = discOk[q.disciplina] || 0;
-        if (respostasSim[q.id] === q.correta) {
-          blocos[q.bloco].ok++;
-          discOk[q.disciplina]++;
-          totalOk++;
-        }
-      });
-
-      const zeradas = Object.entries(discOk).filter(([, v]) => v === 0).map(([k]) => k);
-      const blocosReprov = Object.entries(blocos).filter(([, b]) => (b.ok / b.tot) < 0.3).map(([k]) => k);
-      const aprovado = zeradas.length === 0 && blocosReprov.length === 0 && (totalOk / questoes.length) >= 0.3;
-
-      const resBox = document.getElementById('resultadoSim');
-      resBox.style.display = 'block';
-      resBox.innerHTML = `
-        <div style="padding:18px;border-radius:12px;background:#140f0f;border:1px solid ${aprovado ? 'var(--green)' : 'var(--red-bright)'};">
-          <h3 class="${aprovado ? 'status-ok' : 'status-fail'}">
-            ${aprovado ? '✅ APROVADO NOS CRITÉRIOS MÍNIMOS DOS 3 BLOCOS!' : '❌ ELIMINADO PELA REGRA DO EDITAL'}
-          </h3>
-          <p style="margin:6px 0;color:var(--muted);">Nota Geral: <strong>${totalOk} / ${questoes.length} (${Math.round((totalOk/questoes.length)*100)}%)</strong></p>
-          <div class="blocos-grid">
-            ${Object.entries(blocos).map(([nome, b]) => {
-              const pct = Math.round((b.ok / b.tot) * 100);
-              return `<div class="bloco-card"><strong>${nome}</strong><div style="font-size:1.3rem;font-weight:900;color:${pct >= 30 ? 'var(--green)' : 'var(--red-bright)'}">${b.ok}/${b.tot} (${pct}%)</div><div style="font-size:0.78rem;color:var(--muted);">Mínimo edital: 30%</div></div>`;
-            }).join('')}
+    function abrirDetalheDisciplina(disc) {
+      const m = mapas.find(x => x.disciplina === disc);
+      if (!m) return;
+      const qs = questoes.filter(q => q.disciplina === disc);
+      document.getElementById('hubDisciplinas').style.display = 'none';
+      document.getElementById('btnVoltarListaDisc').style.display = 'inline-flex';
+      const det = document.getElementById('detalheDisciplina');
+      det.style.display = 'block';
+      det.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <h2>${m.icone} ${m.disciplina}</h2>
+            <span class="pill pill-gold">${m.bloco} • ${m.peso_prova} na prova</span>
           </div>
-          ${zeradas.length ? `<p style="color:#fca5a5;font-size:0.9rem;">⚠️ <strong>Disciplinas zeradas (elimina no edital):</strong> ${zeradas.join(', ')}</p>` : ''}
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;"><strong>Temas mais cobrados pela banca AOCP:</strong></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${m.o_que_mais_cai.map(t => `<span class="pill">${t}</span>`).join('')}
+          </div>
+        </div>
+        ${buildMapaHTML(m)}
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h3>Questões de ${m.disciplina} disponíveis (${qs.length})</h3>
+              <p style="color:var(--muted);font-size:0.88rem;">Treine agora com gabarito comentado e acompanhamento de erros.</p>
+            </div>
+            <button class="btn btn-primary" onclick="abrirQuestoesDaDisciplina('${m.disciplina}')">Resolver Questões de ${m.disciplina}</button>
+          </div>
         </div>
       `;
-      resBox.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    function renderFlashcard() {
-      if (!questoes.length) return;
-      const q = questoes[fcIdx];
-      document.getElementById('fcCount').textContent = `${fcIdx + 1} / ${questoes.length}`;
-      document.getElementById('fcTag').textContent = `${q.bloco} • ${q.disciplina}`;
-      if (!fcVirado) {
-        document.getElementById('fcContent').textContent = q.enunciado;
-        document.getElementById('fcHint').textContent = 'Clique no cartão para revelar resposta + bizu';
-      } else {
-        document.getElementById('fcContent').innerHTML = `<span style="color:var(--green)">${q.alternativas[q.correta]}</span><br><br><span style="font-size:0.95rem;font-weight:400;color:#e7e5e4">${q.comentario}</span>`;
-        document.getElementById('fcHint').textContent = 'Clique para voltar à pergunta';
-      }
+      goView('disciplinas');
     }
 
-    document.getElementById('flashcardBox').addEventListener('click', () => { fcVirado = !fcVirado; renderFlashcard(); });
-    document.getElementById('fcPrev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + questoes.length) % questoes.length; fcVirado = false; renderFlashcard(); });
-    document.getElementById('fcNext').addEventListener('click', () => { fcIdx = (fcIdx + 1) % questoes.length; fcVirado = false; renderFlashcard(); });
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        ['treino', 'simulado', 'flashcards'].forEach(t => {
-          document.getElementById(`tab-${t}`).style.display = btn.dataset.tab === t ? 'block' : 'none';
-        });
-      });
+    document.getElementById('btnVoltarListaDisc').addEventListener('click', () => {
+      document.getElementById('detalheDisciplina').style.display = 'none';
+      document.getElementById('btnVoltarListaDisc').style.display = 'none';
+      document.getElementById('hubDisciplinas').style.display = 'grid';
     });
 
+    function renderDisciplinasHub() {
+      const cardFn = (m) => `
+        <div class="disc-card" onclick="abrirDetalheDisciplina('${m.disciplina}')">
+          <div>
+            <div class="disc-top">
+              <span class="disc-icon">${m.icone}</span>
+              <span class="pill">${m.bloco} • ${m.peso_prova}</span>
+            </div>
+            <h3 style="font-size:1rem;margin-bottom:6px;">${m.disciplina}</h3>
+            <p style="font-size:0.82rem;color:var(--muted);">${m.o_que_mais_cai.slice(0, 2).join(' • ')}</p>
+          </div>
+          <div style="margin-top:12px;font-size:0.8rem;color:var(--gold);font-weight:700;">Abrir mapa, mnemônicos e questões →</div>
+        </div>
+      `;
+      document.getElementById('gridInicioDisciplinas').innerHTML = mapas.map(cardFn).join('');
+      document.getElementById('hubDisciplinas').innerHTML = mapas.map(cardFn).join('');
+    }
+
+    function renderMapas() {
+      const filtro = document.getElementById('filtroMapaDisc').value;
+      const lista = filtro ? mapas.filter(m => m.disciplina === filtro) : mapas;
+      document.getElementById('listaMapasMentais').innerHTML = lista.map(buildMapaHTML).join('');
+    }
+
+    /* BANCO DE QUESTÕES */
     function aplicarFiltroTreino() {
       const d = document.getElementById('selDisciplina').value;
       filtradas = questoes.filter(q => {
@@ -443,64 +778,347 @@
       renderTreino();
     }
 
+    function renderTreino() {
+      atualizarPlacares();
+      const box = document.getElementById('boxQuestaoTreino');
+      if (!filtradas.length) {
+        box.innerHTML = '<p style="color:var(--muted);padding:16px 0;">Nenhuma questão neste filtro no momento.</p>';
+        document.getElementById('contadorTreino').textContent = '0 de 0';
+        return;
+      }
+      if (idxAtual >= filtradas.length) idxAtual = 0;
+      const q = filtradas[idxAtual];
+      const resp = respondidas[q.id];
+      document.getElementById('contadorTreino').textContent = `Questão ${idxAtual + 1} de ${filtradas.length}`;
+
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <span class="pill pill-red">${q.bloco} • ${q.disciplina}</span>
+          <span style="color:var(--muted);font-size:0.8rem;">Questão #${q.id}</span>
+        </div>
+        <div style="font-size:1.03rem;font-weight:600;">${q.enunciado}</div>
+        <div class="alt-list">
+          ${q.alternativas.map((alt, i) => {
+            let cls = 'alt-btn';
+            if (resp !== undefined) {
+              if (i === q.correta) cls += ' correct';
+              else if (i === resp) cls += ' wrong';
+            }
+            return `<button class="${cls}" data-i="${i}" ${resp !== undefined ? 'disabled' : ''}>${alt}</button>`;
+          }).join('')}
+        </div>
+        ${resp !== undefined ? `<div class="comment-box"><strong>Comentário:</strong> ${q.comentario}</div>` : ''}
+      `;
+      box.querySelectorAll('.alt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (respondidas[q.id] === undefined) {
+            respondidas[q.id] = Number(btn.dataset.i);
+            salvarProgresso();
+            renderTreino();
+          }
+        });
+      });
+    }
+
     document.getElementById('btnPrev').addEventListener('click', () => { idxAtual = Math.max(0, idxAtual - 1); renderTreino(); });
     document.getElementById('btnNext').addEventListener('click', () => { idxAtual = Math.min(filtradas.length - 1, idxAtual + 1); renderTreino(); });
     document.getElementById('selDisciplina').addEventListener('change', aplicarFiltroTreino);
-
     document.getElementById('btnSoErros').addEventListener('click', () => {
       modoSoErros = !modoSoErros;
       if (modoSoErros) {
-        idsErrosSessao = new Set(
-          questoes.filter(q => respondidas[q.id] !== undefined && respondidas[q.id] !== q.correta).map(q => q.id)
-        );
+        idsErrosSessao = new Set(questoes.filter(q => respondidas[q.id] !== undefined && respondidas[q.id] !== q.correta).map(q => q.id));
         idsErrosSessao.forEach(id => { delete respondidas[id]; });
         salvarProgresso();
-      } else {
-        idsErrosSessao = new Set();
-      }
+      } else { idsErrosSessao = new Set(); }
       aplicarFiltroTreino();
     });
-
     document.getElementById('btnZerarTreino').addEventListener('click', () => {
       if (confirm('Deseja zerar seu histórico salvo de acertos e erros?')) {
-        respondidas = {};
-        modoSoErros = false;
-        salvarProgresso();
-        aplicarFiltroTreino();
+        respondidas = {}; modoSoErros = false; idsErrosSessao = new Set();
+        salvarProgresso(); aplicarFiltroTreino();
       }
     });
 
-    function fmtTimer(s) {
-      const m = String(Math.floor(s / 60)).padStart(2, '0');
-      const r = String(s % 60).padStart(2, '0');
-      return `⏱️ ${m}:${r}`;
+    /* SIMULADO 3 BLOCOS (27 QUESTÕES = 3 POR DISCIPLINA) */
+    function renderSimulado() {
+      const el = document.getElementById('listaSimulado');
+      el.innerHTML = simQuestoes.map((q, n) => `
+        <div class="card" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span class="pill pill-red">${q.bloco} • ${q.disciplina}</span>
+            <span style="font-size:0.8rem;color:var(--muted);">Questão ${n + 1} de ${simQuestoes.length}</span>
+          </div>
+          <div style="font-weight:600;">${q.enunciado}</div>
+          <div class="alt-list">
+            ${q.alternativas.map((alt, i) => `
+              <button class="alt-btn ${respostasSim[q.id] === i ? 'selected' : ''}" data-qid="${q.id}" data-i="${i}">${alt}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      el.querySelectorAll('.alt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          respostasSim[Number(btn.dataset.qid)] = Number(btn.dataset.i);
+          renderSimulado();
+        });
+      });
     }
 
     document.getElementById('btnTimerToggle').addEventListener('click', (e) => {
-      if (timerInt) {
-        clearInterval(timerInt);
-        timerInt = null;
-        e.target.textContent = 'Continuar Cronômetro';
-      } else {
-        e.target.textContent = 'Pausar Cronômetro';
+      if (timerInt) { clearInterval(timerInt); timerInt = null; e.target.textContent = 'Continuar'; }
+      else {
+        e.target.textContent = 'Pausar';
         timerInt = setInterval(() => {
           timerSeg++;
-          document.getElementById('timerSimulado').textContent = fmtTimer(timerSeg);
+          const m = String(Math.floor(timerSeg / 60)).padStart(2, '0');
+          const s = String(timerSeg % 60).padStart(2, '0');
+          document.getElementById('timerSimulado').textContent = `⏱️ ${m}:${s}`;
         }, 1000);
       }
     });
 
+    document.getElementById('btnFinalizarSim').addEventListener('click', () => {
+      const blocos = { 'Bloco I': { ok: 0, tot: 0 }, 'Bloco II': { ok: 0, tot: 0 }, 'Bloco III': { ok: 0, tot: 0 } };
+      const discOk = {};
+      let totalOk = 0;
+      simQuestoes.forEach(q => {
+        blocos[q.bloco].tot++;
+        discOk[q.disciplina] = discOk[q.disciplina] || 0;
+        if (respostasSim[q.id] === q.correta) { blocos[q.bloco].ok++; discOk[q.disciplina]++; totalOk++; }
+      });
+      const zeradas = Object.entries(discOk).filter(([, v]) => v === 0).map(([k]) => k);
+      const blocosFail = Object.entries(blocos).filter(([, b]) => (b.ok / b.tot) < 0.3);
+      const aprovado = zeradas.length === 0 && blocosFail.length === 0 && (totalOk / simQuestoes.length) >= 0.3;
+
+      const box = document.getElementById('resultadoSim');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div class="card" style="border-color:${aprovado ? 'var(--green)' : 'var(--red)'};">
+          <h3 style="color:${aprovado ? 'var(--green)' : '#fca5a5'}">
+            ${aprovado ? '✅ Aprovado nos critérios mínimos dos 3 Blocos!' : '❌ Eliminado pela regra dos 3 Blocos'}
+          </h3>
+          <p style="margin:6px 0 12px;color:var(--muted);">Pontuação geral: <strong style="color:#fff">${totalOk} / ${simQuestoes.length} (${Math.round((totalOk/simQuestoes.length)*100)}%)</strong></p>
+          <div class="grid-3">
+            ${Object.entries(blocos).map(([nome, b]) => {
+              const pct = Math.round((b.ok / b.tot) * 100);
+              return `<div class="stat-card"><div class="stat-lbl">${nome}</div><div class="stat-val" style="color:${pct >= 30 ? 'var(--green)' : '#fca5a5'}">${b.ok}/${b.tot} (${pct}%)</div><div class="stat-sub">Mínimo do edital: 30%</div></div>`;
+            }).join('')}
+          </div>
+          ${zeradas.length ? `<p style="margin-top:12px;color:#fca5a5;font-size:0.88rem;">⚠️ Disciplinas zeradas (eliminam no edital): <strong>${zeradas.join(', ')}</strong></p>` : ''}
+        </div>
+      `;
+      box.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* PROVAS ANTERIORES */
+    function renderProvasAnteriores() {
+      if (!provasData) return;
+      document.getElementById('listaProvasOficiais').innerHTML = provasData.provas_oficiais.map(p => `
+        <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="pill pill-red">${p.orgao} • ${p.ano}</span>
+              <span class="pill">${p.banca}</span>
+              <span class="pill pill-gold">${p.total_questoes} questões</span>
+            </div>
+            <h3 style="font-size:1rem;margin-bottom:6px;">${p.titulo}</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">${p.observacao}</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="${p.link_busca_oficial}" target="_blank" rel="noopener">Abrir Página Oficial da Banca →</a>
+        </div>
+      `).join('');
+
+      // Cartão-resposta 60 questões
+      const cr = document.getElementById('cartaoResposta');
+      cr.innerHTML = Array.from({ length: 60 }, (_, idx) => {
+        const num = idx + 1;
+        return `<div class="gab-row"><strong>Q${String(num).padStart(2,'0')}</strong><select class="cr-sel" data-n="${num}"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>`;
+      }).join('');
+      cr.querySelectorAll('.cr-sel').forEach(s => s.addEventListener('change', () => {
+        const marcadas = [...cr.querySelectorAll('.cr-sel')].filter(x => x.value).length;
+        document.getElementById('contCartao').textContent = `Marcadas: ${marcadas} / 60`;
+      }));
+      document.getElementById('btnLimparCartao').addEventListener('click', () => {
+        cr.querySelectorAll('.cr-sel').forEach(x => x.value = '');
+        document.getElementById('contCartao').textContent = 'Marcadas: 0 / 60';
+      });
+
+      renderQuestoesAnteriores();
+    }
+
+    function renderQuestoesAnteriores() {
+      const list = provasData.questoes_estilo_anterior || [];
+      const el = document.getElementById('listaQuestoesAnteriores');
+      el.innerHTML = list.map((q, idx) => {
+        const r = respAnteriores[q.id];
+        return `
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <span class="pill pill-gold">${q.referencia}</span>
+              <span class="pill">${q.bloco} • ${q.disciplina}</span>
+            </div>
+            <div style="font-weight:600;">${idx + 1}. ${q.enunciado}</div>
+            <div class="alt-list">
+              ${q.alternativas.map((alt, i) => {
+                let cls = 'alt-btn';
+                if (r !== undefined) {
+                  if (i === q.correta) cls += ' correct';
+                  else if (i === r) cls += ' wrong';
+                }
+                return `<button class="${cls}" data-qid="${q.id}" data-i="${i}" ${r !== undefined ? 'disabled' : ''}>${alt}</button>`;
+              }).join('')}
+            </div>
+            ${r !== undefined ? `<div class="comment-box"><strong>Comentário:</strong> ${q.comentario}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      el.querySelectorAll('.alt-btn').forEach(b => b.addEventListener('click', () => {
+        respAnteriores[Number(b.dataset.qid)] = Number(b.dataset.i);
+        renderQuestoesAnteriores();
+      }));
+    }
+
+    /* REDAÇÃO */
+    function renderRedacao() {
+      if (!redacoesData) return;
+      const g = redacoesData.guia_geral;
+      document.getElementById('boxGuiaRedacao').innerHTML = `
+        <div class="card">
+          <h3 style="margin-bottom:8px;">Regras Oficiais & Divisão das 15 a 20 Linhas</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">${g.regras}</p>
+          <div class="grid-4" style="margin-bottom:14px;">
+            ${g.distribuicao_linhas.map(d => `
+              <div class="stat-card" style="background:var(--surface-2);">
+                <div class="stat-lbl" style="color:var(--gold)">${d.linhas}</div>
+                <div style="font-weight:800;font-size:0.92rem;margin:4px 0;">${d.etapa}</div>
+                <div style="font-size:0.8rem;color:var(--muted);">${d.funcao}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="font-size:0.84rem;color:var(--muted);">
+            <strong style="color:#fff;">Conectivos coringa:</strong>
+            Introdução (${g.conectivos_coringa.introducao.join(', ')}) •
+            D1 (${g.conectivos_coringa.desenvolvimento_1.join(', ')}) •
+            D2 (${g.conectivos_coringa.desenvolvimento_2.join(', ')}) •
+            Conclusão (${g.conectivos_coringa.conclusao.join(', ')})
+          </div>
+        </div>
+      `;
+
+      document.getElementById('listaRedacoesGratis').innerHTML = redacoesData.propostas_gratuitas.map(p => `
+        <div class="card">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="pill pill-red">Proposta #${p.id} • ${p.eixo}</span>
+            <span class="pill pill-green">Espelho Completo Aberto</span>
+          </div>
+          <h3 style="margin-bottom:4px;">${p.titulo}</h3>
+          <p style="color:#fcd34d;font-size:0.92rem;margin-bottom:14px;"><strong>Tema:</strong> "${p.frase_tema}"</p>
+
+          <div class="espelho-step">
+            <h4>1º Parágrafo — Introdução (${p.espelho.p1_introducao.linhas})</h4>
+            <p>${p.espelho.p1_introducao.o_que_escrever}</p>
+            <div class="espelho-quote"><strong>Exemplo de abertura:</strong> ${p.espelho.p1_introducao.modelo_pronto}</div>
+          </div>
+          <div class="espelho-step">
+            <h4>2º Parágrafo — Desenvolvimento 1 (${p.espelho.p2_desenvolvimento_1.linhas})</h4>
+            <p>${p.espelho.p2_desenvolvimento_1.o_que_escrever}</p>
+            <p style="color:var(--muted);font-size:0.83rem;"><strong>Repertório/dado:</strong> ${p.espelho.p2_desenvolvimento_1.repertorio_ou_dado}</p>
+          </div>
+          <div class="espelho-step">
+            <h4>3º Parágrafo — Desenvolvimento 2 (${p.espelho.p3_desenvolvimento_2.linhas})</h4>
+            <p>${p.espelho.p3_desenvolvimento_2.o_que_escrever}</p>
+            <p style="color:var(--muted);font-size:0.83rem;"><strong>Repertório/dado:</strong> ${p.espelho.p3_desenvolvimento_2.repertorio_ou_dado}</p>
+          </div>
+          <div class="espelho-step" style="border-left-color:var(--green);">
+            <h4 style="color:#86efac;">4º Parágrafo — Conclusão (${p.espelho.p4_conclusao.linhas})</h4>
+            <p>${p.espelho.p4_conclusao.o_que_escrever}</p>
+            <p style="color:#bbf7d0;font-size:0.84rem;"><strong>Intervenção (4 elementos):</strong> ${p.espelho.p4_conclusao.intervencao_4_elementos}</p>
+          </div>
+          <div style="font-size:0.82rem;color:#fca5a5;margin-top:8px;">
+            <strong>Cuidados neste tema:</strong> ${p.cuidados_no_tema.join(' • ')}
+          </div>
+        </div>
+      `).join('');
+
+      const bloqueadas = redacoesData.lista_10_propostas.filter(x => !x.gratuita);
+      document.getElementById('listaOutrosTemas').innerHTML = bloqueadas.map(t => `
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <span class="pill pill-gold" style="margin-bottom:6px;">#${t.id} • ${t.eixo}</span>
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:3px;">${t.titulo}</div>
+          <div style="font-size:0.8rem;color:var(--muted);">${t.frase_tema}</div>
+        </div>
+      `).join('');
+    }
+
+    /* FLASHCARDS */
+    function renderFlashcard() {
+      if (!questoes.length) return;
+      const q = questoes[fcIdx];
+      document.getElementById('fcCount').textContent = `${fcIdx + 1} / ${questoes.length}`;
+      document.getElementById('fcTag').textContent = `${q.bloco} • ${q.disciplina}`;
+      if (!fcVirado) {
+        document.getElementById('fcContent').textContent = q.enunciado;
+        document.getElementById('fcHint').textContent = 'Clique para ver a resposta correta + explicação';
+      } else {
+        document.getElementById('fcContent').innerHTML = `<span style="color:var(--green)">${q.alternativas[q.correta]}</span><br/><br/><span style="font-size:0.92rem;font-weight:400;color:#e5e7eb">${q.comentario}</span>`;
+        document.getElementById('fcHint').textContent = 'Clique para voltar à pergunta';
+      }
+    }
+    document.getElementById('flashcardBox').addEventListener('click', () => { fcVirado = !fcVirado; renderFlashcard(); });
+    document.getElementById('fcPrev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + questoes.length) % questoes.length; fcVirado = false; renderFlashcard(); });
+    document.getElementById('fcNext').addEventListener('click', () => { fcIdx = (fcIdx + 1) % questoes.length; fcVirado = false; renderFlashcard(); });
+
+    /* CHECKOUT BUTTON & MODAL */
+    document.getElementById('btnComprarKit').addEventListener('click', () => {
+      if (LINK_KIWIFY) {
+        window.open(LINK_KIWIFY, '_blank', 'noopener');
+      } else {
+        document.getElementById('modalCheckout').classList.add('open');
+      }
+    });
+    document.getElementById('btnCopiarEmail').addEventListener('click', () => {
+      navigator.clipboard.writeText(EMAIL_SUPORTE).then(() => showToast('E-mail copiado: ' + EMAIL_SUPORTE));
+    });
+    document.getElementById('btnFecharCheckout').addEventListener('click', () => document.getElementById('modalCheckout').classList.remove('open'));
+    document.getElementById('modalCheckout').addEventListener('click', (e) => { if (e.target.id === 'modalCheckout') e.target.classList.remove('open'); });
+
+    /* INIT */
     async function init() {
       atualizarCountdown();
       carregarProgresso();
-      const res = await fetch('./questoes.json');
-      questoes = await res.json();
+      const [rQ, rM, rP, rR] = await Promise.all([
+        fetch('./questoes.json').then(r => r.json()),
+        fetch('./mapas_mentais.json').then(r => r.json()),
+        fetch('./provas_anteriores.json').then(r => r.json()),
+        fetch('./redacoes_site.json').then(r => r.json()),
+      ]);
+      questoes = rQ;
+      mapas = rM;
+      provasData = rP;
+      redacoesData = rR;
+
+      document.getElementById('badgeQ').textContent = questoes.length;
       filtradas = [...questoes];
-      const discs = [...new Set(questoes.map(q => q.disciplina))];
-      const sel = document.getElementById('selDisciplina');
-      discs.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o); });
+
+      const discs = mapas.map(m => m.disciplina);
+      const selQ = document.getElementById('selDisciplina');
+      const selM = document.getElementById('filtroMapaDisc');
+      discs.forEach(d => {
+        const o1 = document.createElement('option'); o1.value = d; o1.textContent = d; selQ.appendChild(o1);
+        const o2 = document.createElement('option'); o2.value = d; o2.textContent = d; selM.appendChild(o2);
+      });
+      selM.addEventListener('change', renderMapas);
+
+      // Monta simulado balanceado com 3 questões de cada uma das 9 disciplinas (27 questões)
+      simQuestoes = [];
+      discs.forEach(d => { simQuestoes.push(...questoes.filter(q => q.disciplina === d).slice(0, 3)); });
+
+      renderDisciplinasHub();
+      renderMapas();
       renderTreino();
       renderSimulado();
+      renderProvasAnteriores();
+      renderRedacao();
       renderFlashcard();
     }
     init();

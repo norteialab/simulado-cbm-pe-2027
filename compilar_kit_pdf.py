@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Compilador Editorial do Produto Kiwify — Kit Completo Reta Final CBM PE 2027 (Estilo AOCP)
-Valida rigorosamente as 120 questões (2 simulados completos de 60q no peso exato do edital),
-gera HTML editorial com paginação limpa e renderiza o PDF final via Google Chrome headless.
+Compilador Editorial V2 do Produto Kiwify — Kit Completo Reta Final CBM PE 2027
+Valida rigorosamente 180 questões (3 simulados completos de 60q no peso exato AOCP),
+integra os 9 Mapas Mentais com 27 Mnemônicos Engraçados, Caderno de Revisão e
+as 10 Propostas de Redação com Espelho Parágrafo por Parágrafo, e renderiza o PDF final.
 """
 
 from __future__ import annotations
@@ -14,10 +15,11 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 PARTES_DIR = BASE_DIR / "produto_kiwify" / "partes"
+SITE_DIR = BASE_DIR / "site"
 OUT_DIR = BASE_DIR / "produto_kiwify"
 HTML_FILE = OUT_DIR / "kit_cbm_pe_2027.html"
 PDF_FILE = OUT_DIR / "Kit_Completo_CBM_PE_2027_AOCP.pdf"
-JSON_CONSOLIDADO = OUT_DIR / "banco_120_questoes.json"
+JSON_CONSOLIDADO = OUT_DIR / "banco_180_questoes.json"
 
 ORDEM_DISCIPLINAS = [
     ("Bloco I", "Língua Portuguesa", 10),
@@ -37,16 +39,20 @@ def esc(s: str) -> str:
     return html.escape(str(s or ""))
 
 
-def validar_e_organizar() -> tuple[list[dict], list[dict], dict]:
+def validar_e_organizar() -> tuple[list[dict], list[dict], list[dict], list[dict], dict, dict]:
     b1 = json.loads((PARTES_DIR / "bloco1_60q.json").read_text(encoding="utf-8"))
     b2 = json.loads((PARTES_DIR / "bloco2_20q.json").read_text(encoding="utf-8"))
     b3 = json.loads((PARTES_DIR / "bloco3_40q.json").read_text(encoding="utf-8"))
+    s3 = json.loads((PARTES_DIR / "simulado3_60q.json").read_text(encoding="utf-8"))
+    mapas = json.loads((SITE_DIR / "mapas_mentais.json").read_text(encoding="utf-8"))
     guia = json.loads((PARTES_DIR / "guia_resumo_redacao.json").read_text(encoding="utf-8"))
+    red10 = json.loads((PARTES_DIR / "redacoes_10_espelhos.json").read_text(encoding="utf-8"))
 
-    todas = b1 + b2 + b3
-    assert len(todas) == 120, f"Esperado 120 questões, encontrado {len(todas)}"
+    todas = b1 + b2 + b3 + s3
+    assert len(todas) == 180, f"Esperado 180 questões, encontrado {len(todas)}"
+    assert len(mapas) == 9, f"Esperado 9 mapas mentais, encontrado {len(mapas)}"
+    assert len(red10.get("propostas", [])) == 10, "Esperado 10 propostas de redação"
 
-    # Validação individual de cada questão
     erros = []
     for i, q in enumerate(todas, 1):
         alts = q.get("alternativas", [])
@@ -61,7 +67,7 @@ def validar_e_organizar() -> tuple[list[dict], list[dict], dict]:
             if m and m.group(1) != LETRAS[cor]:
                 erros.append(f"Item {i} ({q.get('disciplina')}): comentário diz {m.group(1)} mas índice é {LETRAS[cor]}")
     if erros:
-        raise ValueError("Erros de QA encontrados:\n" + "\n".join(erros))
+        raise ValueError("Erros de QA:\n" + "\n".join(erros))
 
     def ordenar_simulado(num: int) -> list[dict]:
         itens = [q for q in todas if int(q.get("simulado", 0)) == num]
@@ -76,8 +82,12 @@ def validar_e_organizar() -> tuple[list[dict], list[dict], dict]:
 
     sim1 = ordenar_simulado(1)
     sim2 = ordenar_simulado(2)
-    JSON_CONSOLIDADO.write_text(json.dumps({"simulado_1": sim1, "simulado_2": sim2}, ensure_ascii=False, indent=2), encoding="utf-8")
-    return sim1, sim2, guia
+    sim3 = ordenar_simulado(3)
+    JSON_CONSOLIDADO.write_text(
+        json.dumps({"simulado_1": sim1, "simulado_2": sim2, "simulado_3": sim3}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return sim1, sim2, sim3, mapas, guia, red10
 
 
 def render_simulado_html(titulo: str, questoes: list[dict]) -> str:
@@ -95,35 +105,51 @@ def render_simulado_html(titulo: str, questoes: list[dict]) -> str:
             partes.append(f'<h3 class="disc-title">{esc(disc_atual)}</h3>')
         alts_html = "".join(f'<div class="alt">{esc(a)}</div>' for a in q["alternativas"])
         partes.append(
-            f'<div class="q-card">'
-            f'<div class="q-num">Questão {q["numero_prova"]:02d}</div>'
-            f'<div class="q-enun">{esc(q["enunciado"])}</div>'
-            f'<div class="q-alts">{alts_html}</div>'
-            f'</div>'
+            f'<div class="q-card"><div class="q-num">Questão {q["numero_prova"]:02d}</div>'
+            f'<div class="q-enun">{esc(q["enunciado"])}</div><div class="q-alts">{alts_html}</div></div>'
         )
     partes.append("</section>")
 
-    # Grade de Gabarito + Comentários
-    partes.append(f'<section class="page-break"><div class="section-banner">Gabarito Oficial & Comentários — {esc(titulo)}</div>')
-    partes.append('<div class="gab-grid">')
+    partes.append(f'<section class="page-break"><div class="section-banner">Gabarito & Comentários — {esc(titulo)}</div><div class="gab-grid">')
     for q in questoes:
         partes.append(f'<div class="gab-cell"><strong>{q["numero_prova"]:02d}</strong>: {LETRAS[q["correta"]]}</div>')
     partes.append('</div>')
-
     for q in questoes:
         partes.append(
-            f'<div class="com-item">'
-            f'<span class="com-tag">Q{q["numero_prova"]:02d} • {esc(q["disciplina"])} • Resp: {LETRAS[q["correta"]]}</span> '
-            f'<span>{esc(q["comentario"])}</span>'
-            f'</div>'
+            f'<div class="com-item"><span class="com-tag">Q{q["numero_prova"]:02d} • {esc(q["disciplina"])} • {LETRAS[q["correta"]]}</span> '
+            f'<span>{esc(q["comentario"])}</span></div>'
         )
     partes.append("</section>")
     return "\n".join(partes)
 
 
-def render_guia_html(guia: dict) -> str:
-    partes = ['<section class="page-break"><div class="section-banner">Caderno de Revisão Direcionada (Blocos II e III)</div>']
+def render_mapas_html(mapas: list[dict]) -> str:
+    partes = ['<section class="page-break"><div class="section-banner">9 Mapas Mentais Visuais + 27 Mnemônicos Engraçados</div>']
+    for idx, m in enumerate(mapas):
+        brk = ' class="page-break"' if idx > 0 and idx % 2 == 0 else ''
+        ramos_html = "".join(
+            f'<div class="mm-ramo"><h4>{esc(r["titulo"])}</h4><ul>'
+            + "".join(f'<li>{esc(i)}</li>' for i in r["itens"])
+            + '</ul></div>'
+            for r in m["ramos"]
+        )
+        mnem_html = "".join(
+            f'<div class="mm-mnem"><strong>{esc(mn["apelido"])}</strong>: "{esc(mn["frase"])}" — <em>{esc(mn["explicacao_engracada"])}</em></div>'
+            for mn in m["mnemonicos"]
+        )
+        partes.append(
+            f'<div{brk}><div class="mm-box">'
+            f'<div class="mm-head"><span>{esc(m["bloco"])} • {esc(m["peso_prova"])}</span><h3>{esc(m["disciplina"])} — {esc(m["titulo_mapa"])}</h3></div>'
+            f'<div class="mm-grid">{ramos_html}</div>'
+            f'<div class="mm-mnem-wrap"><div class="mm-mnem-lbl">Mnemônicos para Fixar na Hora da Prova</div>{mnem_html}</div>'
+            f'</div></div>'
+        )
+    partes.append("</section>")
+    return "\n".join(partes)
 
+
+def render_revisao_html(guia: dict) -> str:
+    partes = ['<section class="page-break"><div class="section-banner">Caderno de Revisão Direcionada (Constitucional, História de PE e Fórmulas)</div>']
     partes.append('<h2 class="bloco-title">1. Direito Constitucional Essencial (Arts. 5º e 144 da CF/88)</h2>')
     for t in guia.get("resumo_constitucional", []):
         partes.append(
@@ -144,86 +170,92 @@ def render_guia_html(guia: dict) -> str:
     for f in guia.get("formulas_bloco2", []):
         partes.append(f'<tr><td><strong>{esc(f.get("nome"))}</strong></td><td class="mono">{esc(f.get("formula"))}</td><td>{esc(f.get("quando_usar") or f.get("uso"))}</td></tr>')
     partes.append('</tbody></table></section>')
+    return "\n".join(partes)
 
-    # Redação
-    red = guia.get("guia_redacao", {})
-    partes.append('<section class="page-break"><div class="section-banner">Guia Prático da Redação (15 a 20 Linhas • 40 Pontos)</div>')
-    partes.append(f'<div class="study-card"><h4>Regras do Edital</h4><p>{esc(red.get("regras_edital") if isinstance(red.get("regras_edital"), str) else json.dumps(red.get("regras_edital"), ensure_ascii=False))}</p></div>')
 
-    est = red.get("estrutura_4_paragrafos")
-    if isinstance(est, list):
-        est_html = "".join(f"<li>{esc(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False))}</li>" for x in est)
-    elif isinstance(est, dict):
-        est_html = "".join(f"<li><strong>{esc(k)}:</strong> {esc(v)}</li>" for k, v in est.items())
-    else:
-        est_html = f"<li>{esc(est)}</li>"
-    partes.append(f'<div class="study-card"><h4>Estrutura Calibrada (4 Parágrafos em 18–20 Linhas)</h4><ul>{est_html}</ul></div>')
+def render_redacoes_10_html(red10: dict) -> str:
+    g = red10["guia_geral"]
+    partes = ['<section class="page-break"><div class="section-banner">Guia Completo da Redação (15 a 20 Linhas • 40 Pontos) + 10 Espelhos</div>']
+    partes.append(f'<div class="study-card"><h4>Regras do Edital</h4><p>{esc(g["regras"])}</p></div>')
+    partes.append('<div class="study-card"><h4>Estrutura Calibrada (4 Parágrafos em 15–20 Linhas)</h4><ul>'
+                  + "".join(f'<li><strong>{esc(d["etapa"])} ({esc(d["linhas"])}):</strong> {esc(d["funcao"])}</li>' for d in g["distribuicao_linhas"])
+                  + '</ul></div>')
 
-    chk = red.get("checklist_correcao", [])
-    partes.append('<div class="study-card"><h4>Checklist Antes de Passar a Limpo</h4><ul>' + "".join(f"<li>{esc(c)}</li>" for c in chk) + '</ul></div>')
-
-    partes.append('<h2 class="bloco-title">5 Propostas Inéditas de Redação Estilo CBM PE</h2>')
-    for idx, tema in enumerate(red.get("temas_provaveis", []), 1):
-        args = tema.get("argumentos") or tema.get("argumentos_possiveis") or []
-        args_html = "".join(f"<li>{esc(a)}</li>" for a in args) if isinstance(args, list) else f"<li>{esc(args)}</li>"
+    for p in red10["propostas"]:
+        e = p["espelho"]
         partes.append(
-            f'<div class="study-card"><h4>Proposta {idx}: {esc(tema.get("titulo"))}</h4>'
-            f'<p><strong>Frase-tema:</strong> {esc(tema.get("frase_tema"))}</p>'
-            f'<p><strong>Argumentos sugeridos:</strong></p><ul>{args_html}</ul>'
-            f'<p class="trap"><strong>Proposta de intervenção:</strong> {esc(tema.get("proposta_intervencao") or tema.get("intervencao"))}</p></div>'
+            f'<div class="study-card" style="margin-top:10px;">'
+            f'<h4>Proposta {p["id"]:02d} ({esc(p["eixo"])}): {esc(p["titulo"])}</h4>'
+            f'<p><strong>Frase-tema:</strong> "{esc(p["frase_tema"])}"</p>'
+            f'<p><strong>1º Parágrafo — Introdução ({esc(e["p1_introducao"]["linhas"])}):</strong> {esc(e["p1_introducao"]["o_que_escrever"])}<br/><em>Modelo de abertura:</em> "{esc(e["p1_introducao"]["modelo_pronto"])}"</p>'
+            f'<p><strong>2º Parágrafo — Desenvolvimento 1 ({esc(e["p2_desenvolvimento_1"]["linhas"])}):</strong> {esc(e["p2_desenvolvimento_1"]["o_que_escrever"])} <em>(Repertório: {esc(e["p2_desenvolvimento_1"]["repertorio_ou_dado"])})</em></p>'
+            f'<p><strong>3º Parágrafo — Desenvolvimento 2 ({esc(e["p3_desenvolvimento_2"]["linhas"])}):</strong> {esc(e["p3_desenvolvimento_2"]["o_que_escrever"])} <em>(Repertório: {esc(e["p3_desenvolvimento_2"]["repertorio_ou_dado"])})</em></p>'
+            f'<p><strong>4º Parágrafo — Conclusão ({esc(e["p4_conclusao"]["linhas"])}):</strong> {esc(e["p4_conclusao"]["o_que_escrever"])}<br/><strong>Intervenção:</strong> {esc(e["p4_conclusao"]["intervencao_4_elementos"])}</p>'
+            f'<p class="trap"><strong>Cuidados neste tema:</strong> {esc(" • ".join(p.get("cuidados_no_tema", [])))}</p>'
+            f'</div>'
         )
     partes.append("</section>")
     return "\n".join(partes)
 
 
 def compilar() -> None:
-    sim1, sim2, guia = validar_e_organizar()
+    sim1, sim2, sim3, mapas, guia, red10 = validar_e_organizar()
 
     doc_html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>Kit Completo Reta Final CBM PE 2027 — Estilo Instituto AOCP</title>
+  <title>Kit Completo Reta Final CBM PE 2027 — 180 Questões, 9 Mapas Mentais e 10 Redações</title>
   <style>
-    @page {{ size: A4; margin: 16mm 15mm 18mm 15mm; }}
+    @page {{ size: A4; margin: 15mm 14mm 17mm 14mm; }}
     * {{ box-sizing: border-box; }}
-    body {{ font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; color: #1c1917; font-size: 9.8pt; line-height: 1.45; margin: 0; }}
+    body {{ font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; color: #1c1917; font-size: 9.4pt; line-height: 1.42; margin: 0; }}
     .cover {{
-      min-height: 255mm; background: linear-gradient(155deg, #1c1917 0%, #450a0a 60%, #7f1d1d 100%);
-      color: #fafaf9; padding: 34mm 20mm; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 256mm; background: linear-gradient(155deg, #11131a 0%, #450a0a 58%, #7f1d1d 100%);
+      color: #fafaf9; padding: 30mm 18mm; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between;
     }}
-    .cover-badge {{ display: inline-block; background: #f59e0b; color: #1c1917; font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 9pt; letter-spacing: 0.06em; text-transform: uppercase; }}
-    .cover h1 {{ font-size: 28pt; line-height: 1.12; margin: 18px 0 12px; }}
-    .cover h2 {{ font-size: 13pt; font-weight: 400; color: #fde68a; margin: 0 0 24px; }}
-    .cover-box {{ background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 16px 20px; }}
+    .cover-badge {{ display: inline-block; background: #f59e0b; color: #11131a; font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 8.8pt; letter-spacing: 0.06em; text-transform: uppercase; }}
+    .cover h1 {{ font-size: 26pt; line-height: 1.12; margin: 18px 0 10px; }}
+    .cover h2 {{ font-size: 12.5pt; font-weight: 400; color: #fde68a; margin: 0 0 22px; }}
+    .cover-box {{ background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 16px 20px; }}
     .cover-box ul {{ margin: 8px 0 0 18px; padding: 0; }}
-    .cover-box li {{ margin-bottom: 6px; font-size: 10.5pt; }}
-    .cover-foot {{ font-size: 8.5pt; color: #d6d3d1; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px; }}
+    .cover-box li {{ margin-bottom: 7px; font-size: 10pt; }}
+    .cover-foot {{ font-size: 8.2pt; color: #d6d3d1; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px; }}
 
     .page-break {{ page-break-before: always; }}
-    .section-banner {{ background: #991b1b; color: #fff; padding: 10px 14px; font-size: 13pt; font-weight: 800; border-radius: 6px; margin-bottom: 12px; }}
-    .intro-note {{ background: #fef3c7; border-left: 4px solid #d97706; padding: 8px 12px; font-size: 9pt; margin-bottom: 14px; }}
-    .bloco-title {{ color: #991b1b; border-bottom: 2px solid #991b1b; padding-bottom: 3px; font-size: 11.5pt; margin: 16px 0 8px; page-break-after: avoid; }}
-    .disc-title {{ color: #44403c; font-size: 10.2pt; margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; page-break-after: avoid; }}
+    .section-banner {{ background: #991b1b; color: #fff; padding: 9px 14px; font-size: 12.5pt; font-weight: 800; border-radius: 6px; margin-bottom: 12px; }}
+    .intro-note {{ background: #fef3c7; border-left: 4px solid #d97706; padding: 8px 12px; font-size: 8.8pt; margin-bottom: 12px; }}
+    .bloco-title {{ color: #991b1b; border-bottom: 2px solid #991b1b; padding-bottom: 3px; font-size: 11pt; margin: 14px 0 7px; page-break-after: avoid; }}
+    .disc-title {{ color: #44403c; font-size: 9.8pt; margin: 9px 0 5px; text-transform: uppercase; letter-spacing: 0.04em; page-break-after: avoid; }}
 
-    .q-card {{ border: 1px solid #e7e5e4; border-radius: 6px; padding: 9px 12px; margin-bottom: 10px; page-break-inside: avoid; }}
-    .q-num {{ font-weight: 800; color: #b91c1c; font-size: 9pt; margin-bottom: 3px; }}
-    .q-enun {{ font-weight: 600; margin-bottom: 6px; }}
-    .q-alts {{ padding-left: 4px; }}
-    .alt {{ margin-bottom: 2.5px; font-size: 9.2pt; }}
+    .q-card {{ border: 1px solid #e7e5e4; border-radius: 6px; padding: 8px 11px; margin-bottom: 9px; page-break-inside: avoid; }}
+    .q-num {{ font-weight: 800; color: #b91c1c; font-size: 8.8pt; margin-bottom: 2px; }}
+    .q-enun {{ font-weight: 600; margin-bottom: 5px; }}
+    .alt {{ margin-bottom: 2px; font-size: 8.9pt; }}
 
-    .gab-grid {{ display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin: 10px 0 16px; }}
-    .gab-cell {{ border: 1px solid #d6d3d1; border-radius: 4px; padding: 4px; text-align: center; font-size: 8.5pt; background: #fafaf9; }}
-    .com-item {{ border-bottom: 1px solid #e7e5e4; padding: 6px 0; font-size: 8.9pt; page-break-inside: avoid; }}
+    .gab-grid {{ display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin: 10px 0 14px; }}
+    .gab-cell {{ border: 1px solid #d6d3d1; border-radius: 4px; padding: 4px; text-align: center; font-size: 8.4pt; background: #fafaf9; }}
+    .com-item {{ border-bottom: 1px solid #e7e5e4; padding: 5px 0; font-size: 8.6pt; page-break-inside: avoid; }}
     .com-tag {{ font-weight: 800; color: #991b1b; }}
 
-    .study-card {{ border: 1px solid #d6d3d1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; page-break-inside: avoid; }}
-    .study-card h4 {{ margin: 0 0 5px; color: #7f1d1d; font-size: 10.2pt; }}
-    .study-card p, .study-card ul {{ margin: 4px 0; }}
-    .study-card ul {{ padding-left: 18px; }}
-    .trap {{ background: #fef2f2; border-left: 3px solid #dc2626; padding: 5px 8px; margin-top: 6px; font-size: 8.8pt; }}
+    .mm-box {{ border: 1.5px solid #d6d3d1; border-radius: 8px; padding: 11px 13px; margin-bottom: 14px; page-break-inside: avoid; }}
+    .mm-head span {{ font-size: 7.8pt; font-weight: 800; color: #b91c1c; text-transform: uppercase; }}
+    .mm-head h3 {{ margin: 2px 0 8px; font-size: 11pt; color: #11131a; }}
+    .mm-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }}
+    .mm-ramo {{ background: #fafaf9; border: 1px solid #e7e5e4; border-top: 3px solid #b91c1c; border-radius: 6px; padding: 7px 9px; }}
+    .mm-ramo h4 {{ margin: 0 0 4px; font-size: 9pt; color: #7f1d1d; }}
+    .mm-ramo ul {{ margin: 0; padding-left: 14px; font-size: 8.2pt; }}
+    .mm-mnem-wrap {{ background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 7px 10px; }}
+    .mm-mnem-lbl {{ font-size: 8.2pt; font-weight: 800; color: #92400e; text-transform: uppercase; margin-bottom: 4px; }}
+    .mm-mnem {{ font-size: 8.3pt; margin-bottom: 4px; }}
 
-    .formula-table {{ width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 8.8pt; }}
+    .study-card {{ border: 1px solid #d6d3d1; border-radius: 6px; padding: 9px 12px; margin-bottom: 9px; page-break-inside: avoid; }}
+    .study-card h4 {{ margin: 0 0 5px; color: #7f1d1d; font-size: 9.8pt; }}
+    .study-card p, .study-card ul {{ margin: 4px 0; }}
+    .study-card ul {{ padding-left: 16px; }}
+    .trap {{ background: #fef2f2; border-left: 3px solid #dc2626; padding: 5px 8px; margin-top: 5px; font-size: 8.4pt; }}
+
+    .formula-table {{ width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 8.5pt; }}
     .formula-table th {{ background: #292524; color: #fff; text-align: left; padding: 6px 8px; }}
     .formula-table td {{ border: 1px solid #d6d3d1; padding: 6px 8px; vertical-align: top; }}
     .mono {{ font-family: 'Fira Mono', 'DejaVu Sans Mono', monospace; font-weight: 700; color: #991b1b; }}
@@ -233,40 +265,41 @@ def compilar() -> None:
   <div class="cover">
     <div>
       <span class="cover-badge">Edição Reta Final 2027 • Padrão Instituto AOCP</span>
-      <h1>Kit Completo de Simulados & Revisão — Soldado CBM PE</h1>
-      <h2>120 Questões Inéditas Comentadas + Caderno Direcionado + Guia de Redação</h2>
+      <h1>Kit Completo de Aprovação — Soldado CBM PE 2027</h1>
+      <h2>180 Questões Inéditas Comentadas • 9 Mapas Mentais com 27 Mnemônicos • 10 Espelhos de Redação</h2>
       <div class="cover-box">
-        <strong>O que está incluído neste material (100% entregue neste PDF):</strong>
+        <strong>Conteúdo completo deste caderno digital:</strong>
         <ul>
-          <li><strong>Simulado Completo 01 (60 questões)</strong> no peso exato dos 3 Blocos da banca AOCP + Gabarito Comentado</li>
-          <li><strong>Simulado Completo 02 (60 questões)</strong> inédito + Gabarito Comentado questão a questão</li>
-          <li><strong>Caderno de Revisão Direcionada:</strong> Direito Constitucional (Arts. 5º e 144), Linha do Tempo de História de Pernambuco e Folha de Fórmulas (Física e Matemática)</li>
-          <li><strong>Guia Prático da Redação Dissertativa (15 a 20 linhas • 40 pontos)</strong> com estrutura pronta e 5 propostas inéditas</li>
+          <li><strong>3 Simulados Completos (60 questões cada = 180 questões inéditas)</strong> no peso exato dos 3 Blocos da banca Instituto AOCP + gabaritos comentados</li>
+          <li><strong>9 Mapas Mentais Visuais + 27 Mnemônicos Engraçados</strong> cobrindo todas as 9 disciplinas do edital</li>
+          <li><strong>Caderno de Revisão Direcionada:</strong> Direito Constitucional (Arts. 5º e 144), Linha do Tempo de História de PE e 10 Fórmulas de Física e Matemática</li>
+          <li><strong>Guia da Redação (15 a 20 linhas • 40 pts) + 10 Propostas Inéditas</strong> com espelho detalhado parágrafo por parágrafo</li>
         </ul>
       </div>
     </div>
     <div class="cover-foot">
-      <strong>Norteia Lab Estudos</strong> • Suporte: contato.norteialab+estudos@gmail.com<br/>
-      Material educacional autoral e independente para treinamento de concursos públicos, sem vínculo institucional com o CBM PE ou Instituto AOCP. Este material auxilia nos estudos, mas não garante aprovação. Acompanhe sempre o edital oficial e retificações no site oficial da banca e no Diário Oficial.
+      <strong>Norteia Lab Estudos</strong> • Atendimento: contato.norteialab@gmail.com<br/>
+      Material educacional autoral e independente, sem vínculo institucional com o CBM PE ou Instituto AOCP. Acompanhe sempre o edital e eventuais retificações diretamente no site oficial da banca e no Diário Oficial.
     </div>
   </div>
 
   {render_simulado_html("SIMULADO COMPLETO 01 — SOLDADO CBM PE (60 QUESTÕES)", sim1)}
   {render_simulado_html("SIMULADO COMPLETO 02 — SOLDADO CBM PE (60 QUESTÕES)", sim2)}
-  {render_guia_html(guia)}
+  {render_simulado_html("SIMULADO COMPLETO 03 — SOLDADO CBM PE (60 QUESTÕES)", sim3)}
+  {render_mapas_html(mapas)}
+  {render_revisao_html(guia)}
+  {render_redacoes_10_html(red10)}
 </body>
 </html>
 """
 
     HTML_FILE.write_text(doc_html, encoding="utf-8")
-    print(f"HTML gerado: {HTML_FILE}")
-
     subprocess.run([
         "google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox",
         f"--print-to-pdf={PDF_FILE}", "--print-to-pdf-no-header",
         HTML_FILE.as_uri()
     ], check=True)
-    print(f"PDF compilado com sucesso: {PDF_FILE} ({PDF_FILE.stat().st_size / 1024:.1f} KB)")
+    print(f"PDF V2 compilado com sucesso: {PDF_FILE} ({PDF_FILE.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

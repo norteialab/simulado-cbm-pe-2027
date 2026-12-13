@@ -1,0 +1,354 @@
+{
+  "provas_oficiais": [
+    {
+      "titulo": "CBM PE 2024 — Soldado Bombeiro Militar (Edital nº 84/2023)",
+      "orgao": "Corpo de Bombeiros Militar de Pernambuco (CBM PE)",
+      "ano": 2024,
+      "banca": "Instituto AOCP",
+      "cargo": "Soldado Bombeiro Militar (QBMG)",
+      "total_questoes": 60,
+      "observacao": "Prova mais importante do acervo: segue exatamente a divisão atual em 3 blocos (Bloco I: Português, Informática, Matemática e Raciocínio Lógico; Bloco II: Física e Biologia; Bloco III: Direito Constitucional, Atualidades e História de Pernambuco). Treine o tempo de prova junto com a redação.",
+      "link_busca_oficial": "https://www.institutoaocp.org.br/concursos/715"
+    },
+    {
+      "titulo": "CBM PE 2024 — Oficial Bombeiro Militar / 2º Tenente (Edital nº 84/2023)",
+      "orgao": "Corpo de Bombeiros Militar de Pernambuco (CBM PE)",
+      "ano": 2024,
+      "banca": "Instituto AOCP",
+      "cargo": "2º Tenente Bombeiro Militar (QOC)",
+      "total_questoes": 70,
+      "observacao": "Excelente para elevar o nível em Português, Informática, Matemática, Física, Biologia e Direito Constitucional no mesmo estilo exato do Instituto AOCP. As questões de exatas e direito costumam cobrar detalhes conceituais um grau acima da prova de Soldado.",
+      "link_busca_oficial": "https://www.institutoaocp.org.br/concursos/715"
+    },
+    {
+      "titulo": "CBM PE 2017 — Soldado Bombeiro Militar (Edital nº 06/2017)",
+      "orgao": "Corpo de Bombeiros Militar de Pernambuco (CBM PE)",
+      "ano": 2017,
+      "banca": "UPENET/IAUPE",
+      "cargo": "Soldado Bombeiro Militar (QBMG)",
+      "total_questoes": 80,
+      "observacao": "Certame anterior do CBM PE, aplicado em dois turnos (40 questões pela manhã e 40 à tarde). Embora a banca fosse UPENET/IAUPE, é valiosa para treinar Física, Biologia, Matemática e História de Pernambuco no perfil temático do estado.",
+      "link_busca_oficial": "https://www.upenet.com.br/concluido/2017/17_Bombeiro_PM_17/17_Bombeiro_17.html"
+    },
+    {
+      "titulo": "PM PE 2024 — Soldado da Polícia Militar (Edital 2023/2024)",
+      "orgao": "Polícia Militar de Pernambuco (PM PE)",
+      "ano": 2024,
+      "banca": "Instituto AOCP",
+      "cargo": "Soldado da Polícia Militar (QPMG)",
+      "total_questoes": 60,
+      "observacao": "Aplicada na mesma época do CBM PE 2024 pela mesma banca (Instituto AOCP) e para o mesmo Estado. Indispensável para treinar Língua Portuguesa, História de Pernambuco, Raciocínio Lógico, Informática e Direito Constitucional com altíssima fidelidade.",
+      "link_busca_oficial": "https://www.institutoaocp.org.br/concursos/714"
+    },
+    {
+      "titulo": "CBM GO 2022 — Soldado Combatente (Edital nº 004/2022)",
+      "orgao": "Corpo de Bombeiros Militar do Estado de Goiás (CBM GO)",
+      "ano": 2022,
+      "banca": "Instituto AOCP",
+      "cargo": "Soldado Combatente",
+      "total_questoes": 50,
+      "observacao": "Prova recente de Corpo de Bombeiros elaborada pelo Instituto AOCP. Ótima para fixar o padrão da banca em Língua Portuguesa, Informática, Raciocínio Lógico e Noções de Direito Constitucional (especialmente art. 5º e art. 144 da CF/88).",
+      "link_busca_oficial": "https://www.institutoaocp.org.br/concursos/425"
+    },
+    {
+      "titulo": "PMDF 2023 — Soldado Combatente (CFP)",
+      "orgao": "Polícia Militar do Distrito Federal (PMDF)",
+      "ano": 2023,
+      "banca": "Instituto AOCP",
+      "cargo": "Soldado Policial Militar Combatente",
+      "total_questoes": 80,
+      "observacao": "Referência recente do Instituto AOCP em carreira militar de alta concorrência. Excelente banco extra para treinar Língua Portuguesa, Matemática/Raciocínio Lógico, Atualidades e Direito Constitucional em nível exigente.",
+      "link_busca_oficial": "https://www.institutoaocp.org.br/concursos/549"
+    }
+  ],
+  "questoes_estilo_anterior": [
+    {
+      "id": 101,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa em que a regência verbal e o emprego do pronome relativo estão INTEIRAMENTE de acordo com a norma-padrão da Língua Portuguesa.",
+      "alternativas": [
+        "A) O oficial preferiu o treinamento aquático do que a corrida em pista.",
+        "B) O regulamento que o soldado obedeceu foi atualizado neste semestre.",
+        "C) A ocorrência a que a guarnição assistiu exigiu isolamento imediato da área.",
+        "D) O curso de salvamento cujo o edital saiu ontem terá vagas limitadas.",
+        "E) A nova norma implica em mudanças imediatas nas escalas de serviço."
+      ],
+      "correta": 2,
+      "comentario": "Gabarito C. O verbo 'assistir', no sentido de ver/presenciar, é transitivo indireto e exige a preposição 'a', que se desloca antes do pronome relativo ('a que a guarnição assistiu'). Em A, 'preferir' rejeita 'do que' (correto: 'a'). Em B, 'obedecer' exige preposição 'a' ('a que o soldado obedeceu'). Em D, não se usa artigo após 'cujo' ('cujo edital'). Em E, 'implicar' (acarretar) é transitivo direto ('implica mudanças')."
+    },
+    {
+      "id": 102,
+      "referencia": "Padrão PM PE / CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Quanto à colocação pronominal segundo a gramática normativa, assinale a alternativa CORRETA.",
+      "alternativas": [
+        "A) Nunca afastou-se do posto de observação durante o turno noturno.",
+        "B) Me entregaram o equipamento de proteção individual antes da instrução.",
+        "C) Quando acionou-se o alarme, a equipe deslocou-se em menos de um minuto.",
+        "D) Os candidatos que se prepararam com antecedência obtiveram melhor desempenho.",
+        "E) Todos elogiaram-nos pela rapidez no controle do foco de incêndio."
+      ],
+      "correta": 3,
+      "comentario": "Gabarito D. O pronome relativo 'que' é palavra atrativa e exige próclise ('que se prepararam'). Em A, o advérbio negativo 'nunca' atrai o pronome ('Nunca se afastou'). Em B, não se inicia período com pronome oblíquo átono ('Entregaram-me'). Em C, a conjunção subordinativa 'quando' exige próclise ('Quando se acionou'). Em E, o pronome indefinido 'todos' é fator de próclise ('Todos nos elogiaram')."
+    },
+    {
+      "id": 103,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Matemática",
+      "enunciado": "Um pelotão dispõe de 8 soldados igualmente habilitados para compor uma guarnição de busca e salvamento formada por 3 militares, sem distinção de funções entre eles. De quantas maneiras distintas essa guarnição pode ser formada?",
+      "alternativas": [
+        "A) 24.",
+        "B) 48.",
+        "C) 56.",
+        "D) 112.",
+        "E) 336."
+      ],
+      "correta": 2,
+      "comentario": "Gabarito C. Como não há distinção de funções, a ordem da escolha não importa: trata-se de Combinação Simples C(8,3) = 8! / (3! × 5!) = (8 × 7 × 6) / (3 × 2 × 1) = 336 / 6 = 56 maneiras. Pegadinha clássica: 336 seria o arranjo A(8,3), usado apenas se houvesse cargos distintos."
+    },
+    {
+      "id": 104,
+      "referencia": "Padrão CBM PE 2017 / 2024 — UPENET & Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Matemática",
+      "enunciado": "Quatro motobombas idênticas, operando simultaneamente na mesma vazão constante, esvaziam um reservatório de 24.000 litros em 6 horas. Mantidas as mesmas condições operacionais, em quantas horas seis dessas motobombas esvaziarão um reservatório de 48.000 litros?",
+      "alternativas": [
+        "A) 4 horas.",
+        "B) 6 horas.",
+        "C) 8 horas.",
+        "D) 9 horas.",
+        "E) 12 horas."
+      ],
+      "correta": 2,
+      "comentario": "Gabarito C. Em regra de três composta, o tempo é inversamente proporcional ao número de motobombas e diretamente proporcional ao volume: t / 6 = (4 / 6) × (48.000 / 24.000) = (4 / 6) × 2 = 8 / 6, logo t = 8 horas. Conferência por vazão unitária: cada bomba esvazia 24.000 / (4 × 6) = 1.000 L/h; 6 bombas esvaziam 6.000 L/h; 48.000 / 6.000 = 8 horas."
+    },
+    {
+      "id": 105,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Informática",
+      "enunciado": "No contexto de redes de computadores e correio eletrônico, qual protocolo é utilizado especificamente para o ENVIO de mensagens de e-mail entre clientes e servidores?",
+      "alternativas": [
+        "A) POP3.",
+        "B) IMAP.",
+        "C) SMTP.",
+        "D) SNMP.",
+        "E) DHCP."
+      ],
+      "correta": 2,
+      "comentario": "Gabarito C. O SMTP (Simple Mail Transfer Protocol) é o protocolo responsável pelo envio/encaminhamento de e-mails (mnemônico clássico: 'Sua Mensagem Tá Partindo'). POP3 e IMAP são protocolos de recebimento/acesso de mensagens; SNMP gerencia dispositivos de rede; DHCP atribui endereços IP automaticamente."
+    },
+    {
+      "id": 106,
+      "referencia": "Padrão PM PE / CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Informática",
+      "enunciado": "Em rotinas corporativas de segurança da informação e cópia de segurança (backup), o tipo de backup que copia todos os arquivos criados ou modificados desde o último backup COMPLETO (normal), SEM desmarcar o atributo (bit) de arquivamento dos arquivos, é o backup:",
+      "alternativas": [
+        "A) Incremental.",
+        "B) Diferencial.",
+        "C) Espelhado.",
+        "D) Diário.",
+        "E) Completo."
+      ],
+      "correta": 1,
+      "comentario": "Gabarito B. O backup diferencial copia tudo o que mudou desde o último backup completo e NÃO limpa o bit de arquivamento, facilitando a restauração (exige apenas o último completo + o último diferencial). Já o backup incremental copia apenas o que mudou desde o último backup (completo ou incremental) e LIMPA o bit de arquivamento."
+    },
+    {
+      "id": 107,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Considere a proposição composta: 'Se o hidrante está pressurizado, então o combate às chamas é rápido'. Assinale a alternativa que apresenta uma proposição LOGICAMENTE EQUIVALENTE à frase dada.",
+      "alternativas": [
+        "A) Se o combate às chamas é rápido, então o hidrante está pressurizado.",
+        "B) Se o hidrante não está pressurizado, então o combate às chamas não é rápido.",
+        "C) O hidrante está pressurizado e o combate às chamas não é rápido.",
+        "D) O hidrante não está pressurizado ou o combate às chamas é rápido.",
+        "E) O hidrante não está pressurizado e o combate às chamas não é rápido."
+      ],
+      "correta": 3,
+      "comentario": "Gabarito D. A condicional (P → Q) possui duas equivalências clássicas cobradas pelo Instituto AOCP: a contrapositiva (~Q → ~P) e a disjuntiva (~P ∨ Q — 'nega a primeira OU mantém a segunda'). A alternativa D corresponde exatamente a ~P ∨ Q ('O hidrante não está pressurizado OU o combate às chamas é rápido'). A alternativa C seria a negação, não a equivalência."
+    },
+    {
+      "id": 108,
+      "referencia": "Padrão PM PE / CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco I",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "A negação lógica da proposição categórica 'Todo bombeiro militar domina técnicas de primeiros socorros' é corretamente expressa por:",
+      "alternativas": [
+        "A) Nenhum bombeiro militar domina técnicas de primeiros socorros.",
+        "B) Todo bombeiro militar não domina técnicas de primeiros socorros.",
+        "C) Existe pelo menos um bombeiro militar que não domina técnicas de primeiros socorros.",
+        "D) Alguns bombeiros militares dominam técnicas de primeiros socorros.",
+        "E) Quem domina técnicas de primeiros socorros não é bombeiro militar."
+      ],
+      "correta": 2,
+      "comentario": "Gabarito C. Pegadinha clássica de quantificadores! A negação de 'Todo A é B' nunca é 'Nenhum A é B', e sim 'Existe pelo menos um A que não é B' (ou 'Algum A não é B' / 'Pelo menos um A não é B'). Basta um único contraexemplo para tornar o quantificador universal falso."
+    },
+    {
+      "id": 109,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco II",
+      "disciplina": "Física",
+      "enunciado": "Dois resistores ôhmicos de resistências R₁ = 6 Ω e R₂ = 3 Ω são associados em paralelo e conectados aos terminais de uma fonte ideal de tensão contínua de 12 V. Qual é a intensidade da corrente elétrica total fornecida pela fonte?",
+      "alternativas": [
+        "A) 1,33 A.",
+        "B) 2,0 A.",
+        "C) 4,0 A.",
+        "D) 6,0 A.",
+        "E) 9,0 A."
+      ],
+      "correta": 3,
+      "comentario": "Gabarito D. Na associação em paralelo de dois resistores: Req = (R₁ × R₂) / (R₁ + R₂) = (6 × 3) / (6 + 3) = 18 / 9 = 2 Ω. Pela 1ª Lei de Ohm (U = Req × i): i = 12 / 2 = 6,0 A. (Conferência pelos ramos: i₁ = 12/6 = 2 A; i₂ = 12/3 = 4 A; i_total = 2 + 4 = 6 A)."
+    },
+    {
+      "id": 110,
+      "referencia": "Padrão CBM PE 2017 / 2024 — UPENET & Instituto AOCP",
+      "bloco": "Bloco II",
+      "disciplina": "Física",
+      "enunciado": "Sabendo que o calor específico sensível da água líquida é c = 1 cal/(g·°C), qual a quantidade de calor necessária para aquecer 2 kg de água, inicialmente a 20 °C, até atingir 100 °C sem mudança de estado físico?",
+      "alternativas": [
+        "A) 160 cal.",
+        "B) 200 cal.",
+        "C) 16 kcal.",
+        "D) 160 kcal.",
+        "E) 200 kcal."
+      ],
+      "correta": 3,
+      "comentario": "Gabarito D. Pegadinha clássica de conversão de unidades! Antes de aplicar Q = m · c · ΔT, converte-se a massa de 2 kg para 2.000 g. Como ΔT = 100 − 20 = 80 °C, temos: Q = 2.000 × 1 × 80 = 160.000 cal = 160 kcal. Quem esquece de converter kg para g marca erroneamente a letra A."
+    },
+    {
+      "id": 111,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco II",
+      "disciplina": "Biologia",
+      "enunciado": "Em caso de acidente ofídico provocado por picada de serpente peçonhenta, o tratamento emergencial com soro antiofídico específico corresponde a um mecanismo de:",
+      "alternativas": [
+        "A) Imunização ativa artificial, pois introduz antígenos atenuados para estimular a produção de células de memória.",
+        "B) Imunização passiva artificial, pois fornece anticorpos prontos para neutralização imediata do veneno, sem gerar memória imunológica duradoura.",
+        "C) Imunização ativa natural, semelhante à adquirida após infecção viral espontânea.",
+        "D) Imunização passiva natural, idêntica à transferência de anticorpos pelo leite materno.",
+        "E) Profilaxia antibiótica de amplo espectro, sem participação de imunoglobulinas."
+      ],
+      "correta": 1,
+      "comentario": "Gabarito B. Distinção clássica entre soro e vacina: o soro contém anticorpos prontos (imunização passiva artificial), tem efeito rápido/curativo e NÃO induz memória imunológica. A vacina contém antígenos (imunização ativa artificial), tem caráter preventivo e estimula o organismo a produzir seus próprios anticorpos e células de memória."
+    },
+    {
+      "id": 112,
+      "referencia": "Padrão CBM PE 2017 / 2024 — UPENET & Instituto AOCP",
+      "bloco": "Bloco II",
+      "disciplina": "Biologia",
+      "enunciado": "Em incêndios em ambientes confinados, a inalação de monóxido de carbono (CO) representa grave risco de asfixia química porque esse gás:",
+      "alternativas": [
+        "A) Destrói instantaneamente os cílios da traqueia, impedindo a passagem mecânica do ar.",
+        "B) Liga-se à hemoglobina das hemácias com afinidade muito superior à do oxigênio, formando carboxiemoglobina e bloqueando o transporte de O₂ aos tecidos.",
+        "C) Impede a produção de insulina pelo pâncreas, gerando paralisia imediata do diafragma.",
+        "D) Aumenta a solubilidade do oxigênio no plasma sanguíneo, provocando hiperóxia cerebral.",
+        "E) Substitui o nitrogênio nos alvéolos sem interagir com as proteínas sanguíneas."
+      ],
+      "correta": 1,
+      "comentario": "Gabarito B. O monóxido de carbono (CO) possui afinidade pela hemoglobina centenas de vezes maior que a do O₂, formando um composto muito estável chamado carboxiemoglobina. Isso reduz drasticamente a capacidade do sangue de transportar oxigênio às células, levando à hipóxia tecidual."
+    },
+    {
+      "id": 113,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco III",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "De acordo com o texto expresso do art. 5º, incisos XLII, XLIII e XLIV, da Constituição Federal de 1988, constituem crimes simultaneamente INAFIANÇÁVEIS e IMPRESCRITÍVEIS:",
+      "alternativas": [
+        "A) A prática do racismo e a ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático.",
+        "B) A prática da tortura, o tráfico ilícito de entorpecentes e o terrorismo.",
+        "C) Os crimes definidos como hediondos e o terrorismo.",
+        "D) A prática do racismo e o tráfico ilícito de entorpecentes.",
+        "E) A prática da tortura e a ação de grupos armados contra o Estado Democrático."
+      ],
+      "correta": 0,
+      "comentario": "Gabarito A. Clássica pegadinha do Instituto AOCP! No texto literal da CF/88, são inafiançáveis e IMPRESCRITÍVEIS apenas o Racismo (inc. XLII) e a Ação de grupos armados contra a ordem constitucional e o Estado Democrático (inc. XLIV) — mnemônico 'RAÇÃO'. Já Tortura, Tráfico, Terrorismo e Hediondos ('3TH', inc. XLIII) são inafiançáveis e insuscetíveis de graça ou anistia."
+    },
+    {
+      "id": 114,
+      "referencia": "Padrão PM PE / CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco III",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "À luz do art. 42, § 1º, combinado com o art. 142, § 3º, da Constituição Federal de 1988, acerca do regime constitucional aplicável aos militares dos Estados (Policiais e Bombeiros Militares), assinale a alternativa CORRETA.",
+      "alternativas": [
+        "A) É assegurado ao militar da ativa o direito de greve, desde que mantido efetivo mínimo de 30%.",
+        "B) É permitida a sindicalização dos militares estaduais para negociação salarial junto ao Poder Executivo.",
+        "C) Ao militar são proibidas a sindicalização e a greve, e, enquanto em serviço ativo, não pode estar filiado a partidos políticos.",
+        "D) O militar em serviço ativo pode filiar-se livremente a partido político, sendo vedada apenas a participação em eleições.",
+        "E) As patentes dos oficiais dos Corpos de Bombeiros Militares são conferidas exclusivamente pelo Presidente da República."
+      ],
+      "correta": 2,
+      "comentario": "Gabarito C. Conforme o art. 142, § 3º, incisos IV e V, aplicáveis aos militares dos Estados por força do art. 42, § 1º da CF/88: 'ao militar são proibidas a sindicalização e a greve' e 'o militar, enquanto em serviço ativo, não pode estar filiado a partidos políticos'. As patentes dos oficiais estaduais são conferidas pelos respectivos Governadores (art. 42, § 1º)."
+    },
+    {
+      "id": 115,
+      "referencia": "Padrão CBM PE / PMDF — Instituto AOCP",
+      "bloco": "Bloco III",
+      "disciplina": "Atualidades",
+      "enunciado": "No debate contemporâneo sobre inteligência artificial generativa e segurança da informação, o fenômeno caracterizado pela criação ou manipulação sintética de áudio, vídeo ou imagem para simular de forma hiper-realista falas ou ações de pessoas reais — frequentemente usado em golpes virtuais e desinformação — é denominado:",
+      "alternativas": [
+        "A) Computação quântica.",
+        "B) Deepfake.",
+        "C) Blockchain.",
+        "D) Internet das Coisas (IoT).",
+        "E) Metaverso aberto."
+      ],
+      "correta": 1,
+      "comentario": "Gabarito B. Deepfake ('deep learning' + 'fake') designa conteúdos audiovisuais sintéticos gerados por redes neurais profundas capazes de clonar rostos e vozes com alto realismo, tema recorrente em debates sobre regulação de IA, fraudes digitais e processos eleitorais."
+    },
+    {
+      "id": 116,
+      "referencia": "Padrão CBM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco III",
+      "disciplina": "Atualidades",
+      "enunciado": "O território pernambucano, especialmente em sua porção sertaneja, abriga grande extensão do único bioma EXCLUSIVAMENTE brasileiro, cuja vulnerabilidade às secas prolongadas, ao desmatamento e às queimadas tem intensificado os alertas ambientais sobre núcleos de desertificação. Trata-se do bioma:",
+      "alternativas": [
+        "A) Cerrado.",
+        "B) Pantanal.",
+        "C) Pampa.",
+        "D) Caatinga.",
+        "E) Mata Atlântica."
+      ],
+      "correta": 3,
+      "comentario": "Gabarito D. A Caatinga é o único bioma exclusivamente brasileiro, predominante no semiárido nordestino (incluindo o Sertão e parte do Agreste de Pernambuco). Secas extremas, manejo inadequado do solo e incêndios florestais agravam o processo de desertificação na região."
+    },
+    {
+      "id": 117,
+      "referencia": "Padrão CBM PE / PM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco III",
+      "disciplina": "História de Pernambuco",
+      "enunciado": "A Confederação do Equador, movimento separatista e republicano irrompido em Pernambuco em 1824 e liderado por figuras como Frei Caneca e Manuel de Carvalho Pais de Andrade, teve como estopim político imediato:",
+      "alternativas": [
+        "A) A expulsão definitiva dos holandeses após a segunda Batalha dos Guararapes.",
+        "B) O fechamento da Assembleia Constituinte de 1823 e a outorga autoritária da Constituição de 1824 por Dom Pedro I, que instituiu o Poder Moderador.",
+        "C) A disputa comercial entre os senhores de engenho de Olinda e os mercadores portugueses do Recife.",
+        "D) A publicação do Manifesto ao Mundo pelos deputados liberais da Praia em 1848.",
+        "E) A transferência da Corte Portuguesa para o Rio de Janeiro em 1808."
+      ],
+      "correta": 1,
+      "comentario": "Gabarito B. A Confederação do Equador (1824) foi uma reação federalista e republicana ao centralismo autoritário de Dom Pedro I, marcado pela dissolução da Constituinte de 1823, pela outorga da Carta de 1824 (com Poder Moderador) e pela nomeação de um presidente de província não aceito pelos pernambucanos."
+    },
+    {
+      "id": 118,
+      "referencia": "Padrão CBM PE / PM PE 2024 — Instituto AOCP",
+      "bloco": "Bloco III",
+      "disciplina": "História de Pernambuco",
+      "enunciado": "Durante o período do Brasil Holandês em Pernambuco (1630–1654), a administração do conde Maurício de Nassau (1637–1644) ficou historicamente marcada por medidas que incluíram:",
+      "alternativas": [
+        "A) A abolição imediata da escravidão africana nos engenhos da Zona da Mata.",
+        "B) A proibição rigorosa do culto católico e a expulsão de todos os senhores de engenho luso-brasileiros.",
+        "C) A urbanização do Recife (Cidade Maurícia), a construção de pontes, a concessão de créditos aos senhores de engenho e uma relativa tolerância religiosa.",
+        "D) A transferência da capital da colônia do Recife para Salvador, subordinada à Coroa Espanhola.",
+        "E) A liderança direta da Insurreição Pernambucana nas Batalhas dos Guararapes."
+      ],
+      "correta": 2,
+      "comentario": "Gabarito C. Maurício de Nassau promoveu profundas reformas urbanas no Recife (construção da Cidade Maurícia, pontes, jardins e observatório), financiou a recuperação dos engenhos com empréstimos da Companhia das Índias Ocidentais (WIC), trouxe artistas e naturalistas (como Frans Post e Albert Eckhout) e adotou relativa tolerância religiosa. Após sua saída, a cobrança rígida das dívidas pela WIC impulsionou a Insurreição Pernambucana."
+    }
+  ]
+}

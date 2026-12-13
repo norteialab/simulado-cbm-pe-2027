@@ -1,0 +1,632 @@
+[
+  {
+    "disciplina": "Língua Portuguesa",
+    "bloco": "Bloco I",
+    "peso_prova": "10 questões",
+    "icone": "📝",
+    "cor": "#ef4444",
+    "titulo_mapa": "Português Sem Sofrimento — O Que a AOCP Mais Cobra",
+    "centro": "Português AOCP",
+    "o_que_mais_cai": [
+      "Crase obrigatória, proibida e facultativa",
+      "Concordância verbal (verbos impessoais e partícula 'se')",
+      "Conjunções (concessivas x adversativas x explicativas)",
+      "Regência verbal e colocação pronominal"
+    ],
+    "ramos": [
+      {
+        "titulo": "Crase sem Chute",
+        "itens": [
+          "Troque o termo feminino por um masculino: se virar 'ao', tem crase",
+          "Proibida antes de verbo, palavra masculina, pronome pessoal e expressões repetidas (face a face)",
+          "Obrigatória em horas exatas (às 14h) e locuções femininas (à medida que, às vezes)",
+          "Facultativa após 'até', antes de pronome possessivo feminino singular e antes de nome próprio feminino"
+        ]
+      },
+      {
+        "titulo": "Concordância que Derruba",
+        "itens": [
+          "HAVER (= existir ou tempo decorrido) e FAZER (= tempo/clima) são impessoais: ficam sempre no singular",
+          "EXISTIR, OCORRER e ACONTECER têm sujeito e concordam normalmente no plural",
+          "Verbo Transitivo Direto + 'se' (partícula apassivadora): verbo concorda com o sujeito (Vendem-se casas)",
+          "Verbo Transitivo Indireto + 'se' (índice de indeterminação): verbo fica no singular (Precisa-se de soldados)"
+        ]
+      },
+      {
+        "titulo": "Conjunções Preferidas da AOCP",
+        "itens": [
+          "Concessivas (ideia de quebra de expectativa, verbo no subjuntivo): embora, conquanto, ainda que, posto que",
+          "Adversativas (oposição direta): mas, porém, contudo, todavia, entretanto, no entanto",
+          "'Pois' ANTES do verbo = explicativa; 'Pois' DEPOIS do verbo (entre vírgulas) = conclusiva",
+          "Proporcionais: à medida que, à proporção que (jamais misture 'à medida em que'!)"
+        ]
+      },
+      {
+        "titulo": "Colocação Pronominal e Regência",
+        "itens": [
+          "Nunca inicie período com pronome oblíquo átono (Me ajude = errado na norma culta; Ajude-me = certo)",
+          "Próclise obrigatória com palavras atrativas: negação, advérbio sem vírgula, pronome relativo/indefinido e conjunção subordinativa",
+          "Assistir no sentido de ver/presenciar exige preposição 'a' (Assistir ao filme / à cerimônia)",
+          "Preferir exige preposição 'a' e dispensa 'mais' ou 'do que' (Prefiro correr a nadar)"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "Regra do 'VOU A, VOLTO DA, CRASE HÁ!'",
+        "frase": "Se vou a Recife e volto DE Recife → sem crase. Se vou à Bahia e volto DA Bahia → crase nela!",
+        "explicacao_engracada": "Pense no GPS do concurseiro: 'Voltei DA = crase Á! Voltei DE = crase PRA QUÊ?' Só cuidado se o lugar vier especificado ('Vou à Recife dos frevos'): aí ele ganha enfeite e a crase aparece!"
+      },
+      {
+        "apelido": "HAVER é o Tio Solteirão (Não Casa com Plural)",
+        "frase": "Haver no sentido de existir ou tempo decorrido não tem sujeito → fica sempre no singular ('Havia muitos candidatos', nunca 'haviam').",
+        "explicacao_engracada": "O verbo HAVER (existir) é aquele tio solteirão convicto: entra festa, sai festa, podem aparecer 10 mil vagas, ele segue firme no SINGULAR. Já o EXISTIR é romântico: vê plural e corre pra concordar!"
+      },
+      {
+        "apelido": "Crase Facultativa: 'ATÉ SUA MARIA'",
+        "frase": "Crase é opcional em 3 casos clássicos: após ATÉ, antes de possessivo feminino singular (SUA/minha) e antes de nome próprio feminino (MARIA).",
+        "explicacao_engracada": "'Entreguei o simulado até a/à casa de sua/à sua prima Maria/à Maria.' Se a AOCP perguntar onde a crase é opcional (tipo 'tanto faz'), lembre de 'ATÉ SUA MARIA' e marque sorrindo!"
+      }
+    ]
+  },
+  {
+    "disciplina": "Matemática",
+    "bloco": "Bloco I",
+    "peso_prova": "10 questões",
+    "icone": "📐",
+    "cor": "#f97316",
+    "titulo_mapa": "Matemática Direto ao Ponto — Contas Que Salvam o Bloco I",
+    "centro": "Matemática AOCP",
+    "o_que_mais_cai": [
+      "Porcentagem e aumentos/descontos sucessivos",
+      "Regra de três simples e composta",
+      "Progressões (PA/PG) e juros simples/compostos",
+      "Análise combinatória, probabilidade e geometria básica"
+    ],
+    "ramos": [
+      {
+        "titulo": "Porcentagem e Juros Sem Pegadinha",
+        "itens": [
+          "Aumento de 10% seguido de 10% NÃO dá 20%: multiplique fatores (1,1 × 1,1 = 1,21 → +21%)",
+          "Desconto de 20% significa multiplicar por 0,80 (1 − 0,20)",
+          "Juros simples: J = C · i · t (juros constantes sobre o capital inicial)",
+          "Juros compostos: M = C · (1 + i)^t — taxa e tempo SEMPRE na mesma unidade!"
+        ]
+      },
+      {
+        "titulo": "Regra de Três (Direta x Inversa)",
+        "itens": [
+          "Grandezas diretamente proporcionais: uma sobe, a outra sobe (multiplica cruzado)",
+          "Grandezas inversamente proporcionais: mais bombeiros = menos tempo (multiplica reto ou inverte a fração)",
+          "Na composta, isole a fração do X e compare cada coluna individualmente com a coluna do X",
+          "Dica de velocidade: simplifique frações antes de fazer multiplicações gigantes"
+        ]
+      },
+      {
+        "titulo": "PA, PG e Funções do 1º e 2º Grau",
+        "itens": [
+          "PA (soma razão constante): termo geral aₙ = a₁ + (n − 1) · r | Soma: Sₙ = (a₁ + aₙ) · n / 2",
+          "PG (multiplica razão constante): termo geral aₙ = a₁ · q^(n−1)",
+          "Função do 2º grau (ax² + bx + c): Δ = b² − 4ac define quantas raízes reais existem",
+          "Máximo ou mínimo da parábola: xᵥ = −b / (2a) e yᵥ = −Δ / (4a)"
+        ]
+      },
+      {
+        "titulo": "Combinatória e Probabilidade",
+        "itens": [
+          "A ordem dos elementos altera o resultado? Use Arranjo ou Permutação",
+          "A ordem NÃO altera o resultado (grupos, equipes, comissões)? Use Combinação",
+          "Princípio Fundamental da Contagem: conectivo 'E' multiplica (×), conectivo 'OU' soma (+)",
+          "Probabilidade = casos favoráveis ÷ casos possíveis (resultado sempre entre 0 e 1, ou 0% a 100%)"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "Arranjo x Combinação: 'PÓDIO vs. SALADA DE FRUTAS'",
+        "frase": "Mudou a ordem e mudou o resultado (1º e 2º lugar, senha) = Arranjo. Tanto faz a ordem (equipe de resgate, salada de frutas) = Combinação!",
+        "explicacao_engracada": "Banana com morango e morango com banana dão a mesma vitamina (Combinação!). Agora, chegar em 1º ou 2º no concurso muda completamente a história (Arranjo!). Se virou vitamina, é Combinação!"
+      },
+      {
+        "apelido": "Juros Simples: 'JUROS É CITAR' (J = C · i · t)",
+        "frase": "No regime simples, basta multiplicar Capital × taxa (i) × tempo (t) — sem expoente e sem susto.",
+        "explicacao_engracada": "Deu branco na prova? Lembra de 'Juros é CITar o boleto em dia: J = C·i·t'. Só confere se taxa e tempo estão no mesmo fuso horário (mês com mês, ano com ano), senão a AOCP te cobra juros emocionais!"
+      },
+      {
+        "apelido": "Trigonometria no Triângulo Retângulo: 'SOH CAH TOA'",
+        "frase": "Seno = Oposto / Hipotenusa; Cosseno = Adjacente / Hipotenusa; Tangente = Oposto / Adjacente.",
+        "explicacao_engracada": "Parece golpe de arte marcial, mas salva a geometria! Quer versão raiz? Seno = Sem sono (COrrida/HIpotenusa); Cosseno = Com sono (CAma/HIpotenusa); Tangente = COCA (CO/CA). Tomou uma Coca, acertou a tangente!"
+      }
+    ]
+  },
+  {
+    "disciplina": "Informática",
+    "bloco": "Bloco I",
+    "peso_prova": "5 questões",
+    "icone": "💻",
+    "cor": "#06b6d4",
+    "titulo_mapa": "Informática Sem Travar — Planilhas, Redes e Segurança",
+    "centro": "Informática AOCP",
+    "o_que_mais_cai": [
+      "Excel e Calc (SOMA, MÉDIA, SE, CONT.SE e referências $)",
+      "Segurança da informação (malwares, phishing, firewall e backup)",
+      "Protocolos de rede e e-mail (HTTPS, DNS, SMTP, POP3, IMAP)",
+      "Atalhos do Windows, Word (PT-BR) e navegadores"
+    ],
+    "ramos": [
+      {
+        "titulo": "Excel / Calc — Fórmulas da AOCP",
+        "itens": [
+          "Dois pontos (:) significa 'ATÉ' (intervalo contínuo: A1:A5); ponto e vírgula (;) significa 'E' (células isoladas)",
+          "Cifrão ($) trava a coluna ou a linha na referência absoluta ($A$1 não muda ao arrastar)",
+          "MÉDIA ignora células vazias ou com texto, mas CONTA o número zero (0)",
+          "SE(teste_lógico; valor_se_verdadeiro; valor_se_falso) e CONT.SE aparecem quase todo ano"
+        ]
+      },
+      {
+        "titulo": "Segurança da Informação e Malwares",
+        "itens": [
+          "Phishing: golpe com isca falsa (e-mail/SMS/site clonado) para pescar senhas e dados bancários",
+          "Ransomware: sequestra e criptografa arquivos exigindo pagamento de resgate",
+          "Worm: se propaga sozinho pela rede explorando falhas; Trojan (Cavalo de Troia): entra disfarçado de programa útil",
+          "Firewall filtra o tráfego de rede (regras de entrada/saída); backup 3-2-1 protege contra perda total"
+        ]
+      },
+      {
+        "titulo": "Internet, Protocolos e E-mail",
+        "itens": [
+          "HTTPS = HTTP + criptografia (TLS/SSL), garantindo confidencialidade e integridade no tráfego web",
+          "DNS traduz nomes amigáveis (cbm.pe.gov.br) em endereços IP numéricos",
+          "SMTP envia e-mails; POP3 baixa para o dispositivo (em regra apaga do servidor); IMAP sincroniza no servidor",
+          "Intranet é rede privada interna baseada nos mesmos protocolos da Internet; Extranet permite acesso externo autorizado"
+        ]
+      },
+      {
+        "titulo": "Windows, Word (PT-BR) e Atalhos",
+        "itens": [
+          "Word PT-BR: Ctrl+N (Negrito), Ctrl+I (Itálico), Ctrl+S (Sublinhado), Ctrl+B (Salvar)",
+          "Pincel de Formatação copia apenas a aparência (fonte, cor, tamanho), nunca o conteúdo do texto",
+          "Shift+Delete exclui arquivos definitivamente sem enviar para a Lixeira do Windows",
+          "Navegadores (Chrome/Edge): Ctrl+Shift+N abre janela anônima (não salva histórico local, mas NÃO te deixa invisível ao provedor!)"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "E-mail sem Confusão: 'SMTP = Sua Mensagem Tá Partindo'",
+        "frase": "SMTP envia e-mail; POP3 puxa (baixa) pro aparelho; IMAP sincroniza mantendo tudo espelhado no servidor.",
+        "explicacao_engracada": "Gravou 'SMTP = Sua Mensagem Tá Partindo', nunca mais troca envio por recebimento! O POP3 é o 'Pega O Pacote e cai fora' (baixa pro PC), já o IMAP é o 'Imã no servidor' (você lê no celular e continua lá no notebook)."
+      },
+      {
+        "apelido": "Zoo dos Malwares: 'PHISHING = Pescaria / RANSOMWARE = Sequestro'",
+        "frase": "Phishing joga isca falsa pra pescar sua senha; Ransomware sequestra seus arquivos e pede resgate; Spyware espiona escondido.",
+        "explicacao_engracada": "Recebeu SMS 'Sua encomenda foi taxada, clique aqui'? É PHISHING — tão tentando te pescar feito lambari! Travou o PC pedindo criptomoeda pra liberar as fotos? É RANSOMWARE — sequestro relâmpago digital!"
+      },
+      {
+        "apelido": "Pegadinha do Word PT-BR: 'Ctrl+B = Bora Salvar / Ctrl+S = Sublinhar'",
+        "frase": "No Word em português, Ctrl+S NÃO salva (ele sublinha!). Quem salva o documento é Ctrl+B.",
+        "explicacao_engracada": "Clássico terror do concurseiro: o sujeito aperta Ctrl+S achando que salvou o arquivo e só sublinha o parágrafo inteiro! Lembre: no Word BR, Ctrl+B = 'Bora guardar (Salvar)!' e Ctrl+L = 'Localizar'!"
+      }
+    ]
+  },
+  {
+    "disciplina": "Raciocínio Lógico",
+    "bloco": "Bloco I",
+    "peso_prova": "5 questões",
+    "icone": "🧠",
+    "cor": "#8b5cf6",
+    "titulo_mapa": "RLM Sem Enrolação — Tabela-Verdade, Negações e Equivalências",
+    "centro": "RLM AOCP",
+    "o_que_mais_cai": [
+      "Tabela-verdade dos conectivos (principalmente Se...Então)",
+      "Negação de proposições compostas (Leis de De Morgan e MANÉ)",
+      "Equivalências lógicas (Contrapositiva e Regra do Neymar)",
+      "Diagramas lógicos (Todo, Algum, Nenhum) e verdades/mentiras"
+    ],
+    "ramos": [
+      {
+        "titulo": "Conectivos e Tabela-Verdade",
+        "itens": [
+          "E (∧): só é Verdadeiro quando TODAS as partes são Verdadeiras (exigente)",
+          "OU (∨): só é Falso quando TODAS as partes são Falsas (basta 1 V para dar V)",
+          "OU...OU (⊻): Verdadeiro só quando os valores são DIFERENTES (V/F ou F/V)",
+          "SE...ENTÃO (→): só é Falso em V → F; SE E SOMENTE SE (↔): Verdadeiro quando valores são IGUAIS"
+        ]
+      },
+      {
+        "titulo": "Negações Campeãs da AOCP",
+        "itens": [
+          "Negar 'P e Q' → troca 'E' por 'OU' e nega as duas (~P ou ~Q)",
+          "Negar 'P ou Q' → troca 'OU' por 'E' e nega as duas (~P e ~Q)",
+          "Negar 'Se P, então Q' → Mantém a 1ª, troca por 'E' e Nega a 2ª (P e ~Q)",
+          "Negar 'Todo A é B' → 'Algum A NÃO é B' (ou 'Pelo menos um A não é B') — JAMAIS troque 'Todo' por 'Nenhum'!"
+        ]
+      },
+      {
+        "titulo": "Equivalências do SE...ENTÃO",
+        "itens": [
+          "1ª Equivalência (Contrapositiva): inverte a ordem e nega as duas (Se P então Q ≡ Se ~Q então ~P)",
+          "2ª Equivalência (Disjunção): nega a 1ª, troca por OU e mantém a 2ª (Se P então Q ≡ ~P ou Q)",
+          "Armadilha clássica: apenas inverter (Q → P) ou apenas negar (~P → ~Q) NÃO gera equivalência!",
+          "Se a questão pedir equivalência e a alternativa tiver 'E', desconfie: isso geralmente é NEGAÇÃO, não equivalência"
+        ]
+      },
+      {
+        "titulo": "Diagramas e Verdades/Mentiras",
+        "itens": [
+          "'Todo A é B': o círculo de A fica totalmente dentro de B (mas nem todo B precisa ser A!)",
+          "'Nenhum A é B': círculos totalmente separados, sem interseção",
+          "'Algum A é B': existe pelo menos um elemento na interseção (não exclui a possibilidade de serem todos)",
+          "Em questões de verdades e mentiras, caçe duas afirmações contraditórias: uma será V e a outra F"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "Condicional Falsa: 'VERA FISCHER É FALSA!' (V → F = F)",
+        "frase": "No 'Se P, então Q', o ÚNICO jeito de a proposição ficar FALSA é começar Verdadeira e terminar Falsa (V → F).",
+        "explicacao_engracada": "Exemplo de ouro: 'Se eu passar no CBM PE (V), pago o churrasco (F)'. Passou na prova e deu calote na picanha? Mentira deslavada (FALSO)! Em qualquer outra combinação (até se não passou!), a promessa não foi quebrada e fica Verdadeira!"
+      },
+      {
+        "apelido": "Negação do Se...Então: 'REGRA DO MANÉ'",
+        "frase": "Para negar 'Se P, então Q', aplique o MANÉ: MAntém a 1ª, coloca 'E', NEga a 2ª (P ∧ ~Q).",
+        "explicacao_engracada": "Quer acertar em 5 segundos? Nunca negue 'Se...Então' usando outro 'Se...Então', senão você vira o MANÉ da prova! Exemplo: a negação de 'Se chove, levo guarda-chuva' é 'Chove E não levo guarda-chuva'."
+      },
+      {
+        "apelido": "Equivalência do Se...Então: 'REGRA DO NEYMAR'",
+        "frase": "Equivalência de 'Se P, então Q' sem condicional: NEga a 1ª, joga o OU (Y) no meio e MAntém a 2ª (~P ∨ Q).",
+        "explicacao_engracada": "'Se estudo, então passo' equivale a 'NÃO estudo OU passo'. Pediu equivalência e sumiu o 'Se...Então'? Chama o camisa 10: NEga a 1ª, põe OU, MAntém a 2ª! E se o 'Se...Então' continuar na frase, faça o 'volta negando tudo' (Contrapositiva)!"
+      }
+    ]
+  },
+  {
+    "disciplina": "Física",
+    "bloco": "Bloco II",
+    "peso_prova": "5 questões",
+    "icone": "⚡",
+    "cor": "#3b82f6",
+    "titulo_mapa": "Física de Bombeiro — Movimento, Fogo, Água e Eletricidade",
+    "centro": "Física AOCP",
+    "o_que_mais_cai": [
+      "Cinemática (MU, MUV, queda livre e conversão km/h ↔ m/s)",
+      "Leis de Newton, trabalho, potência e energia mecânica",
+      "Termologia e calorimetria (calor sensível, latente e propagação)",
+      "Hidrostática (Stevin, Pascal, Empuxo) e Eletricidade básica (Ohm)"
+    ],
+    "ramos": [
+      {
+        "titulo": "Cinemática Sem Dor de Cabeça",
+        "itens": [
+          "Conversão obrigatória: km/h → m/s divide por 3,6 | m/s → km/h multiplica por 3,6",
+          "MU (velocidade constante): v = ΔS / Δt e S = S₀ + v · t",
+          "MUV (aceleração constante): v = v₀ + a · t e S = S₀ + v₀ · t + (a · t²) / 2",
+          "Equação de Torricelli (sem o tempo!): v² = v₀² + 2 · a · ΔS"
+        ]
+      },
+      {
+        "titulo": "Leis de Newton e Energia",
+        "itens": [
+          "1ª Lei (Inércia): corpo tende a manter repouso ou velocidade constante se Fᵣ = 0",
+          "2ª Lei (Fundamental): Fᵣ = m · a (Peso = m · g, com g ≈ 10 m/s²)",
+          "3ª Lei (Ação e Reação): mesmo módulo, mesma direção, sentidos opostos — agem em CORPOS DIFERENTES (não se anulam!)",
+          "Energia Cinética = m·v²/2 | Potencial Gravitacional = m·g·h | Potência = Trabalho / Δt"
+        ]
+      },
+      {
+        "titulo": "Termologia (Fogo e Incêndio!)",
+        "itens": [
+          "Calor Sensível (muda a temperatura, sem mudar de fase): Q = m · c · ΔT",
+          "Calor Latente (muda o estado físico, temperatura constante): Q = m · L",
+          "Propagação: Condução (sólidos, molécula a molécula), Convecção (fluidos/gases — ar quente sobe!), Irradiação (ondas eletromagnéticas, ocorre até no vácuo)",
+          "Escalas termométricas: T(K) = T(°C) + 273 | variação ΔT(K) = ΔT(°C)"
+        ]
+      },
+      {
+        "titulo": "Hidrostática e Eletricidade",
+        "itens": [
+          "Pressão: P = F / A (mesma força em área menor = pressão muito maior!)",
+          "Teorema de Stevin: P = P_atm + d · g · h (quanto mais fundo o mergulho, maior a pressão)",
+          "Empuxo (Arquimedes): E = d_líquido · V_submerso · g (força vertical sempre pra cima)",
+          "Eletricidade: 1ª Lei de Ohm (U = R · i) e Potência Elétrica (P = U · i = R · i²)"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "Cinemática: 'SORVETE, SORVETÃO E TORRICELLI SEM TEMPO'",
+        "frase": "MU = S = S₀ + v·t (Sorvete); MUV = S = S₀ + v₀·t + ½·a·t² (Sorvetão); Sem tempo no enunciado = v² = v₀² + 2·a·ΔS (Torricelli).",
+        "explicacao_engracada": "Velocidade constante? Toma um SORVETE. Entrou aceleração? Pede o SORVETÃO. A questão esqueceu de dar o tempo no relógio? Chama o Torricelli, o italiano apressado que resolve conta SEM TEMPO!"
+      },
+      {
+        "apelido": "Calorimetria: 'QUE MACETE vs. QUE MOLEZA' + 'Fica Frio Que Calor Sobe'",
+        "frase": "Mudou a temperatura → Q = m·c·ΔT ('Que Macete!'). Mudou o estado físico → Q = m·L ('Que Moleza!'). Na convecção, fluido quente sobe e frio desce.",
+        "explicacao_engracada": "Esquentou a água sem ferver? QUE MACETE! Derreteu o gelo com o termômetro travado em 0°C? QUE MOLEZA! E na fumaça do incêndio: 'Ar quente é metido, sobe pro teto; ar frio é humilde, fica no chão' — por isso o bombeiro rasteja baixo!"
+      },
+      {
+        "apelido": "Eletricidade sem Choque: 'QUEM RI (U = R·i) TEM PUI (P = U·i)'",
+        "frase": "1ª Lei de Ohm: U = R · i ('Você RI'). Potência Elétrica: P = U · i ('PUI!').",
+        "explicacao_engracada": "Pediu Tensão, Resistência ou Corrente? Lembra que quem estuda RI na prova (U = R·i)! Pediu Potência elétrica? Pensa no barulho de quem encostou no fio desencapado: P = U·i (PUI!)."
+      }
+    ]
+  },
+  {
+    "disciplina": "Biologia",
+    "bloco": "Bloco II",
+    "peso_prova": "5 questões",
+    "icone": "🧬",
+    "cor": "#10b981",
+    "titulo_mapa": "Biologia na Veia — Corpo Humano, Célula e Ecologia",
+    "centro": "Biologia AOCP",
+    "o_que_mais_cai": [
+      "Fisiologia humana (sistemas circulatório, respiratório e nervoso)",
+      "Citologia (organelas celulares, membrana, mitose e meiose)",
+      "Ecologia (cadeias alimentares, relações ecológicas e eutrofização)",
+      "Microbiologia e doenças (vírus x bactérias x protozoários)"
+    ],
+    "ramos": [
+      {
+        "titulo": "Fisiologia Humana (Visão de APH!)",
+        "itens": [
+          "Coração humano tem 4 cavidades (2 átrios e 2 ventrículos); circulação fechada, dupla e completa",
+          "Artérias levam sangue PARA FORA do coração; Veias trazem sangue DE VOLTA ao coração",
+          "Hematose nos alvéolos pulmonares: troca gasosa (sai CO₂, entra O₂) por difusão simples",
+          "Sistema Nervoso Autônomo: Simpático prepara para luta/fuga (adrenalina); Parassimpático acalma (repouso/digestão)"
+        ]
+      },
+      {
+        "titulo": "Citologia e Divisão Celular",
+        "itens": [
+          "Mitocôndria = respiração celular (ATP); Ribossomo = síntese de proteínas; Lisossomo = digestão celular",
+          "Complexo de Golgi = modifica, empacota e secreta substâncias; Retículo Rugoso tem ribossomos aderidos",
+          "Mitose: 1 célula gera 2 células idênticas (2n → 2n) — usada no crescimento e cicatrização",
+          "Meiose: 1 célula gera 4 células com metade dos cromossomos (2n → n) — usada na formação de gametas"
+        ]
+      },
+      {
+        "titulo": "Ecologia e Impactos Ambientais",
+        "itens": [
+          "Fluxo de ENERGIA é unidirecional e diminui a cada nível trófico; fluxo de MATÉRIA é cíclico (decompositores)",
+          "Relações harmônicas: Mutualismo (+/+ obrigatório), Protocooperação (+/+ facultativo), Comensalismo (+/0)",
+          "Relações desarmônicas: Parasitismo (+/−), Predatismo (+/−), Competição (−/−), Amensalismo (0/−)",
+          "Eutrofização: excesso de esgoto/fertilizantes → explosão de algas → bactérias aeróbicas consomem O₂ → morte dos peixes"
+        ]
+      },
+      {
+        "titulo": "Doenças — Vírus, Bactérias e Protozoários",
+        "itens": [
+          "Antibióticos combatem APENAS bactérias (nunca vírus!); vacinas estimulam imunização ativa (memória imunológica)",
+          "Viroses clássicas: dengue, zika, chikungunya, febre amarela (Aedes aegypti), raiva, hepatites e HIV",
+          "Bacterioses clássicas: tétano, leptospirose (urina de rato/enchentes!), tuberculose, cólera e meningite bacteriana",
+          "Protozooses clássicas: malária (Anopheles), doença de Chagas (barbeiro) e leishmaniose (mosquito-palha)"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "Vasos Sanguíneos: 'ARTÉRIA AFASTA, VEIA VEM'",
+        "frase": "Artérias saem (afastam sangue) do coração; Veias chegam (trazem sangue) ao coração — independente de o sangue ser rico ou pobre em O₂!",
+        "explicacao_engracada": "Cuidado com a pegadinha clássica: a artéria pulmonar carrega sangue venoso! Por isso não confie na cor do sangue, confie na inicial: Artéria Afasta; Veia Vem! Pense na Veia voltando pra casa no almoço de domingo."
+      },
+      {
+        "apelido": "Fases da Mitose: 'PROMETO A ANA TELEFONAR'",
+        "frase": "Ordem exata da divisão celular: Prófase → Metáfase → Anáfase → Telófase.",
+        "explicacao_engracada": "Nunca mais embaralhe a mitose: PROmeto (Prófase) a MEta (Metáfase) pra ANA (Anáfase) TELEfonar (Telófase)! Bônus ninja: na METáfase os cromossomos ficam no MEio; na ANáfase eles se AfAstam pros polos!"
+      },
+      {
+        "apelido": "Organelas na Cidade da Célula: 'MITO = Usina / RIBO = Fábrica / LISO = Lixeiro'",
+        "frase": "Mitocôndria gera energia (ATP); Ribossomo fabrica proteínas; Lisossomo faz a limpeza/digestão celular; Golgi é os Correios.",
+        "explicacao_engracada": "Pensa na célula como uma cidade organizada: a Mitocôndria é a Celpe/Neoenergia (fornece luz/ATP), o Lisossomo passa o caminhão do lixo digerindo resto e o Complexo de Golgi é o carteiro empacotando encomenda pra fora!"
+      }
+    ]
+  },
+  {
+    "disciplina": "Direito Constitucional",
+    "bloco": "Bloco III",
+    "peso_prova": "10 questões",
+    "icone": "⚖️",
+    "cor": "#eab308",
+    "titulo_mapa": "Constitucional Cirúrgico — Arts. 1º a 5º, 12, 37, 42 e 144",
+    "centro": "CF/88 AOCP",
+    "o_que_mais_cai": [
+      "Art. 5º (domicílio, prisão, direitos individuais e remédios)",
+      "Art. 144 (Segurança Pública e papel do Corpo de Bombeiros Militar)",
+      "Princípios Fundamentais (Arts. 1º a 4º) e Nacionalidade (Art. 12)",
+      "Administração Pública (Art. 37) e Militares dos Estados (Art. 42)"
+    ],
+    "ramos": [
+      {
+        "titulo": "Princípios Fundamentais (Arts. 1º a 4º)",
+        "itens": [
+          "Art. 1º — Fundamentos da República: Soberania, Cidadania, Dignidade, Valores sociais do trabalho/livre iniciativa e Pluralismo político",
+          "Art. 3º — Objetivos (sempre VERBOS no infinitivo): Construir, Garantir, Erradicar/reduzir e Promover",
+          "Art. 2º — Poderes da União: Legislativo, Executivo e Judiciário, independentes e harmônicos entre si",
+          "Art. 4º — Relações Internacionais: independência nacional, prevalência dos direitos humanos, autodeterminação, não intervenção e repúdio ao terrorismo/racismo"
+        ]
+      },
+      {
+        "titulo": "Art. 5º — Domicílio, Prisão e Remédios",
+        "itens": [
+          "Casa é asilo inviolável: sem consentimento, entra a QUALQUER hora em flagrante delito, desastre ou prestar socorro; por ordem judicial, SÓ DURANTE O DIA",
+          "Prisão: só em flagrante ou por ordem escrita e fundamentada de juiz competente, salvo transgressão militar ou crime propriamente militar",
+          "Prisão ilegal é RELAXADA imediatamente pelo juiz; preso tem direito ao silêncio e à identificação dos responsáveis",
+          "Remédios: HC (liberdade de locomoção), HD (dados pessoais), MS (direito líquido e certo), MI (falta de norma), Ação Popular (cidadão anula ato lesivo)"
+        ]
+      },
+      {
+        "titulo": "Art. 144 — Segurança Pública (Ouro no CBM!)",
+        "itens": [
+          "Órgãos do art. 144: PF, PRF, PFF, Polícias Civis, Polícias Militares e Corpos de Bombeiros Militares, Polícias Penais",
+          "Corpos de Bombeiros Militares: além das atribuições definidas em lei, incumbe a execução de atividades de DEFESA CIVIL",
+          "PM e CBM são forças auxiliares e reserva do Exército e subordinam-se (com PC e Polícia Penal) aos Governadores dos Estados/DF",
+          "Guardas Municipais estão no § 8º (proteção de bens, serviços e instalações do Município) — pegadinha clássica sobre o rol dos incisos!"
+        ]
+      },
+      {
+        "titulo": "Nacionalidade (Art. 12) e Adm. Pública (Arts. 37/42)",
+        "itens": [
+          "Nenhum brasileiro NATO será extraditado; naturalizado só por crime comum antes da naturalização ou tráfico ilícito de drogas",
+          "Princípios expressos da Adm. Pública (Art. 37): Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência",
+          "Militares dos Estados (Art. 42 c/c Art. 142): proibidas a sindicalização e a greve; enquanto em serviço ativo, não podem estar filiados a partido político",
+          "Oficial só perde o posto e a patente se julgado indigno do oficialato ou com ele incompatível por tribunal competente"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "Fundamentos da República (Art. 1º): 'SO-CI-DI-VA-PLU'",
+        "frase": "Soberania, Cidadania, Dignidade da pessoa humana, Valores sociais do trabalho/livre iniciativa, Pluralismo político.",
+        "explicacao_engracada": "Parece feitiço do Harry Potter, mas garante ponto fácil! E para não confundir com o Art. 3º (Objetivos), lembra do 'CON-GA ERRA PRO': se começar com VERBO no infinitivo (Construir, Garantir, Erradicar, Promover), é Objetivo, não Fundamento!"
+      },
+      {
+        "apelido": "Cargos Privativos de Brasileiro NATO (Art. 12, §3º): 'MP3.COM'",
+        "frase": "Ministro do STF, Presidente/Vice da República, Presidente da Câmara, Presidente do Senado, Carreira diplomática, Oficial das Forças Armadas, Ministro da Defesa.",
+        "explicacao_engracada": "O brasileiro naturalizado tenta entrar na playlist do MP3.COM, mas a Constituição barra na porta! Pegadinha de ouro: Deputado ou Senador comum pode ser naturalizado; só os PRESIDENTES das Casas entram no MP3.COM!"
+      },
+      {
+        "apelido": "Princípios da Adm. Pública (Art. 37): 'LIMPE'",
+        "frase": "Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.",
+        "explicacao_engracada": "O servidor público precisa manter a casa LIMPE! Bônus para questão de pegadinha: a Eficiência só entrou na faxina em 1998 (EC 19) — e Razoabilidade/Proporcionalidade são implícitos, não estão na sigla LIMPE!"
+      }
+    ]
+  },
+  {
+    "disciplina": "Atualidades",
+    "bloco": "Bloco III",
+    "peso_prova": "5 questões",
+    "icone": "🌍",
+    "cor": "#ec4899",
+    "titulo_mapa": "Atualidades Sem Chute — Clima, Tech, Economia e Geopolítica",
+    "centro": "Atualidades AOCP",
+    "o_que_mais_cai": [
+      "Eventos climáticos extremos, COP30 no Brasil e Defesa Civil",
+      "Transição energética no Nordeste (eólica, solar e Hidrogênio Verde)",
+      "Inteligência Artificial, cibersegurança, LGPD e mundo do trabalho",
+      "Geopolítica (BRICS+, conflitos) e economia/Reforma Tributária no Brasil"
+    ],
+    "ramos": [
+      {
+        "titulo": "Clima, Desastres e Defesa Civil",
+        "itens": [
+          "Eventos extremos recorrentes: enchentes históricas (ex.: RS), secas prolongadas na Amazônia/Nordeste e deslizamentos de barreiras em áreas urbanas",
+          "Brasil no centro da agenda ambiental global com a COP30 em Belém (PA): financiamento climático, conservação de biomas e metas de carbono",
+          "Modernização da Defesa Civil: sistema Defesa Civil Alerta (tecnologia Cell Broadcast no celular sem precisar de cadastro)",
+          "Adaptação urbana: drenagem, contenção de encostas e prevenção de queimadas em períodos críticos de estiagem"
+        ]
+      },
+      {
+        "titulo": "Nordeste e Transição Energética",
+        "itens": [
+          "Região Nordeste lidera a geração de energia eólica e solar na matriz elétrica brasileira",
+          "Corrida do Hidrogênio Verde (H₂V): hubs estratégicos em portos nordestinos, com destaque para o Complexo Industrial Portuário de Suape (PE)",
+          "Descarbonização industrial, biocombustíveis (etanol, biodiesel, SAF — combustível sustentável de aviação)",
+          "Desafios de infraestrutura: ampliação de linhas de transmissão para escoar a energia limpa do Nordeste ao restante do país"
+        ]
+      },
+      {
+        "titulo": "Tecnologia, IA e Sociedade Digital",
+        "itens": [
+          "Expansão da Inteligência Artificial generativa: ganhos de produtividade vs. debates sobre regulação, direitos autorais e deepfakes",
+          "Segurança digital em pauta: golpes financeiros, engenharia social, vazamentos de dados e aplicação da LGPD",
+          "Transformações no trabalho: modelos híbridos, economia de plataformas e demanda por requalificação digital",
+          "Combate à desinformação e responsabilidade de plataformas digitais nas democracias contemporâneas"
+        ]
+      },
+      {
+        "titulo": "Geopolítica e Economia Contemporânea",
+        "itens": [
+          "BRICS+ ampliado: novos membros fortalecem articulação econômica e diplomática do Sul Global",
+          "Conflitos persistentes (Leste Europeu e Oriente Médio) pressionam cadeias logísticas, fretes marítimos e preços de energia",
+          "Disputas comerciais e tecnológicas entre grandes potências (EUA x China) envolvendo semicondutores, tarifas e minerais críticos",
+          "No Brasil: implementação gradual da Reforma Tributária sobre o consumo (IBS/CBS), metas fiscais e redução das desigualdades regionais"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "As 4 Gavetas da AOCP: 'CLIMA, TECH, GRANA e MAPA'",
+        "frase": "Quase toda questão de Atualidades cai em: Meio Ambiente/Clima, Tecnologia/IA, Economia/Sociedade no Brasil ou Geopolítica (Mapa).",
+        "explicacao_engracada": "Relaxa: a banca não vai perguntar quem saiu do reality show! Foque nas 4 gavetas — CLIMA (desastres/COP), TECH (IA/golpes), GRANA (economia/energia) e MAPA (BRICS/conflitos) — que você lê qualquer notícia com radar de concurseiro!"
+      },
+      {
+        "apelido": "Nordeste Energético: 'SOL, VENTO e H2-VERDE NO SUAPE'",
+        "frase": "Solar + Eólica + Hidrogênio Verde formam o tripé que transformou o Nordeste (e Suape-PE) em potência de energia limpa.",
+        "explicacao_engracada": "Falou em transição energética no Nordeste? Não inventa usina nuclear no Sertão! Pensa no sol rachando a cabeça, no vento levando o boné e no Hidrogênio Verde embarcando em Suape — é o combo energético arretado!"
+      },
+      {
+        "apelido": "Detector de Alternativa Falsa: 'FUJA DO ZAP DA FAMÍLIA'",
+        "frase": "Desconfie de termos absolutistas ('proibiu totalmente', 'extinguiu', 'jamais ocorrerá') em questões de atualidades.",
+        "explicacao_engracada": "Viu alternativa dizendo 'A ONU aboliu o petróleo em 2025' ou 'A IA substituiu 100% dos servidores'? Ri por dentro e risca! Em atualidades da AOCP, o gabarito tem cara de reportagem equilibrada, nunca de corrente alarmista de grupo de família!"
+      }
+    ]
+  },
+  {
+    "disciplina": "História de Pernambuco",
+    "bloco": "Bloco III",
+    "peso_prova": "5 questões",
+    "icone": "🦁",
+    "cor": "#14b8a6",
+    "titulo_mapa": "História do Leão do Norte — De Duarte Coelho à Praieira",
+    "centro": "História de PE",
+    "o_que_mais_cai": [
+      "Capitania de PE, economia açucareira e Brasil Holandês (Nassau e Guararapes)",
+      "Quilombo dos Palmares e Guerra dos Mascates (1710–1711)",
+      "Revolução Pernambucana (1817) e Confederação do Equador (1824)",
+      "Revolução Praieira (1848–1850) e formação política/cultural de PE"
+    ],
+    "ramos": [
+      {
+        "titulo": "Açúcar e Brasil Holandês (Séc. XVI–XVII)",
+        "itens": [
+          "1534: Duarte Coelho recebe a Capitania de Pernambuco — a mais próspera da Colônia graças ao solo de massapê e à cana-de-açúcar",
+          "1630–1654: Domínio Holandês (Companhia das Índias Ocidentais — WIC) focado no controle do comércio açucareiro",
+          "1637–1644: Governo de Maurício de Nassau — urbanizou o Recife (Cidade Maurícia), construiu pontes, trouxe artistas (Frans Post/Eckhout) e garantiu certa tolerância religiosa",
+          "1645–1654: Insurreição Pernambucana e Batalhas dos Guararapes (1648 e 1649) expulsam os holandeses (união de brancos, negros de Henrique Dias e indígenas de Filipe Camarão)"
+        ]
+      },
+      {
+        "titulo": "Palmares e Guerra dos Mascates",
+        "itens": [
+          "Quilombo dos Palmares (Serra da Barriga, então território da Capitania de PE): maior símbolo de resistência à escravidão no Brasil (Ganga Zumba e Zumbi, até 1695)",
+          "Guerra dos Mascates (1710–1711): conflito nativista entre senhores de engenho endividados de Olinda e comerciantes portugueses ('mascates') do Recife",
+          "Estopim: elevação do Recife à categoria de vila com autonomia política (pelourinho e Câmara Municipal), tirando o controle de Olinda",
+          "Desfecho: a Coroa Portuguesa interveio, manteve a autonomia do Recife e consolidou sua ascensão como capital econômica e política"
+        ]
+      },
+      {
+        "titulo": "Ciclo Revolucionário (1817 e 1824)",
+        "itens": [
+          "Revolução Pernambucana (1817): movimento republicano e separatista contra altos impostos da Corte no Rio; tomou o poder e manteve uma República por 75 dias (deu origem à bandeira de PE!)",
+          "Confederação do Equador (1824): reação nordestina ao autoritarismo de D. Pedro I após fechar a Constituinte e outorgar a Constituição de 1824 (Poder Moderador)",
+          "Principais nomes de 1824: Frei Caneca (jornal Typhis Pernambucano), Cipriano Barata e Paes de Andrade",
+          "Repressão brutal: Frei Caneca foi condenado à morte e fuzilado em janeiro de 1825 no Recife"
+        ]
+      },
+      {
+        "titulo": "Revolução Praieira (1848–1850) e Legado",
+        "itens": [
+          "Última grande insurreição provincial do Império, marcada por crise econômica, monopólio comercial português e domínio oligárquico dos Cavalcanti",
+          "O nome 'Praieira' veio da sede do jornal Diário Novo (Partido da Praia), localizado na Rua da Praia, no Recife",
+          "Manifesto ao Mundo (1849): defendia voto livre e universal, federalismo, fim do Poder Moderador, liberdade de imprensa e nacionalização do comércio a retalho",
+          "Líderes marcantes: Pedro Ivo, Borges da Fonseca e Nunes Machado — movimento derrotado, mas referência do liberalismo e da identidade pernambucana"
+        ]
+      }
+    ],
+    "mnemonicos": [
+      {
+        "apelido": "Escadinha Cronológica das Revoltas: 'MA-RE-CO-PRA'",
+        "frase": "1710 MAscates → 1817 REvolução Pernambucana → 1824 COnfederação do Equador → 1848 PRAieira.",
+        "explicacao_engracada": "Pernambuco nunca engoliu desaforo calado! Decore a escadinha 'MA-RE-CO-PRA': primeiro os MAscates brigam com Olinda (1710); depois a REvolução de 1817 vira República por 75 dias; em 1824 vem a COnfederação do Equador; e em 1848 fecha com a PRAieira. Nunca mais troca data na prova!"
+      },
+      {
+        "apelido": "Guerra dos Mascates: 'BARÃO DE OLINDA DEVENDO NO CREDIÁRIO DO RECIFE'",
+        "frase": "Senhores de engenho falidos de Olinda deviam dinheiro aos comerciantes do Recife ('mascates') e surtaram quando o Recife ganhou autonomia de vila em 1710.",
+        "explicacao_engracada": "Imagina o barão de Olinda com o nome no SPC, devendo até a rapadura pro comerciante do Recife, e ainda acordando com a notícia de que o credor virou 'vila independente' com Câmara própria! Foi aí que Olinda pegou em armas contra o Recife!"
+      },
+      {
+        "apelido": "Não Misture os Séculos: 'GUARARAPES EXPULSOU HOLANDÊS; CANECA ENFRENTOU PEDRÃO'",
+        "frase": "Guararapes (1648/1649, séc. XVII) = expulsão dos holandeses. Frei Caneca (1824, séc. XIX) = Confederação do Equador contra o autoritarismo de D. Pedro I.",
+        "explicacao_engracada": "A AOCP adora misturar personagem de um século no outro! Gravou o ritmo: Holandês é século XVII (Nassau, ponte no Recife e Guararapes). Frei Caneca é 1824 — o frade era tão respeitado pelo povo que os próprios carrascos se recusaram a enforcá-lo e o Império teve que mandar fuzilar!"
+      }
+    ]
+  }
+]
