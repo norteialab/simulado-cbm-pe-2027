@@ -2219,7 +2219,12 @@
       const ml = item.url_ml || `https://lista.mercadolivre.com.br/${qDash}`;
       const amzBase = item.url_amazon || `https://www.amazon.com.br/s?k=${q}`;
       const amz = cfg.amazon_tag && !amzBase.includes('tag=') ? `${amzBase}${amzBase.includes('?') ? '&' : '?'}tag=${encodeURIComponent(cfg.amazon_tag)}` : amzBase;
-      const shp = item.url_shopee || `https://shopee.com.br/search?keyword=${q}`;
+      const shpRaw = item.url_shopee || `https://shopee.com.br/search?keyword=${q}`;
+      const shp = item.url_shopee
+        ? item.url_shopee
+        : (cfg.shopee_aff_id
+          ? `https://shope.ee/an_redir?origin_link=${encodeURIComponent(shpRaw)}&affiliate_id=${encodeURIComponent(cfg.shopee_aff_id)}&sub_id=norteialab`
+          : shpRaw);
       return { ml, amz, shp };
     }
 
