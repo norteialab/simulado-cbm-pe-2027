@@ -173,28 +173,31 @@ def render_revisao_html(guia: dict) -> str:
     return "\n".join(partes)
 
 
-def render_redacoes_10_html(red10: dict) -> str:
+def render_guia_rapido_redacao_html(red10: dict) -> str:
     g = red10["guia_geral"]
-    partes = ['<section class="page-break"><div class="section-banner">Guia Completo da Redação (15 a 20 Linhas • 40 Pontos) + 10 Espelhos</div>']
-    partes.append(f'<div class="study-card"><h4>Regras do Edital</h4><p>{esc(g["regras"])}</p></div>')
+    con = g.get("conectivos_coringa", {})
+    partes = ['<section class="page-break"><div class="section-banner">Guia Rápido da Redação (15 a 20 Linhas • 40 Pontos)</div>']
+    partes.append(f'<div class="study-card"><h4>Regras Oficiais da Banca Instituto AOCP</h4><p>{esc(g["regras"])}</p></div>')
     partes.append('<div class="study-card"><h4>Estrutura Calibrada (4 Parágrafos em 15–20 Linhas)</h4><ul>'
                   + "".join(f'<li><strong>{esc(d["etapa"])} ({esc(d["linhas"])}):</strong> {esc(d["funcao"])}</li>' for d in g["distribuicao_linhas"])
                   + '</ul></div>')
-
-    for p in red10["propostas"]:
-        e = p["espelho"]
-        partes.append(
-            f'<div class="study-card" style="margin-top:10px;">'
-            f'<h4>Proposta {p["id"]:02d} ({esc(p["eixo"])}): {esc(p["titulo"])}</h4>'
-            f'<p><strong>Frase-tema:</strong> "{esc(p["frase_tema"])}"</p>'
-            f'<p><strong>1º Parágrafo — Introdução ({esc(e["p1_introducao"]["linhas"])}):</strong> {esc(e["p1_introducao"]["o_que_escrever"])}<br/><em>Modelo de abertura:</em> "{esc(e["p1_introducao"]["modelo_pronto"])}"</p>'
-            f'<p><strong>2º Parágrafo — Desenvolvimento 1 ({esc(e["p2_desenvolvimento_1"]["linhas"])}):</strong> {esc(e["p2_desenvolvimento_1"]["o_que_escrever"])} <em>(Repertório: {esc(e["p2_desenvolvimento_1"]["repertorio_ou_dado"])})</em></p>'
-            f'<p><strong>3º Parágrafo — Desenvolvimento 2 ({esc(e["p3_desenvolvimento_2"]["linhas"])}):</strong> {esc(e["p3_desenvolvimento_2"]["o_que_escrever"])} <em>(Repertório: {esc(e["p3_desenvolvimento_2"]["repertorio_ou_dado"])})</em></p>'
-            f'<p><strong>4º Parágrafo — Conclusão ({esc(e["p4_conclusao"]["linhas"])}):</strong> {esc(e["p4_conclusao"]["o_que_escrever"])}<br/><strong>Intervenção:</strong> {esc(e["p4_conclusao"]["intervencao_4_elementos"])}</p>'
-            f'<p class="trap"><strong>Cuidados neste tema:</strong> {esc(" • ".join(p.get("cuidados_no_tema", [])))}</p>'
-            f'</div>'
-        )
-    partes.append("</section>")
+    partes.append(
+        '<div class="study-card"><h4>Conectivos Coringa para Evitar Repetições</h4><ul>'
+        f'<li><strong>Introdução:</strong> {esc(", ".join(con.get("introducao", [])))}</li>'
+        f'<li><strong>Desenvolvimento 1:</strong> {esc(", ".join(con.get("desenvolvimento_1", [])))}</li>'
+        f'<li><strong>Desenvolvimento 2:</strong> {esc(", ".join(con.get("desenvolvimento_2", [])))}</li>'
+        f'<li><strong>Conclusão:</strong> {esc(", ".join(con.get("conclusao", [])))}</li>'
+        '</ul></div>'
+    )
+    partes.append(
+        '<div class="study-card"><h4>Checklist Antes de Passar a Limpo</h4><ul>'
+        '<li>O texto tem no mínimo 15 e no máximo 20 linhas preenchidas (sem pular linhas entre parágrafos)?</li>'
+        '<li>Manteve rigorosamente a 3ª pessoa (sem "eu acho" ou "nós devemos")?</li>'
+        '<li>A tese apresentada na introdução foi realmente defendida nos parágrafos 2 e 3?</li>'
+        '<li>A conclusão trouxe proposta de intervenção com 4 elementos (Quem faz + O quê + Como + Para quê)?</li>'
+        '<li>Verificou crase, concordância verbal e acentuação antes de entregar a folha definitiva?</li>'
+        '</ul></div></section>'
+    )
     return "\n".join(partes)
 
 
@@ -265,15 +268,15 @@ def compilar() -> None:
   <div class="cover">
     <div>
       <span class="cover-badge">Edição Reta Final 2027 • Padrão Instituto AOCP</span>
-      <h1>Kit Completo de Aprovação — Soldado CBM PE 2027</h1>
-      <h2>180 Questões Inéditas Comentadas • 9 Mapas Mentais com 27 Mnemônicos • 10 Espelhos de Redação</h2>
+      <h1>Kit Completo de Simulados & Revisão — Soldado CBM PE 2027</h1>
+      <h2>180 Questões 100% Exclusivas (3 Simulados) • 9 Mapas Mentais com 27 Mnemônicos • Caderno de Revisão</h2>
       <div class="cover-box">
-        <strong>Conteúdo completo deste caderno digital:</strong>
+        <strong>Conteúdo exclusivo deste caderno digital (sem repetir as questões do site gratuito):</strong>
         <ul>
-          <li><strong>3 Simulados Completos (60 questões cada = 180 questões inéditas)</strong> no peso exato dos 3 Blocos da banca Instituto AOCP + gabaritos comentados</li>
-          <li><strong>9 Mapas Mentais Visuais + 27 Mnemônicos Engraçados</strong> cobrindo todas as 9 disciplinas do edital</li>
+          <li><strong>3 Simulados Completos (60 questões cada = 180 questões inéditas exclusivas)</strong> no peso exato dos 3 Blocos da banca Instituto AOCP + gabaritos comentados</li>
+          <li><strong>9 Mapas Mentais Visuais + 27 Mnemônicos Engraçados</strong> (incluindo os 6 mapas exclusivos de Matemática, Informática, RLM, Física, Biologia e Atualidades)</li>
           <li><strong>Caderno de Revisão Direcionada:</strong> Direito Constitucional (Arts. 5º e 144), Linha do Tempo de História de PE e 10 Fórmulas de Física e Matemática</li>
-          <li><strong>Guia da Redação (15 a 20 linhas • 40 pts) + 10 Propostas Inéditas</strong> com espelho detalhado parágrafo por parágrafo</li>
+          <li><strong>Guia Rápido de Estrutura da Redação (15 a 20 linhas • 40 pts):</strong> regras oficiais, divisão dos 4 parágrafos, conectivos e checklist final</li>
         </ul>
       </div>
     </div>
@@ -288,7 +291,7 @@ def compilar() -> None:
   {render_simulado_html("SIMULADO COMPLETO 03 — SOLDADO CBM PE (60 QUESTÕES)", sim3)}
   {render_mapas_html(mapas)}
   {render_revisao_html(guia)}
-  {render_redacoes_10_html(red10)}
+  {render_guia_rapido_redacao_html(red10)}
 </body>
 </html>
 """

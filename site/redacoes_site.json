@@ -1,26 +1,26 @@
 {
   "guia_geral": {
-    "regras": "Texto dissertativo-argumentativo em prosa, de 15 a 20 linhas (mínimo rigoroso: 15; máximo: 20), valendo até 40 pontos. Evite 1ª pessoa ('eu acho'), gírias e rasuras.",
+    "regras": "Texto dissertativo-argumentativo em prosa, de 15 a 20 linhas (máximo rigoroso: 20), valendo até 40 pontos. Escreva em 3ª pessoa, sem gírias e com proposta de intervenção clara.",
     "distribuicao_linhas": [
       {
         "etapa": "1º Parágrafo — Introdução",
         "linhas": "3 a 4 linhas",
-        "funcao": "Contextualizar o tema + apresentar tese clara com 2 pontos que serão desenvolvidos."
+        "funcao": "Contextualizar o tema + apresentar tese clara com 2 pontos."
       },
       {
         "etapa": "2º Parágrafo — Desenvolvimento 1",
         "linhas": "5 a 6 linhas",
-        "funcao": "Aprofundar o 1º argumento (causa/problema) com repertório ou exemplo concreto."
+        "funcao": "Aprofundar a 1ª causa/argumento com repertório."
       },
       {
         "etapa": "3º Parágrafo — Desenvolvimento 2",
         "linhas": "5 a 6 linhas",
-        "funcao": "Aprofundar o 2º argumento (consequência/obstáculo) conectado por operador argumentativo."
+        "funcao": "Aprofundar o 2º argumento/consequência conectado por operador."
       },
       {
         "etapa": "4º Parágrafo — Conclusão",
         "linhas": "4 linhas",
-        "funcao": "Retomar a tese + proposta de intervenção completa (Quem faz + O quê + Como + Para quê)."
+        "funcao": "Retomar a tese + intervenção com agente, ação, meio e finalidade."
       }
     ],
     "conectivos_coringa": {
@@ -31,197 +31,165 @@
       ],
       "desenvolvimento_1": [
         "Em primeiro plano",
-        "Sob uma primeira análise",
-        "Inicialmente"
+        "Inicialmente",
+        "Sob uma primeira análise"
       ],
       "desenvolvimento_2": [
         "Ademais",
         "Além disso",
-        "Outrossim",
-        "Em contrapartida"
+        "Outrossim"
       ],
       "conclusao": [
         "Portanto",
         "Logo",
-        "Diante do exposto",
-        "Em suma"
+        "Diante do exposto"
       ]
     }
   },
-  "propostas_gratuitas": [
+  "oficinas_gratuitas": [
     {
       "id": 1,
-      "gratuita": true,
-      "eixo": "Defesa Civil & Clima",
-      "titulo": "Eventos climáticos extremos e atuação preventiva da Defesa Civil em áreas urbanas",
-      "frase_tema": "Os desafios da prevenção a desastres climáticos e da atuação da Defesa Civil diante da ocupação desordenada nos centros urbanos brasileiros",
+      "eixo": "Inclusão & Defesa Civil",
+      "titulo": "Acessibilidade e proteção de pessoas com deficiência e idosos em situações de emergência",
+      "frase_tema": "Acessibilidade e proteção de pessoas com deficiência e idosos em situações de emergência",
+      "texto_apoio": "Em ocorrências como incêndios em edificações, enchentes repentinas e deslizamentos, a rapidez na evacuação e a compreensão imediata dos avisos de alerta definem a preservação de vidas. Contudo, pessoas com deficiência (física, visual, auditiva ou intelectual) e pessoas idosas frequentemente enfrentam barreiras arquitetônicas, comunicacionais e logísticas que ampliam sua vulnerabilidade nesses cenários. No Brasil, tanto o Estatuto da Pessoa com Deficiência quanto o Estatuto da Pessoa Idosa determinam atendimento prioritário e medidas específicas de proteção em situações de risco e calamidade pública. Ainda assim, muitos planos de contingência urbanos e edificações de uso coletivo seguem desenhados apenas para indivíduos com plena mobilidade, desafiando o poder público, as equipes de salvamento e a sociedade a consolidarem uma proteção civil verdadeiramente inclusiva.",
+      "como_pensar": [
+        {
+          "passo": "Passo 1 — Recorte do problema",
+          "pergunta": "Por que um plano de evacuação ou um alerta sonoro padrão deixa pessoas com deficiência e idosos em maior risco durante um incêndio ou enchente?"
+        },
+        {
+          "passo": "Passo 2 — Duas causas ou consequências",
+          "pergunta": "Quais são os dois gargalos centrais para desenvolver nos parágrafos 2 e 3? (Ex.: falhas de acessibilidade física/comunicacional em rotas e alertas + ausência de mapeamento prévio e simulados inclusivos.)"
+        },
+        {
+          "passo": "Passo 3 — Quem resolve e como?",
+          "pergunta": "Quais agentes públicos (Defesa Civil, Corpo de Bombeiros, prefeituras) podem agir juntos, por qual meio concreto e com qual finalidade para tornar a resposta inclusiva?"
+        }
+      ],
       "espelho": {
         "p1_introducao": {
           "linhas": "3–4 linhas",
-          "o_que_escrever": "Contextualize o agravamento de chuvas extremas e deslizamentos nas cidades brasileiras (especialmente em regiões de morros e encostas, como a Região Metropolitana do Recife) e apresente a tese em dois eixos: (1) déficit de planejamento urbano e moradia segura; (2) insuficiência de ações preventivas permanentes em comparação às respostas meramente emergenciais.",
-          "modelo_pronto": "A intensificação das mudanças climáticas tem ampliado a frequência de alagamentos e deslizamentos nos centros urbanos brasileiros. Diante desse cenário, a prevenção a desastres enfrenta graves entraves ligados tanto à ocupação irregular de áreas de risco quanto à priorização de respostas emergenciais em detrimento do planejamento preventivo."
+          "o_que_escrever": "Relacione o direito constitucional à vida e à dignidade humana à vulnerabilidade desproporcional de pessoas com deficiência e idosos em emergências, anunciando duas causas: barreiras estruturais/comunicacionais e lacunas no planejamento preventivo.",
+          "modelo_pronto": "A Constituição Federal de 1988 assegura a proteção à vida e a dignidade humana como fundamentos da República. Contudo, em emergências como incêndios e desastres climáticos, pessoas com deficiência e idosos ainda enfrentam maior risco devido às barreiras de acessibilidade e à insuficiência de planos de evacuação inclusivos."
         },
         "p2_desenvolvimento_1": {
           "linhas": "5–6 linhas",
-          "o_que_escrever": "Inicie com 'Em primeiro plano' e explique como a desigualdade socioespacial empurra populações de baixa renda para encostas íngremes e margens de rios sem drenagem ou contenção. Mostre que o desastre não é apenas 'natural', mas socioambiental, pois o risco é agravado pela ausência histórica de política habitacional e fiscalização do solo.",
-          "repertorio_ou_dado": "Geógrafo Milton Santos (urbanização desigual/excludente) ou a Lei nº 12.608/2012 (Política Nacional de Proteção e Defesa Civil — PNPDEC), que determina a integração entre planejamento urbano e gestão de riscos, lembrando tragédias recentes como as chuvas de maio de 2022 em Pernambuco."
+          "o_que_escrever": "Explore o 1º argumento: barreiras arquitetônicas (rotas de fuga sem rampas ou áreas de resgate seguras) e comunicacionais (alarmes apenas sonoros ou avisos sem recursos visuais, táteis e em Libras) que impedem a evacuação autônoma ou assistida.",
+          "repertorio_ou_dado": "Lei Brasileira de Inclusão (Lei nº 13.146/2015, art. 10), que impõe ao poder público a adoção de medidas para garantir proteção, segurança e prioridade de resgate às pessoas com deficiência em situações de risco, emergência ou calamidade pública."
         },
         "p3_desenvolvimento_2": {
           "linhas": "5–6 linhas",
-          "o_que_escrever": "Conecte com 'Ademais' e aborde a cultura reativa da gestão pública: grande parte dos investimentos ocorre apenas após a tragédia, sobrecarregando o Corpo de Bombeiros e a Defesa Civil em resgates de altíssimo risco. Destaque a carência de mapeamento atualizado, obras estruturais de drenagem e planos de contingência treinados com os moradores.",
-          "repertorio_ou_dado": "Princípio da prevenção da PNPDEC (Lei nº 12.608/2012) aliado aos alertas da APAC (Agência Pernambucana de Águas e Clima) e do CEMADEN, demonstrando que o monitoramento só salva vidas quando acompanhado de infraestrutura e evacuação organizada."
+          "o_que_escrever": "Conecte com operador aditivo ('Ademais', 'Além disso') e aprofunde o 2º argumento: falta de cadastro georreferenciado de moradores com mobilidade reduzida em áreas de risco e escassez de simulados periódicos que integrem bombeiros, cuidadores e vizinhança.",
+          "repertorio_ou_dado": "Estatuto da Pessoa Idosa (Lei nº 10.741/2003) aliado ao Marco de Sendai para a Redução do Risco de Desastres (ONU), que orienta a inclusão ativa de grupos vulneráveis na preparação e nos sistemas de alerta precoce."
         },
         "p4_conclusao": {
           "linhas": "4 linhas",
-          "o_que_escrever": "Retome a tese com 'Portanto' afirmando a urgência de romper o ciclo de tragédias anunciadas e feche com intervenção direta envolvendo poder público municipal/estadual e Defesa Civil integrada ao CBM.",
-          "intervencao_4_elementos": "Agente: Prefeituras, em parceria com a Defesa Civil e o Corpo de Bombeiros Militar. Ação: Ampliar obras de contenção de encostas, realocação habitacional e simulados comunitários de evacuação. Meio: Por meio do direcionamento contínuo de verbas orçamentárias com base no mapeamento de áreas de risco. Finalidade: A fim de reduzir a vulnerabilidade urbana e preservar vidas antes da ocorrência das chuvas extremas."
+          "o_que_escrever": "Retome a tese de que a proteção civil só é eficaz quando universal e apresente intervenção completa com os 4 elementos, respeitando o teto de 20 linhas.",
+          "intervencao_4_elementos": "Agente: Prefeituras, em parceria com a Defesa Civil e os Corpos de Bombeiros Militares | Ação: implantar planos de contingência inclusivos e adequar alertas e rotas de fuga acessíveis | Meio: por meio do cadastramento voluntário georreferenciado de idosos e pessoas com deficiência, sinalização multissensorial (visual, sonora e tátil) e simulados comunitários periódicos | Finalidade: a fim de reduzir a letalidade em emergências e efetivar o direito constitucional à vida sem exclusões."
         }
       },
       "cuidados_no_tema": [
-        "Não culpar apenas a chuva ou a natureza: a banca AOCP valoriza o reconhecimento de fatores urbanos e sociais.",
-        "Não culpabilizar as vítimas que moram em encostas; trate a ocupação irregular como reflexo do déficit habitacional.",
-        "Evitar narrar relatos emocionais ou em 1ª pessoa sobre enchentes; mantenha o tom objetivo e impessoal."
+        "Não trate pessoas com deficiência e idosos de forma assistencialista ou vitimizadora; foque em direitos garantidos por lei e na remoção de barreiras.",
+        "Não fale apenas de acessibilidade física (cadeirantes): lembre também de barreiras sensoriais (surdos, cegos) e cognitivas nos alertas de evacuação.",
+        "Evite ultrapassar 20 linhas: em textos curtos do estilo AOCP, frases diretas e um repertório bem articulado por parágrafo rendem mais que exemplos soltos."
       ]
     },
     {
       "id": 2,
-      "gratuita": true,
-      "eixo": "Segurança Contra Incêndio",
-      "titulo": "Prevenção de incêndios e construção de uma cultura preventiva na sociedade",
-      "frase_tema": "A importância da fiscalização e da educação preventiva para a redução de incêndios em edificações urbanas no Brasil",
+      "eixo": "Saúde & Infraestrutura",
+      "titulo": "Saneamento básico como pilar de saúde pública e redução de alagamentos urbanos",
+      "frase_tema": "Saneamento básico como pilar de saúde pública e redução de alagamentos urbanos",
+      "texto_apoio": "No Brasil, o conceito legal de saneamento básico vai além do fornecimento de água tratada e da coleta de esgoto: ele abrange também o manejo adequado dos resíduos sólidos e a drenagem das águas pluviais urbanas. Quando esses quatro serviços operam de forma precária ou desigual, sobretudo em periferias e áreas de ocupação acelerada, os impactos tornam-se imediatos. Durante períodos de chuva intensa, o acúmulo de lixo em galerias e canais agrava alagamentos, danifica moradias e expõe a população ao contato direto com água contaminada. Como consequência, ampliam-se tanto os surtos de doenças de veiculação hídrica — a exemplo da leptospirose e das diarreias agudas — quanto a sobrecarga dos serviços de saúde e das equipes de salvamento.",
+      "como_pensar": [
+        {
+          "passo": "Passo 1 — Recorte do problema",
+          "pergunta": "De que maneira a ausência de saneamento completo (esgoto, lixo e drenagem) liga simultaneamente dois problemas urbanos graves: enchentes e adoecimento da população?"
+        },
+        {
+          "passo": "Passo 2 — Duas causas ou consequências",
+          "pergunta": "Como dividir os dois desenvolvimentos sem repetir ideias? (Dica: D1 focado na saúde pública e prevenção de doenças; D2 focado na drenagem urbana, resíduos sólidos e mitigação de alagamentos.)"
+        },
+        {
+          "passo": "Passo 3 — Quem resolve e como?",
+          "pergunta": "Que ações articuladas entre municípios, estados e União garantem infraestrutura de drenagem/esgotamento e educação ambiental contínua?"
+        }
+      ],
       "espelho": {
         "p1_introducao": {
           "linhas": "3–4 linhas",
-          "o_que_escrever": "Contextualize que grandes incêndios urbanos quase sempre resultam de falhas evitáveis em instalações elétricas, saídas de emergência e ausência de regularização. Apresente a tese com dois pilares: (1) negligência de proprietários e lacunas na fiscalização técnica; (2) baixa difusão da cultura preventiva entre a população.",
-          "modelo_pronto": "Embora o Brasil disponha de normas técnicas rigorosas de segurança contra incêndio, sinistros em edificações ainda causam perdas humanas e materiais evitáveis. Sob essa ótica, o problema persiste devido à irregularidade estrutural de imóveis aliada à fragilidade de uma cultura preventiva no cotidiano da sociedade."
+          "o_que_escrever": "Apresente o saneamento básico como infraestrutura essencial prevista na ordem constitucional e destaque a tese com dois eixos: sua função decisiva na prevenção de doenças e seu papel na contenção de alagamentos urbanos.",
+          "modelo_pronto": "A Constituição Federal de 1988 estabelece a saúde como direito de todos e dever do Estado, o que depende diretamente de condições sanitárias dignas. Nesse contexto, a precariedade do saneamento básico nas cidades brasileiras compromete a saúde pública e intensifica a ocorrência de alagamentos urbanos."
         },
         "p2_desenvolvimento_1": {
           "linhas": "5–6 linhas",
-          "o_que_escrever": "Comece com 'Sob uma primeira análise' e demonstre que muitos estabelecimentos comerciais e residenciais operam sem o Atestado de Regularidade do Corpo de Bombeiros, com extintores vencidos, sobrecarga elétrica e rotas de fuga obstruídas. Explique que tratar a regularização como 'burocracia' ou custo desnecessário multiplica o potencial letal de um foco inicial de fogo.",
-          "repertorio_ou_dado": "Lei nº 13.425/2017 (conhecida como Lei Kiss), que estabeleceu diretrizes gerais sobre medidas de prevenção e combate a incêndio e a desastres em estabelecimentos de reunião de público, além do Código de Segurança Contra Incêndio e Pânico (COSCIP) de Pernambuco."
+          "o_que_escrever": "Desenvolva o eixo da saúde pública: a falta de água potável e de esgotamento sanitário favorece a contaminação do solo e da água, elevando casos de leptospirose, hepatite A, gastroenterites e criadouros de vetores, o que pressiona hospitais e gera custos evitáveis ao SUS.",
+          "repertorio_ou_dado": "Constituição Federal de 1988 (art. 196 — políticas sociais e econômicas voltadas à redução do risco de doença) e Novo Marco Legal do Saneamento Básico (Lei nº 14.026/2020), que fixa metas de universalização da água potável e do esgotamento sanitário."
         },
         "p3_desenvolvimento_2": {
           "linhas": "5–6 linhas",
-          "o_que_escrever": "Use 'Além disso' para abordar o desconhecimento da população sobre condutas básicas de prevenção e reação segura (como manuseio de botijão de GLP, abandono ordenado de ambientes e acionamento rápido pelo 193). Sem educação preventiva desde cedo, o pânico coletivo agrava ocorrências que poderiam ser controladas nos primeiros minutos.",
-          "repertorio_ou_dado": "Conceito de 'prevenção primária' na gestão de riscos e o art. 144, § 5º, da Constituição Federal de 1988, que atribui aos Corpos de Bombeiros Militares a execução de atividades de defesa civil e prevenção, cujo alcance depende da colaboração ativa do cidadão."
+          "o_que_escrever": "Conecte com operador ('Ademais', 'Outrossim') e trabalhe o eixo da drenagem e dos resíduos sólidos: a impermeabilização excessiva do solo, somada a canais assoreados e ao descarte irregular de lixo, obstrui o escoamento pluvial, provocando alagamentos, prejuízos materiais e demandas emergenciais de resgate.",
+          "repertorio_ou_dado": "Lei nº 11.445/2007 (Diretrizes Nacionais para o Saneamento Básico), que integra drenagem pluvial e manejo de resíduos sólidos ao saneamento, evidenciando que prevenção de enchentes exige infraestrutura e limpeza urbana contínuas."
         },
         "p4_conclusao": {
           "linhas": "4 linhas",
-          "o_que_escrever": "Com 'Logo', sintetize que prevenir incêndios exige aliar rigor normativo e conscientização cidadã, fechando com proposta de intervenção objetiva em 4 elementos.",
-          "intervencao_4_elementos": "Agente: Poder Executivo estadual e municipal, por intermédio dos Corpos de Bombeiros Militares e secretarias de educação. Ação: Intensificar vistorias periódicas em edificações e promover campanhas educativas sobre segurança doméstica e abandono de área. Meio: Mediante sistemas digitais de controle de regularidade e oficinas anuais em escolas e condomínios. Finalidade: Com o intuito de consolidar a cultura preventiva e minimizar mortes e prejuízos por incêndios."
+          "o_que_escrever": "Sintetize que investir em saneamento é investir em saúde e segurança urbana, fechando com intervenção exequível em 4 elementos.",
+          "intervencao_4_elementos": "Agente: Poder Público municipal, em cooperação técnica e financeira com os governos estadual e federal | Ação: expandir as redes de esgotamento e revitalizar a macro e microdrenagem urbana | Meio: mediante obras de desassoreamento, manutenção preventiva de galerias, coleta regular de resíduos e campanhas de educação ambiental nas escolas e bairros | Finalidade: com o objetivo de reduzir doenças de veiculação hídrica e diminuir a gravidade dos alagamentos."
         }
       },
       "cuidados_no_tema": [
-        "Não restringir o texto apenas a incêndios florestais; o recorte central aqui são edificações urbanas e prevenção estrutural/comportamental.",
-        "Não afirmar que não existem leis no Brasil — as normas existem (Lei 13.425/2017, COSCIP, NBRs), o desafio está no cumprimento e na cultura preventiva.",
-        "Evitar termos vagos como 'falta consciência de todos'; especifique condutas concretas (manutenção elétrica, rotas de fuga, vistoria)."
+        "Não reduza o tema apenas a 'falta de água' ou apenas a 'enchentes': a frase-tema exige conectar expressamente saúde pública E redução de alagamentos urbanos.",
+        "Não atribua a culpa dos alagamentos exclusivamente à população que joga lixo na rua; equilibre responsabilidade estatal (infraestrutura de drenagem e coleta) com educação cidadã.",
+        "Evite inventar percentuais exatos do IBGE ou da OMS se não tiver certeza absoluta — prefira argumentos causais sólidos e referências legais corretas."
       ]
     },
     {
       "id": 3,
-      "gratuita": true,
-      "eixo": "Segurança Pública & Saúde",
-      "titulo": "Saúde mental dos agentes de segurança pública e bombeiros militares",
-      "frase_tema": "Os desafios para a promoção da saúde mental dos profissionais de segurança pública e salvamento no Brasil",
+      "eixo": "Sociedade & Saúde",
+      "titulo": "O impacto do uso excessivo de telas na atenção, no sono e na saúde mental dos jovens",
+      "frase_tema": "O impacto do uso excessivo de telas na atenção, no sono e na saúde mental dos jovens",
+      "texto_apoio": "Smartphones, tablets e redes sociais tornaram-se ferramentas cotidianas de estudo, comunicação e lazer entre crianças, adolescentes e jovens adultos. No entanto, o tempo prolongado diante de telas — frequentemente potencializado por notificações constantes e algoritmos desenhados para prolongar a permanência do usuário — tem despertado forte preocupação entre educadores e profissionais de saúde. A exposição noturna à luminosidade dos dispositivos interfere no ciclo do sono, enquanto a alternância incessante de estímulos curtos dificulta a concentração sustentada em tarefas escolares e leituras profundas. Em paralelo, a comparação social permanente em ambientes digitais tem sido associada ao aumento de quadros de ansiedade, irritabilidade e isolamento, motivando debates públicos e medidas legais voltadas ao uso equilibrado da tecnologia.",
+      "como_pensar": [
+        {
+          "passo": "Passo 1 — Recorte do problema",
+          "pergunta": "Qual é a diferença entre usar a tecnologia como ferramenta saudável e cair no uso excessivo que prejudica o cérebro em formação?"
+        },
+        {
+          "passo": "Passo 2 — Duas causas ou consequências",
+          "pergunta": "Como organizar os três impactos da frase-tema (atenção, sono e saúde mental) em dois parágrafos equilibrados? (Ex.: D1 sobre atenção e sono — impacto cognitivo e fisiológico; D2 sobre saúde mental e comparação digital — impacto emocional e social.)"
+        },
+        {
+          "passo": "Passo 3 — Quem resolve e como?",
+          "pergunta": "Como família, escola e Estado podem atuar sem cair na solução irreal de 'proibir a internet', promovendo limites saudáveis e educação digital?"
+        }
+      ],
       "espelho": {
         "p1_introducao": {
           "linhas": "3–4 linhas",
-          "o_que_escrever": "Contextualize que policiais e bombeiros militares lidam diariamente com risco de morte, tragédias, jornadas exaustivas e sofrimento humano extremo. Apresente a tese com duas causas centrais: (1) exposição contínua ao estresse ocupacional e a traumas; (2) estigma institucional que dificulta a busca por acompanhamento psicológico.",
-          "modelo_pronto": "Os profissionais de segurança pública e salvamento atuam na linha de frente de ocorrências marcadas por risco iminente e forte carga emocional. Nesse contexto, a preservação da saúde mental dessa categoria encontra obstáculos tanto na rotina de estresse extremo quanto no estigma que ainda cerca o cuidado psicológico nas corporações."
+          "o_que_escrever": "Reconheça os avanços trazidos pelos recursos digitais, mas apresente a contradição central: o uso excessivo de telas compromete o desenvolvimento juvenil ao fragmentar a atenção, prejudicar o sono e fragilizar a saúde mental.",
+          "modelo_pronto": "Embora os dispositivos digitais ampliem o acesso à informação e à aprendizagem, seu uso desmedido consolidou-se como desafio de saúde pública. Sob essa ótica, a exposição excessiva de jovens às telas prejudica a qualidade do sono e a capacidade de atenção, além de agravar quadros de sofrimento psíquico."
         },
         "p2_desenvolvimento_1": {
           "linhas": "5–6 linhas",
-          "o_que_escrever": "Inicie com 'Em primeiro plano' e analise o desgaste físico e psíquico decorrente de plantões prolongados, déficit de efetivo e contato recorrente com vítimas graves ou fatais em resgates e desastres. Explique como esse acúmulo eleva os índices de ansiedade, depressão, síndrome de burnout e transtorno de estresse pós-traumático (TEPT).",
-          "repertorio_ou_dado": "Organização Mundial da Saúde (OMS), que reconhece a síndrome de burnout como fenômeno ocupacional ligado ao estresse crônico no trabalho, e o art. 196 da Constituição Federal de 1988 (saúde como direito de todos e dever do Estado)."
+          "o_que_escrever": "Trabalhe os efeitos fisiológicos e cognitivos: o consumo contínuo de vídeos breves e notificações fragmenta o foco e reduz o rendimento escolar, enquanto o uso noturno de telas atrasa a liberação de melatonina e reduz horas de sono reparador, gerando fadiga e déficit de memória.",
+          "repertorio_ou_dado": "Orientações da Sociedade Brasileira de Pediatria (SBP) e a Lei nº 15.100/2025, que restringiu o uso pessoal de celulares nas escolas brasileiras de educação básica para proteger a concentração, a aprendizagem e a convivência presencial."
         },
         "p3_desenvolvimento_2": {
           "linhas": "5–6 linhas",
-          "o_que_escrever": "Introduza com 'Outrossim' a barreira cultural dentro do ambiente operacional: o ideal de invulnerabilidade ('herói inabalável') faz muitos agentes esconderem o adoecimento por medo de julgamento pelos pares, afastamento punitivo ou prejuízo à carreira. Sem escuta sigilosa e preventiva, o sofrimento se agrava e compromete inclusive a tomada de decisão em serviço.",
-          "repertorio_ou_dado": "Lei nº 13.675/2018 (Sistema Único de Segurança Pública — SUSP), que prevê a valorização profissional e a qualidade de vida dos agentes, evidenciando a necessidade de transformar o cuidado psíquico em política permanente e não apenas em resposta tardia."
+          "o_que_escrever": "Conecte com operador ('Ademais', 'Além disso') e aborde a saúde mental: a lógica da economia da atenção e dos algoritmos estimula validação constante por curtidas e comparação com padrões irreais de vida, elevando sintomas de ansiedade, baixa autoestima e afastamento de interações presenciais.",
+          "repertorio_ou_dado": "Art. 227 da Constituição Federal e Estatuto da Criança e do Adolescente (Lei nº 8.069/1990), que estabelecem a proteção integral à saúde física e mental dos jovens como dever compartilhado entre família, sociedade e Estado."
         },
         "p4_conclusao": {
           "linhas": "4 linhas",
-          "o_que_escrever": "Use 'Portanto' para reafirmar que cuidar de quem salva vidas é condição para a eficiência do serviço público, apresentando uma proposta de intervenção exequível.",
-          "intervencao_4_elementos": "Agente: Secretarias Estaduais de Defesa Social em conjunto com os comandos das corporações militares. Ação: Estruturar programas contínuos de acompanhamento psicológico preventivo e protocolo de acolhimento pós-ocorrências críticas. Meio: Por meio da ampliação de equipes multidisciplinares de saúde com garantia de sigilo funcional e campanhas internas contra o preconceito. Finalidade: A fim de reduzir o adoecimento ocupacional e assegurar o bem-estar e a plena capacidade operacional da tropa."
+          "o_que_escrever": "Reafirme a necessidade de uso consciente — e não demonizado — da tecnologia, encerrando com proposta de intervenção articulada entre escola, família e poder público.",
+          "intervencao_4_elementos": "Agente: Ministérios da Educação e da Saúde, em parceria com escolas e famílias | Ação: promover programas de educação digital e higiene do sono voltados aos estudantes e responsáveis | Meio: por intermédio de oficinas escolares, cumprimento das diretrizes de uso restrito de celulares em sala, incentivo a esportes presenciais e oferta de acompanhamento psicossocial na rede pública | Finalidade: para restaurar a concentração, preservar o descanso noturno e fortalecer a saúde mental da juventude."
         }
       },
       "cuidados_no_tema": [
-        "Evitar discurso que desqualifique a hierarquia ou a disciplina militar; foque em política institucional de cuidado e valorização profissional.",
-        "Não usar clichês dramáticos ('ninguém se importa com os heróis'); argumente com clareza sobre carga ocupacional, prevenção e saúde do trabalhador.",
-        "Garantir coerência de 15 a 20 linhas sem misturar estatísticas inventadas: se não souber um percentual exato, cite tendências reais sem inventar números."
+        "Não demonize toda tecnologia nem proponha 'eliminar celulares e redes sociais': a banca valoriza equilíbrio crítico (uso excessivo vs. uso consciente).",
+        "Certifique-se de contemplar os três eixos do recorte temático (atenção, sono e saúde mental) — omitir um deles caracteriza abordagem parcial do tema.",
+        "Evite escrever em 1ª pessoa ('eu vejo muitos jovens no celular') e evite expressões informais como 'viciados no zap' ou 'passar o dia inteiro scrollando'."
       ]
-    }
-  ],
-  "lista_10_propostas": [
-    {
-      "id": 1,
-      "gratuita": true,
-      "eixo": "Defesa Civil & Clima",
-      "titulo": "Eventos climáticos extremos e atuação preventiva da Defesa Civil em áreas urbanas",
-      "frase_tema": "Os desafios da prevenção a desastres climáticos e da atuação da Defesa Civil diante da ocupação desordenada nos centros urbanos brasileiros"
-    },
-    {
-      "id": 2,
-      "gratuita": true,
-      "eixo": "Segurança Contra Incêndio",
-      "titulo": "Prevenção de incêndios e construção de uma cultura preventiva na sociedade",
-      "frase_tema": "A importância da fiscalização e da educação preventiva para a redução de incêndios em edificações urbanas no Brasil"
-    },
-    {
-      "id": 3,
-      "gratuita": true,
-      "eixo": "Segurança Pública & Saúde",
-      "titulo": "Saúde mental dos agentes de segurança pública e bombeiros militares",
-      "frase_tema": "Os desafios para a promoção da saúde mental dos profissionais de segurança pública e salvamento no Brasil"
-    },
-    {
-      "id": 4,
-      "gratuita": false,
-      "eixo": "Tecnologia & Gestão de Riscos",
-      "titulo": "Tecnologia e sistemas de alerta precoce na mitigação de desastres",
-      "frase_tema": "O papel das tecnologias de monitoramento e dos sistemas de alerta precoce na redução de danos em desastres socioambientais"
-    },
-    {
-      "id": 5,
-      "gratuita": false,
-      "eixo": "Informação & Emergências",
-      "titulo": "Desinformação e fake news em situações de emergência e calamidade pública",
-      "frase_tema": "Os impactos da disseminação de informações falsas durante situações de emergência e calamidade pública no Brasil"
-    },
-    {
-      "id": 6,
-      "gratuita": false,
-      "eixo": "Mobilidade & Trânsito",
-      "titulo": "Mobilidade urbana e redução de sinistros de trânsito",
-      "frase_tema": "Caminhos para a redução de sinistros de trânsito e seus impactos na saúde pública e nos serviços de resgate urbano"
-    },
-    {
-      "id": 7,
-      "gratuita": false,
-      "eixo": "Meio Ambiente & Caatinga",
-      "titulo": "Preservação ambiental, combate a queimadas e proteção dos biomas brasileiros",
-      "frase_tema": "Os desafios do combate às queimadas e da preservação dos biomas brasileiros frente ao avanço das mudanças climáticas"
-    },
-    {
-      "id": 8,
-      "gratuita": false,
-      "eixo": "Cidadania & Prevenção",
-      "titulo": "Educação em primeiros socorros e o papel social dos bombeiros comunitários",
-      "frase_tema": "A relevância da difusão de noções de primeiros socorros e da participação comunitária na redução de mortes evitáveis"
-    },
-    {
-      "id": 9,
-      "gratuita": false,
-      "eixo": "Energia & Sustentabilidade",
-      "titulo": "Transição energética e sustentabilidade no Nordeste brasileiro",
-      "frase_tema": "A transição energética no Nordeste brasileiro: oportunidades de desenvolvimento sustentável e desafios socioambientais e de segurança"
-    },
-    {
-      "id": 10,
-      "gratuita": false,
-      "eixo": "Recursos Hídricos & Urbanismo",
-      "titulo": "Segurança hídrica, saneamento básico e ocupação urbana desordenada",
-      "frase_tema": "Os desafios para garantir a segurança hídrica e o saneamento básico diante da ocupação urbana desordenada no Brasil"
     }
   ]
 }
