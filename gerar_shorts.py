@@ -149,13 +149,18 @@ async def main() -> None:
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     questoes = json.loads(QUESTOES_FILE.read_text(encoding="utf-8"))
 
-    # Gera os 3 primeiros vídeos de alto apelo (Constitucional, Física/Pressão, História PE)
-    selecionadas = [q for q in questoes if q["id"] in (17, 12, 21)]
+    # Gera 7 vídeos (1 semana inteira de postagens diárias cobrindo 7 disciplinas diferentes)
+    selecionadas = [q for q in questoes if q["id"] in (1, 4, 8, 9, 12, 14, 17, 21)][:7]
     legendas = []
 
     for q in selecionadas:
-        mp4 = await gerar_video_questao(q)
-        print(f"Vídeo pronto: {mp4.name}")
+        out_check = OUT_DIR / f"short_cbmpe_q{q['id']:02d}_{q['disciplina'].lower().replace(' ', '_')}.mp4"
+        if out_check.exists():
+            mp4 = out_check
+            print(f"Vídeo já existe (pulando): {mp4.name}")
+        else:
+            mp4 = await gerar_video_questao(q)
+            print(f"Vídeo pronto: {mp4.name}")
         legendas.append(
             f"=== {mp4.name} ===\n"
             f"Título: Você acertaria essa do CBM PE 2027? ({q['disciplina']}) 🚒🔥\n"
