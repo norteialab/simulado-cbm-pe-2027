@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "bloco": "Bloco I",
+    "disciplina": "Língua Portuguesa",
+    "enunciado": "Assinale a alternativa em que o emprego do acento indicativo de crase está INTEIRAMENTE de acordo com a norma-padrão da Língua Portuguesa.",
+    "alternativas": [
+      "A) O candidato dedicou-se à estudar diariamente para a prova objetiva.",
+      "B) A equipe chegou à base operacional às vinte horas em ponto.",
+      "C) Entregaram o relatório técnico à Vossa Senhoria antes do prazo.",
+      "D) A viatura deslocou-se à uma distância segura da área isolada.",
+      "E) O comandante referiu-se à protocolos atualizados neste ano."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. Em 'à base' há preposição 'a' exigida por 'chegar' + artigo 'a' antes de substantivo feminino; em 'às vinte horas', ocorre crase obrigatória em locução adverbial de tempo com hora determinada. Em A não há crase antes de verbo; em C não se usa antes de pronome de tratamento; em D não há antes de artigo indefinido 'uma'; em E há 'a' singular antes de palavra no plural."
+  },
+  {
+    "id": 2,
+    "bloco": "Bloco I",
+    "disciplina": "Língua Portuguesa",
+    "enunciado": "No período 'Embora a equipe estivesse exausta, o resgate foi concluído com sucesso', a oração subordinada destacada expressa ideia de:",
+    "alternativas": [
+      "A) Condição.",
+      "B) Consequência.",
+      "C) Concessão.",
+      "D) Proporção.",
+      "E) Finalidade."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. A conjunção 'embora' introduz oração subordinada adverbial concessiva, indicando um fato contrário ao da oração principal, mas insuficiente para impedir sua realização — cobrança clássica do Instituto AOCP."
+  },
+  {
+    "id": 3,
+    "bloco": "Bloco I",
+    "disciplina": "Língua Portuguesa",
+    "enunciado": "Assinale a alternativa em que a concordância verbal está CORRETA segundo a gramática normativa.",
+    "alternativas": [
+      "A) Fazem três meses que o edital foi publicado no Diário Oficial.",
+      "B) Houveram diversas inscrições na primeira semana do certame.",
+      "C) Aluga-se equipamentos de mergulho naquela região litorânea.",
+      "D) Precisa-se de voluntários treinados para o simulado preventivo.",
+      "E) Existia muitos candidatos aguardando a abertura dos portões."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. Com verbo transitivo indireto ('precisar de') + 'se' (índice de indeterminação do sujeito), o verbo fica obrigatoriamente na 3ª pessoa do singular. Em A e B, 'fazer' (tempo decorrido) e 'haver' (existir) são impessoais (singular). Em C e E, o sujeito plural exige verbo no plural ('Alugam-se', 'Existiam')."
+  },
+  {
+    "id": 4,
+    "bloco": "Bloco I",
+    "disciplina": "Matemática",
+    "enunciado": "Um reservatório de água tem capacidade para 12.000 litros. Se uma bomba injeta água à vazão constante de 250 litros por minuto, quanto tempo levará para encher exatamente 75% do reservatório, partindo dele vazio?",
+    "alternativas": [
+      "A) 30 minutos.",
+      "B) 36 minutos.",
+      "C) 42 minutos.",
+      "D) 48 minutos.",
+      "E) 54 minutos."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. 75% de 12.000 L = 0,75 × 12.000 = 9.000 litros. Dividindo pela vazão: 9.000 / 250 = 36 minutos."
+  },
+  {
+    "id": 5,
+    "bloco": "Bloco I",
+    "disciplina": "Matemática",
+    "enunciado": "Em um concurso com 570 vagas, a razão entre o número de vagas de Soldado e o número de vagas de Oficial é de 17 para 2. Qual é a diferença entre o número de vagas de Soldado e o de Oficial?",
+    "alternativas": [
+      "A) 420 vagas.",
+      "B) 435 vagas.",
+      "C) 450 vagas.",
+      "D) 480 vagas.",
+      "E) 510 vagas."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Soma das partes: 17 + 2 = 19 partes. Cada parte vale 570 / 19 = 30 vagas. Soldado = 17 × 30 = 510; Oficial = 2 × 30 = 60. Diferença: 510 − 60 = 450 vagas."
+  },
+  {
+    "id": 6,
+    "bloco": "Bloco I",
+    "disciplina": "Matemática",
+    "enunciado": "Um equipamento que custava R$ 800,00 sofreu um aumento de 20% e, no mês seguinte, recebeu um desconto de 20% sobre o novo valor. O preço final do equipamento passou a ser:",
+    "alternativas": [
+      "A) R$ 800,00.",
+      "B) R$ 784,00.",
+      "C) R$ 768,00.",
+      "D) R$ 760,00.",
+      "E) R$ 720,00."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Aumento de 20%: 800 × 1,20 = R$ 960,00. Desconto de 20% sobre 960: 960 × 0,80 = R$ 768,00. Pegadinha clássica de porcentagens sucessivas!"
+  },
+  {
+    "id": 7,
+    "bloco": "Bloco I",
+    "disciplina": "Informática",
+    "enunciado": "No Microsoft Excel (ou LibreOffice Calc), qual fórmula retorna a média aritmética apenas das células do intervalo A1:A10 cujo valor seja maior ou igual a 7?",
+    "alternativas": [
+      "A) =MÉDIA(A1:A10; \">=7\")",
+      "B) =MÉDIASE(A1:A10; \">=7\")",
+      "C) =SOMASE(A1:A10; \">=7\")",
+      "D) =CONT.SE(A1:A10; \">=7\")",
+      "E) =SE(A1:A10>=7; MÉDIA(A1:A10))"
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. A função MÉDIASE(intervalo; critério) calcula a média condicional das células que atendem ao critério informado."
+  },
+  {
+    "id": 8,
+    "bloco": "Bloco I",
+    "disciplina": "Informática",
+    "enunciado": "Qual ataque de segurança da informação consiste no sequestro de arquivos do computador por meio de criptografia, exigindo pagamento de resgate para liberação da chave?",
+    "alternativas": [
+      "A) Phishing.",
+      "B) Spyware.",
+      "C) Adware.",
+      "D) Ransomware.",
+      "E) Rootkit."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. Ransomware ('ransom' = resgate) criptografa os dados da vítima e cobra pagamento para devolver o acesso. Phishing é engenharia social para roubo de credenciais."
+  },
+  {
+    "id": 9,
+    "bloco": "Bloco I",
+    "disciplina": "Raciocínio Lógico",
+    "enunciado": "A negação lógica da proposição composta 'Se chover forte, então a pista ficará escorregadia' é corretamente expressa por:",
+    "alternativas": [
+      "A) Se não chover forte, então a pista não ficará escorregadia.",
+      "B) Não chove forte e a pista não fica escorregadia.",
+      "C) Chove forte e a pista não fica escorregadia.",
+      "D) Não chove forte ou a pista fica escorregadia.",
+      "E) Se a pista ficar escorregadia, então choveu forte."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Regra do 'MANÉ' para negar condicional (P → Q): MAntém a primeira (P) E NEga a segunda (~Q): 'Chove forte E a pista NÃO fica escorregadia'."
+  },
+  {
+    "id": 10,
+    "bloco": "Bloco I",
+    "disciplina": "Raciocínio Lógico",
+    "enunciado": "Considere a sequência numérica: 3, 7, 15, 31, 63, ___. Qual é o próximo termo lógico dessa sequência?",
+    "alternativas": [
+      "A) 95.",
+      "B) 111.",
+      "C) 125.",
+      "D) 127.",
+      "E) 129."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. Cada termo é o dobro do anterior somado a 1 (ou diferenças que dobram: +4, +8, +16, +32, +64). Logo: 63 × 2 + 1 = 127."
+  },
+  {
+    "id": 11,
+    "bloco": "Bloco II",
+    "disciplina": "Física",
+    "enunciado": "Uma viatura de resgate parte do repouso e acelera uniformemente a 2 m/s² durante 10 segundos em uma via retilínea. Qual distância total ela percorre nesse intervalo?",
+    "alternativas": [
+      "A) 20 metros.",
+      "B) 50 metros.",
+      "C) 100 metros.",
+      "D) 150 metros.",
+      "E) 200 metros."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. No MRUV partindo do repouso (v0 = 0): ΔS = (a × t²) / 2 = (2 × 10²) / 2 = 100 metros."
+  },
+  {
+    "id": 12,
+    "bloco": "Bloco II",
+    "disciplina": "Física",
+    "enunciado": "Sobre a pressão hidrostática em um líquido homogêneo em equilíbrio (Teorema de Stevin), considerando g = 10 m/s² e densidade da água = 1.000 kg/m³, qual é o acréscimo de pressão a 10 metros de profundidade?",
+    "alternativas": [
+      "A) 10.000 Pa (0,1 atm).",
+      "B) 50.000 Pa (0,5 atm).",
+      "C) 100.000 Pa (≈ 1 atm).",
+      "D) 200.000 Pa (≈ 2 atm).",
+      "E) 1.000.000 Pa (≈ 10 atm)."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. ΔP = d × g × h = 1.000 × 10 × 10 = 100.000 Pa (≈ 1 atm). A cada 10 metros de coluna d'água, a pressão aumenta aproximadamente 1 atmosfera!"
+  },
+  {
+    "id": 13,
+    "bloco": "Bloco II",
+    "disciplina": "Física",
+    "enunciado": "Na transmissão de calor durante um incêndio em ambiente fechado, o processo que ocorre predominantemente pela movimentação de massas de ar quente (menos denso) subindo e ar frio descendo chama-se:",
+    "alternativas": [
+      "A) Condução térmica.",
+      "B) Convecção térmica.",
+      "C) Irradiação térmica.",
+      "D) Sublimação.",
+      "E) Condensação."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. A convecção ocorre em fluidos (líquidos e gases) devido às diferenças de densidade provocadas pelo aquecimento. É o principal mecanismo de propagação vertical de fumaça e calor."
+  },
+  {
+    "id": 14,
+    "bloco": "Bloco II",
+    "disciplina": "Biologia",
+    "enunciado": "No sistema circulatório humano, qual vaso sanguíneo transporta sangue RICO em oxigênio dos pulmões de volta para o átrio esquerdo do coração?",
+    "alternativas": [
+      "A) Artéria pulmonar.",
+      "B) Veia cava superior.",
+      "C) Veia cava inferior.",
+      "D) Veia pulmonar.",
+      "E) Artéria aorta."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. Pegadinha clássica de Biologia! As veias pulmonares trazem sangue arterial (oxigenado) dos pulmões para o átrio esquerdo, enquanto a artéria pulmonar leva sangue venoso do ventrículo direito aos pulmões."
+  },
+  {
+    "id": 15,
+    "bloco": "Bloco II",
+    "disciplina": "Biologia",
+    "enunciado": "A organela citoplasmática responsável pela maior parte da produção de energia (ATP) por meio da respiração celular aeróbica é:",
+    "alternativas": [
+      "A) Complexo de Golgi.",
+      "B) Lisossomo.",
+      "C) Mitocôndria.",
+      "D) Ribossomo.",
+      "E) Retículo endoplasmático liso."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. As mitocôndrias executam o Ciclo de Krebs e a cadeia respiratória, sintetizando a maior parcela do ATP celular."
+  },
+  {
+    "id": 16,
+    "bloco": "Bloco II",
+    "disciplina": "Biologia",
+    "enunciado": "Em relação às arboviroses de relevância sanitária no Brasil (como dengue, zika e chikungunya), assinale a afirmação CORRETA:",
+    "alternativas": [
+      "A) São causadas por bactérias transmitidas pela picada do mosquito Aedes aegypti.",
+      "B) São causadas por vírus transmitidos principalmente pela fêmea do mosquito Aedes aegypti.",
+      "C) São transmitidas exclusivamente por água contaminada sem participação de vetor.",
+      "D) O agente etiológico da dengue é um protozoário do gênero Plasmodium.",
+      "E) Somente os machos do Aedes aegypti realizam hematofagia."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. Dengue, zika e chikungunya são viroses transmitidas pela fêmea do Aedes aegypti (que precisa de sangue para maturação dos ovos). Plasmodium causa malária."
+  },
+  {
+    "id": 17,
+    "bloco": "Bloco III",
+    "disciplina": "Direito Constitucional",
+    "enunciado": "Conforme o art. 144 da Constituição Federal de 1988, aos Corpos de Bombeiros Militares, além das atribuições definidas em lei, incumbe expressamente a execução de atividades de:",
+    "alternativas": [
+      "A) Polícia judiciária da União.",
+      "B) Policiamento ostensivo rodoviário federal.",
+      "C) Defesa civil.",
+      "D) Guarda municipal patrimonial.",
+      "E) Segurança dos estabelecimentos penais federais."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Art. 144, § 5º da CF/88: 'às polícias militares cabem a polícia ostensiva e a preservação da ordem pública; aos corpos de bombeiros militares, além das atribuições definidas em lei, incumbe a execução de atividades de defesa civil.' Questão obrigatória em provas de CBM!"
+  },
+  {
+    "id": 18,
+    "bloco": "Bloco III",
+    "disciplina": "Direito Constitucional",
+    "enunciado": "Segundo o art. 5º, inciso XI, da Constituição Federal, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, SALVO em caso de:",
+    "alternativas": [
+      "A) Determinação policial a qualquer hora do dia ou da noite.",
+      "B) Flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial.",
+      "C) Ordem judicial cumprida durante o período noturno sem autorização do morador.",
+      "D) Cobrança tributária urgente realizada por agente fiscal.",
+      "E) Suspeita anônima de infração administrativa leve."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. Texto literal do art. 5º, XI da CF/88. Em caso de flagrante delito, desastre ou para prestar socorro, a entrada pode ocorrer a qualquer hora (dia ou noite). Por determinação judicial, APENAS durante o dia."
+  },
+  {
+    "id": 19,
+    "bloco": "Bloco III",
+    "disciplina": "Direito Constitucional",
+    "enunciado": "De acordo com o art. 144, § 6º, da Constituição Federal, as polícias militares e os corpos de bombeiros militares são forças auxiliares e reserva do Exército, subordinando-se, juntamente com as polícias civis e as polícias penais estaduais e distrital, aos:",
+    "alternativas": [
+      "A) Prefeitos dos respectivos municípios.",
+      "B) Presidentes dos Tribunais de Justiça Estaduais.",
+      "C) Ministros da Defesa.",
+      "D) Governadores dos Estados, do Distrito Federal e dos Territórios.",
+      "E) Comandantes das Regiões Militares do Exército."
+    ],
+    "correta": 3,
+    "comentario": "Gabarito D. Art. 144, § 6º da CF/88: subordinação direta aos Governadores dos Estados, do Distrito Federal e dos Territórios."
+  },
+  {
+    "id": 20,
+    "bloco": "Bloco III",
+    "disciplina": "Direito Constitucional",
+    "enunciado": "Qual dos remédios constitucionais previstos no art. 5º da CF/88 é cabível para proteger direito líquido e certo, NÃO amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública?",
+    "alternativas": [
+      "A) Ação Popular.",
+      "B) Mandado de Injunção.",
+      "C) Mandado de Segurança.",
+      "D) Habeas Data.",
+      "E) Reclamação Trabalhista."
+    ],
+    "correta": 2,
+    "comentario": "Gabarito C. Art. 5º, LXIX da CF/88 define exatamente o Mandado de Segurança com caráter residual (quando não couber HC nem HD)."
+  },
+  {
+    "id": 21,
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "O movimento emancipacionista ocorrido em Pernambuco em 1817, que chegou a instalar um governo provisório republicano por cerca de 75 dias no Recife antes de ser reprimido pela Coroa Portuguesa, ficou conhecido como:",
+    "alternativas": [
+      "A) Guerra dos Mascates.",
+      "B) Revolução Pernambucana de 1817.",
+      "C) Confederação do Equador.",
+      "D) Revolução Praieira.",
+      "E) Insurreição Pernambucana."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. A Revolução Pernambucana de 1817 (6 de março — Data Magna de Pernambuco!) teve caráter republicano e emancipacionista. A Confederação do Equador ocorreu em 1824 e a Praieira em 1848."
+  },
+  {
+    "id": 22,
+    "bloco": "Bloco III",
+    "disciplina": "História de Pernambuco",
+    "enunciado": "A Guerra dos Mascates (1710–1711), conflito colonial marcante na história de Pernambuco, opôs principalmente:",
+    "alternativas": [
+      "A) Senhores de engenho de Olinda contra comerciantes portugueses do Recife.",
+      "B) Invasores holandeses contra tropas espanholas no sertão do Araripe.",
+      "C) Quilombolas de Palmares contra a Confederação do Equador.",
+      "D) Trabalhadores portuários de Suape contra fazendeiros de Petrolina.",
+      "E) Militares republicanos contra forças imperiais de Dom Pedro II."
+    ],
+    "correta": 0,
+    "comentario": "Gabarito A. A disputa envolveu a aristocracia açucareira decadente de Olinda e os comerciantes ('mascates') do Recife, que buscavam emancipação política com a elevação do Recife à condição de vila."
+  },
+  {
+    "id": 23,
+    "bloco": "Bloco III",
+    "disciplina": "Atualidades",
+    "enunciado": "No contexto das mudanças climáticas e gestão de desastres no Brasil, os eventos de chuvas extremas em áreas urbanas densamente ocupadas têm reforçado a importância integrada da Defesa Civil em qual pilar prioritário?",
+    "alternativas": [
+      "A) Exclusivamente na reconstrução pós-desastre sem mapeamento prévio.",
+      "B) Na prevenção, mapeamento de áreas de risco, sistemas de alerta precoce (como Defesa Civil Alerta) e resposta coordenada.",
+      "C) Na substituição dos Corpos de Bombeiros por empresas privadas de seguros.",
+      "D) Na suspensão permanente dos planos diretores municipais.",
+      "E) Apenas no atendimento de áreas rurais sem ocupação populacional."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. A Política Nacional de Proteção e Defesa Civil prioriza a gestão integrada de riscos: prevenção, mitigação, preparação, alertas precoces (Cell Broadcast / Defesa Civil Alerta) e resposta."
+  },
+  {
+    "id": 24,
+    "bloco": "Bloco III",
+    "disciplina": "Atualidades",
+    "enunciado": "Em relação à matriz energética brasileira e à transição energética global debatida em conferências climáticas (COPs), o Nordeste brasileiro — incluindo Pernambuco — destaca-se estrategicamente pela expansão de:",
+    "alternativas": [
+      "A) Usinas termelétricas movidas exclusivamente a carvão mineral importado.",
+      "B) Energia eólica, energia solar fotovoltaica e projetos de hidrogênio verde.",
+      "C) Extração exclusiva de xisto betuminoso no litoral.",
+      "D) Energia nuclear de pequeno porte em todas as capitais.",
+      "E) Substituição de fontes renováveis por óleo diesel na rede interligada."
+    ],
+    "correta": 1,
+    "comentario": "Gabarito B. O Nordeste lidera a geração eólica e solar no Brasil e concentra hubs estratégicos (como o Complexo de Suape em PE) para projetos de hidrogênio verde e transição energética."
+  }
+]

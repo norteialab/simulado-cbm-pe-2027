@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado CBM PE 2027 — Treino Estilo Instituto AOCP</title>
+  <style>
+    :root {
+      --bg: #0f0c0c;
+      --surface: #191414;
+      --surface-2: #241d1d;
+      --border: #382c2c;
+      --text: #fafaf9;
+      --muted: #a8a29e;
+      --red: #dc2626;
+      --red-bright: #ef4444;
+      --gold: #f59e0b;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border); background: rgba(15, 12, 12, 0.94);
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 14px; }
+    .brand { font-weight: 900; font-size: 1.08rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .brand-tag { background: var(--red); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; font-weight: 800; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      border: none; cursor: pointer; text-decoration: none; transition: 0.16s ease;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-bright); transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: #1c1917; }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--red-bright); color: #fff; }
+
+    .hero { padding: 48px 0 28px; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 28px; align-items: center; }
+    .pill-alert {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 22px; }
+    .countdown-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .countdown-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .cd-cell { background: var(--surface-2); border-radius: 10px; padding: 12px; text-align: center; }
+    .cd-num { font-size: 1.6rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .cd-lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 16px; }
+    .tab-btn {
+      padding: 10px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 24px; }
+    .q-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .q-badge { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--gold); }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; }
+    .alt-list { display: grid; gap: 10px; }
+    .alt-btn {
+      text-align: left; padding: 13px 15px; border-radius: 11px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text); font-size: 0.94rem; cursor: pointer; transition: 0.12s;
+    }
+    .alt-btn:hover:not(:disabled) { border-color: var(--gold); }
+    .alt-btn.selected { border-color: var(--gold); background: rgba(245, 158, 11, 0.14); }
+    .alt-btn.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.16); color: #dcfce7; }
+    .alt-btn.wrong { border-color: var(--red-bright); background: rgba(239, 68, 68, 0.18); color: #fee2e2; }
+    .comment-box {
+      margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(34, 197, 94, 0.1);
+      border-left: 4px solid var(--green); font-size: 0.92rem; color: #e7e5e4; display: none;
+    }
+
+    .sim-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .blocos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+    .bloco-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .status-ok { color: var(--green); font-weight: 800; }
+    .status-fail { color: var(--red-bright); font-weight: 800; }
+
+    .flashcard {
+      min-height: 220px; background: linear-gradient(145deg, #241d1d, #191414);
+      border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      cursor: pointer; user-select: none;
+    }
+    .offer-box {
+      background: linear-gradient(135deg, #2b0f0f 0%, #191414 100%);
+      border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 18px; padding: 28px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; margin: 26px 0;
+    }
+    .offer-price { font-size: 2.3rem; font-weight: 900; color: var(--gold); }
+    .offer-list { list-style: none; display: grid; gap: 7px; margin: 14px 0; color: #e7e5e4; font-size: 0.94rem; }
+    .offer-list li::before { content: "🔥 "; }
+    select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 9px 12px; border-radius: 9px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.84rem; margin-top: 30px; }
+
+    @media (max-width: 860px) {
+      .hero, .offer-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-tag">CBM PE 2027</span> Simulado Tático AOCP</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="#app" class="btn btn-outline" style="padding:8px 14px;font-size:0.85rem;">Treinar Grátis</a>
+        <a href="#kit" class="btn btn-gold" style="padding:8px 14px;font-size:0.85rem;">Kit 300 Questões — R$ 57</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill-alert">🚒 570 Vagas • Banca Instituto AOCP • Prova: 28/02/2027</div>
+        <h1>Treine no padrão exato da banca AOCP e passe nos 3 Blocos eliminatórios do CBM PE.</h1>
+        <p>Resolva agora nosso simulado gratuito com cálculo automático da regra oficial do edital (mínimo de 30% por bloco e não zerar nenhuma disciplina) + gabarito comentado questão a questão.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#app" class="btn btn-primary">Iniciar Simulado Gratuito Agora</a>
+          <a href="#kit" class="btn btn-outline">Ver Kit Completo (300 Questões)</a>
+        </div>
+      </div>
+      <div class="countdown-box">
+        <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Contagem Regressiva — Prova CBM PE</div>
+        <div class="countdown-grid">
+          <div class="cd-cell"><div class="cd-num" id="cdDias">--</div><div class="cd-lbl">Dias</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdHoras">--</div><div class="cd-lbl">Horas</div></div>
+          <div class="cd-cell"><div class="cd-num">570</div><div class="cd-lbl">Vagas</div></div>
+        </div>
+        <div style="font-size:0.85rem;color:var(--muted);">
+          <strong>Estrutura oficial (Soldado):</strong> 60 questões (Bloco I: 30 | Bloco II: 10 | Bloco III: 20) + Redação (15–20 linhas, 40 pts).
+        </div>
+      </div>
+    </section>
+
+    <section id="app">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="treino">🎯 Treino Comentado (24 Questões Grátis)</button>
+        <button class="tab-btn" data-tab="simulado">⏱️ Simulado com Regra dos 3 Blocos</button>
+        <button class="tab-btn" data-tab="flashcards">⚡ Flashcards de Revisão Rápida</button>
+      </div>
+
+      <!-- ABA 1: TREINO COMENTADO -->
+      <div class="panel" id="tab-treino">
+        <div class="q-header">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:0.88rem;color:var(--muted);">Filtrar disciplina:</label>
+            <select id="selDisciplina"><option value="">Todas (9 disciplinas do edital)</option></select>
+          </div>
+          <div id="placarTreino" style="font-weight:800;color:var(--gold);font-size:0.9rem;">Acertos: 0 / 0</div>
+        </div>
+        <div id="boxQuestaoTreino"></div>
+        <div class="sim-bar">
+          <button class="btn btn-outline" id="btnPrev">← Anterior</button>
+          <span id="contadorTreino" style="color:var(--muted);font-size:0.9rem;"></span>
+          <button class="btn btn-primary" id="btnNext">Próxima →</button>
+        </div>
+      </div>
+
+      <!-- ABA 2: SIMULADO OFICIAL -->
+      <div class="panel" id="tab-simulado" style="display:none;">
+        <div class="q-header">
+          <div>
+            <h3>Diagnóstico Oficial — Regra Eliminatória dos 3 Blocos</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Responda as 24 questões (amostra proporcional dos 3 blocos) e clique em Finalizar para saber se você seria APROVADO ou ELIMINADO na regra dos 30% por bloco.</p>
+          </div>
+          <button class="btn btn-gold" id="btnFinalizarSim">Corrigir Simulado</button>
+        </div>
+        <div id="resultadoSim" style="display:none;margin-bottom:18px;"></div>
+        <div id="listaSimulado" style="display:grid;gap:16px;"></div>
+      </div>
+
+      <!-- ABA 3: FLASHCARDS -->
+      <div class="panel" id="tab-flashcards" style="display:none;">
+        <div class="q-header">
+          <h3>Flashcards de Memorização Ativa (Clique no cartão para virar)</h3>
+          <span id="fcCount" class="q-badge">1 / 24</span>
+        </div>
+        <div class="flashcard" id="flashcardBox">
+          <div id="fcTag" class="q-badge" style="margin-bottom:14px;">Disciplina</div>
+          <div id="fcContent" style="font-size:1.12rem;font-weight:700;max-width:720px;">Carregando...</div>
+          <div id="fcHint" style="margin-top:16px;font-size:0.82rem;color:var(--muted);">Clique para ver o gabarito comentado</div>
+        </div>
+        <div class="sim-bar">
+          <button class="btn btn-outline" id="fcPrev">← Cartão Anterior</button>
+          <button class="btn btn-primary" id="fcNext">Próximo Cartão →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-box" id="kit">
+      <div>
+        <div class="pill-alert" style="margin-bottom:10px;">⚡ OFERTA DE LANÇAMENTO — RETA FINAL 2027</div>
+        <h2 style="font-size:1.65rem;margin-bottom:8px;">Kit Completo Aprovação CBM PE 2027 (Estilo Instituto AOCP)</h2>
+        <p style="color:var(--muted);font-size:0.95rem;">Pare de estudar com PDFs genéricos de 800 páginas. Treine exatamente o que derruba 80% dos candidatos no Bloco II (Física/Biologia) e Bloco III (Direito Constitucional + História de PE).</p>
+        <ul class="offer-list">
+          <li><strong>300 Questões Inéditas Comentadas</strong> no padrão exato da banca Instituto AOCP (5 alternativas A–E)</li>
+          <li><strong>5 Simulados Completos (60 questões cada)</strong> em PDF imprimível + Web App com diagnóstico dos 3 Blocos</li>
+          <li><strong>Caderno de Revisão Direcionada:</strong> Direito Constitucional (Art. 5º e 144) + História de Pernambuco em tópicos</li>
+          <li><strong>Guia Prático da Redação Dissertativa (15 a 20 linhas — 40 pontos)</strong> com 5 temas quentes de Defesa Civil e Segurança</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center;">
+        <div style="font-size:0.85rem;color:var(--muted);text-decoration:line-through;">De R$ 127,00</div>
+        <div class="offer-price">R$ 57</div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;">Pagamento único • Pix ou Cartão • Acesso imediato</div>
+        <!-- SUBSTITUA O HREF ABAIXO PELO SEU LINK DE CHECKOUT DA KIWIFY OU CAKTO -->
+        <a href="#checkout-configurar" id="btnCheckout" class="btn btn-gold" style="width:100%;padding:14px;font-size:1rem;">Garantir Meu Kit Completo</a>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">Garantia incondicional de 7 dias</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Material educacional autoral e independente para preparação de concursos públicos, elaborado exclusivamente com base em editais e legislação públicos. Sem vínculo institucional com o CBM PE ou Instituto AOCP.
+    </div>
+  </footer>
+
+  <script>
+    let questoes = [];
+    let filtradas = [];
+    let idxAtual = 0;
+    let acertos = 0;
+    let respondidas = {};
+    let respostasSim = {};
+    let fcIdx = 0;
+    let fcVirado = false;
+
+    function atualizarCountdown() {
+      const prova = new Date('2027-02-28T08:00:00-03:00');
+      const diff = Math.max(0, prova - new Date());
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById('cdDias').textContent = dias;
+      document.getElementById('cdHoras').textContent = horas;
+    }
+
+    function renderTreino() {
+      const box = document.getElementById('boxQuestaoTreino');
+      if (!filtradas.length) { box.innerHTML = '<p>Sem questões.</p>'; return; }
+      const q = filtradas[idxAtual];
+      const resp = respondidas[q.id];
+      document.getElementById('contadorTreino').textContent = `Questão ${idxAtual + 1} de ${filtradas.length}`;
+      const totResp = Object.keys(respondidas).length;
+      document.getElementById('placarTreino').textContent = `Acertos: ${acertos} / ${totResp}`;
+
+      box.innerHTML = `
+        <div class="q-header">
+          <span class="q-badge">${q.bloco} • ${q.disciplina}</span>
+          <span style="color:var(--muted);font-size:0.82rem;">Questão #${q.id} • Padrão AOCP</span>
+        </div>
+        <div class="q-text">${q.enunciado}</div>
+        <div class="alt-list">
+          ${q.alternativas.map((alt, i) => {
+            let cls = 'alt-btn';
+            if (resp !== undefined) {
+              if (i === q.correta) cls += ' correct';
+              else if (i === resp) cls += ' wrong';
+            }
+            return `<button class="${cls}" data-i="${i}" ${resp !== undefined ? 'disabled' : ''}>${alt}</button>`;
+          }).join('')}
+        </div>
+        <div class="comment-box" style="display:${resp !== undefined ? 'block' : 'none'}">
+          <strong>Comentário da Banca:</strong> ${q.comentario}
+        </div>
+      `;
+
+      box.querySelectorAll('.alt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const escolha = Number(btn.dataset.i);
+          if (respondidas[q.id] === undefined) {
+            respondidas[q.id] = escolha;
+            if (escolha === q.correta) acertos++;
+            renderTreino();
+          }
+        });
+      });
+    }
+
+    function renderSimulado() {
+      const el = document.getElementById('listaSimulado');
+      el.innerHTML = questoes.map((q, n) => `
+        <div style="padding:16px;background:var(--surface-2);border-radius:12px;border:1px solid var(--border);">
+          <div class="q-header" style="margin-bottom:8px;">
+            <span class="q-badge">${q.bloco} • ${q.disciplina}</span>
+            <span style="font-size:0.8rem;color:var(--muted);">#${n + 1}</span>
+          </div>
+          <div style="font-weight:600;margin-bottom:10px;">${q.enunciado}</div>
+          <div class="alt-list">
+            ${q.alternativas.map((alt, i) => `
+              <button class="alt-btn ${respostasSim[q.id] === i ? 'selected' : ''}" data-qid="${q.id}" data-i="${i}">${alt}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      el.querySelectorAll('.alt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          respostasSim[Number(btn.dataset.qid)] = Number(btn.dataset.i);
+          renderSimulado();
+        });
+      });
+    }
+
+    document.getElementById('btnFinalizarSim').addEventListener('click', () => {
+      const blocos = { 'Bloco I': { ok: 0, tot: 0 }, 'Bloco II': { ok: 0, tot: 0 }, 'Bloco III': { ok: 0, tot: 0 } };
+      const discOk = {};
+      let totalOk = 0;
+
+      questoes.forEach(q => {
+        blocos[q.bloco].tot++;
+        discOk[q.disciplina] = discOk[q.disciplina] || 0;
+        if (respostasSim[q.id] === q.correta) {
+          blocos[q.bloco].ok++;
+          discOk[q.disciplina]++;
+          totalOk++;
+        }
+      });
+
+      const zeradas = Object.entries(discOk).filter(([, v]) => v === 0).map(([k]) => k);
+      const blocosReprov = Object.entries(blocos).filter(([, b]) => (b.ok / b.tot) < 0.3).map(([k]) => k);
+      const aprovado = zeradas.length === 0 && blocosReprov.length === 0 && (totalOk / questoes.length) >= 0.3;
+
+      const resBox = document.getElementById('resultadoSim');
+      resBox.style.display = 'block';
+      resBox.innerHTML = `
+        <div style="padding:18px;border-radius:12px;background:#140f0f;border:1px solid ${aprovado ? 'var(--green)' : 'var(--red-bright)'};">
+          <h3 class="${aprovado ? 'status-ok' : 'status-fail'}">
+            ${aprovado ? '✅ APROVADO NOS CRITÉRIOS MÍNIMOS DOS 3 BLOCOS!' : '❌ ELIMINADO PELA REGRA DO EDITAL'}
+          </h3>
+          <p style="margin:6px 0;color:var(--muted);">Nota Geral: <strong>${totalOk} / ${questoes.length} (${Math.round((totalOk/questoes.length)*100)}%)</strong></p>
+          <div class="blocos-grid">
+            ${Object.entries(blocos).map(([nome, b]) => {
+              const pct = Math.round((b.ok / b.tot) * 100);
+              return `<div class="bloco-card"><strong>${nome}</strong><div style="font-size:1.3rem;font-weight:900;color:${pct >= 30 ? 'var(--green)' : 'var(--red-bright)'}">${b.ok}/${b.tot} (${pct}%)</div><div style="font-size:0.78rem;color:var(--muted);">Mínimo edital: 30%</div></div>`;
+            }).join('')}
+          </div>
+          ${zeradas.length ? `<p style="color:#fca5a5;font-size:0.9rem;">⚠️ <strong>Disciplinas zeradas (elimina no edital):</strong> ${zeradas.join(', ')}</p>` : ''}
+        </div>
+      `;
+      resBox.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function renderFlashcard() {
+      if (!questoes.length) return;
+      const q = questoes[fcIdx];
+      document.getElementById('fcCount').textContent = `${fcIdx + 1} / ${questoes.length}`;
+      document.getElementById('fcTag').textContent = `${q.bloco} • ${q.disciplina}`;
+      if (!fcVirado) {
+        document.getElementById('fcContent').textContent = q.enunciado;
+        document.getElementById('fcHint').textContent = 'Clique no cartão para revelar resposta + bizu';
+      } else {
+        document.getElementById('fcContent').innerHTML = `<span style="color:var(--green)">${q.alternativas[q.correta]}</span><br><br><span style="font-size:0.95rem;font-weight:400;color:#e7e5e4">${q.comentario}</span>`;
+        document.getElementById('fcHint').textContent = 'Clique para voltar à pergunta';
+      }
+    }
+
+    document.getElementById('flashcardBox').addEventListener('click', () => { fcVirado = !fcVirado; renderFlashcard(); });
+    document.getElementById('fcPrev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + questoes.length) % questoes.length; fcVirado = false; renderFlashcard(); });
+    document.getElementById('fcNext').addEventListener('click', () => { fcIdx = (fcIdx + 1) % questoes.length; fcVirado = false; renderFlashcard(); });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['treino', 'simulado', 'flashcards'].forEach(t => {
+          document.getElementById(`tab-${t}`).style.display = btn.dataset.tab === t ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => { idxAtual = Math.max(0, idxAtual - 1); renderTreino(); });
+    document.getElementById('btnNext').addEventListener('click', () => { idxAtual = Math.min(filtradas.length - 1, idxAtual + 1); renderTreino(); });
+    document.getElementById('selDisciplina').addEventListener('change', (e) => {
+      const d = e.target.value;
+      filtradas = d ? questoes.filter(q => q.disciplina === d) : [...questoes];
+      idxAtual = 0;
+      renderTreino();
+    });
+
+    document.getElementById('btnCheckout').addEventListener('click', (e) => {
+      if (e.target.getAttribute('href') === '#checkout-configurar') {
+        e.preventDefault();
+        alert('Ação pendente: crie sua conta gratuita na Kiwify ou Cakto e cole seu link de checkout no botão btnCheckout do arquivo index.html!');
+      }
+    });
+
+    async function init() {
+      atualizarCountdown();
+      const res = await fetch('./questoes.json');
+      questoes = await res.json();
+      filtradas = [...questoes];
+      const discs = [...new Set(questoes.map(q => q.disciplina))];
+      const sel = document.getElementById('selDisciplina');
+      discs.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o); });
+      renderTreino();
+      renderSimulado();
+      renderFlashcard();
+    }
+    init();
+  </script>
+</body>
+</html>
