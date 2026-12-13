@@ -243,6 +243,24 @@
     .faq-q { font-weight: 700; color: #fff; margin-bottom: 4px; font-size: 0.94rem; }
     .faq-a { color: var(--muted); font-size: 0.88rem; }
 
+    /* EDITAL CHECKLIST 24H / 7D / 30D */
+    .edital-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+    }
+    .edital-row:last-child { border-bottom: none; }
+    .edital-checks { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .chk-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; user-select: none; color: #d1d5db;
+    }
+    .chk-pill input { width: 14px; height: 14px; accent-color: var(--green); cursor: pointer; }
+    .chk-pill.checked { background: var(--green-soft); border-color: rgba(34,197,94,0.45); color: #86efac; }
+    .chk-pill.due { background: var(--gold-soft); border-color: rgba(245,158,11,0.6); color: #fde68a; }
+    .prog-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.2s ease; }
+
     /* MODAL & TOAST */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
@@ -293,6 +311,7 @@
 
     <div class="nav-group-label">Orientação</div>
     <button class="nav-item active" data-view="inicio">🏠 Início & Painel</button>
+    <button class="nav-item" data-view="edital">✅ Edital & Revisões <span class="nav-badge" id="badgePendRev">0</span></button>
     <button class="nav-item" data-view="disciplinas">📚 Todas as Disciplinas <span class="nav-badge">9</span></button>
     <button class="nav-item" data-view="mapas">🧠 Mapas Mentais <span class="nav-badge">9</span></button>
 
@@ -361,6 +380,45 @@
         </div>
         <div class="grid-3" id="gridInicioDisciplinas"></div>
       </div>
+    </section>
+
+    <!-- 1B. EDITAL VERTICALIZADO & REVISÕES 24H / 7D / 30D -->
+    <section class="view" id="view-edital">
+      <div class="page-head">
+        <div>
+          <h1>Edital Verticalizado & Revisões (24h • 7d • 30d)</h1>
+          <p>Marque cada tópico estudado para calcular automaticamente as datas das revisões espaçadas de 24 horas, 7 dias e 30 dias. Tudo fica salvo no seu navegador.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="filtroEditalDisc"><option value="">Todas as 9 disciplinas</option></select>
+          <button class="btn btn-outline btn-sm" id="btnSoPendentesRev">🔔 Só revisões pendentes hoje</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="stat-card">
+          <div class="stat-lbl">Edital Estudado</div>
+          <div class="stat-val" style="color:var(--green)" id="editalPct">0%</div>
+          <div class="stat-sub" id="editalCont">0 de 62 tópicos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Revisões Para Hoje</div>
+          <div class="stat-val" style="color:var(--gold)" id="editalPendHoje">0</div>
+          <div class="stat-sub">24h / 7d / 30d vencidas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Revisões Feitas</div>
+          <div class="stat-val" id="editalRevFeitas">0</div>
+          <div class="stat-sub">checks de revisão marcados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">100% Dominados</div>
+          <div class="stat-val" style="color:var(--blue)" id="editalDominados">0</div>
+          <div class="stat-sub">estudado + 24h + 7d + 30d</div>
+        </div>
+      </div>
+
+      <div id="listaEditalVerticalizado"></div>
     </section>
 
     <!-- 2. TODAS AS DISCIPLINAS -->
@@ -582,11 +640,15 @@
     const LINK_KIWIFY = '';
     const EMAIL_SUPORTE = 'contato.norteialab@gmail.com';
     const STORAGE_KEY = 'cbmpe2027_progresso_v2';
+    const EDITAL_KEY = 'cbmpe2027_edital_rev_v1';
 
     let questoes = [];
     let mapas = [];
     let provasData = null;
     let redacoesData = null;
+    let editalData = [];
+    let editalState = {};
+    let soPendentesRev = false;
 
     let filtradas = [];
     let idxAtual = 0;
@@ -1082,20 +1144,168 @@
     document.getElementById('btnFecharCheckout').addEventListener('click', () => document.getElementById('modalCheckout').classList.remove('open'));
     document.getElementById('modalCheckout').addEventListener('click', (e) => { if (e.target.id === 'modalCheckout') e.target.classList.remove('open'); });
 
+    /* EDITAL VERTICALIZADO & REVISÕES 24H / 7D / 30D */
+    function carregarEdital() {
+      try {
+        const raw = localStorage.getItem(EDITAL_KEY);
+        if (raw) editalState = JSON.parse(raw) || {};
+      } catch (_) {}
+    }
+    function salvarEdital() {
+      try { localStorage.setItem(EDITAL_KEY, JSON.stringify(editalState)); } catch (_) {}
+    }
+    function addDiasISO(isoDate, dias) {
+      const d = new Date(isoDate + 'T12:00:00');
+      d.setDate(d.getDate() + dias);
+      return d.toISOString().slice(0, 10);
+    }
+    function fmtDiaMes(isoDate) {
+      if (!isoDate) return '';
+      const [, m, d] = isoDate.split('-');
+      return `${d}/${m}`;
+    }
+    function hojeISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderEdital() {
+      const hoje = hojeISO();
+      const filtro = document.getElementById('filtroEditalDisc').value;
+      let totalTopicos = 0, estudados = 0, revFeitas = 0, dominados = 0, pendHoje = 0;
+
+      editalData.forEach(d => {
+        d.topicos.forEach(t => {
+          totalTopicos++;
+          const st = editalState[t.id] || {};
+          if (st.estudado) {
+            estudados++;
+            if (st.r24) revFeitas++;
+            if (st.r7) revFeitas++;
+            if (st.r30) revFeitas++;
+            if (st.r24 && st.r7 && st.r30) dominados++;
+            if (st.data) {
+              if (!st.r24 && hoje >= addDiasISO(st.data, 1)) pendHoje++;
+              if (!st.r7 && hoje >= addDiasISO(st.data, 7)) pendHoje++;
+              if (!st.r30 && hoje >= addDiasISO(st.data, 30)) pendHoje++;
+            }
+          }
+        });
+      });
+
+      const pct = totalTopicos ? Math.round((estudados / totalTopicos) * 100) : 0;
+      document.getElementById('editalPct').textContent = `${pct}%`;
+      document.getElementById('editalCont').textContent = `${estudados} de ${totalTopicos} tópicos`;
+      document.getElementById('editalPendHoje').textContent = pendHoje;
+      document.getElementById('editalRevFeitas').textContent = revFeitas;
+      document.getElementById('editalDominados').textContent = dominados;
+      document.getElementById('badgePendRev').textContent = pendHoje;
+
+      const cont = document.getElementById('listaEditalVerticalizado');
+      const blocos = filtro ? editalData.filter(d => d.disciplina === filtro) : editalData;
+      let htmlOut = '';
+
+      blocos.forEach(d => {
+        const dEst = d.topicos.filter(t => (editalState[t.id] || {}).estudado).length;
+        const dPct = Math.round((dEst / d.topicos.length) * 100);
+        const linhas = [];
+
+        d.topicos.forEach(t => {
+          const st = editalState[t.id] || {};
+          const dt24 = st.data ? addDiasISO(st.data, 1) : '';
+          const dt7 = st.data ? addDiasISO(st.data, 7) : '';
+          const dt30 = st.data ? addDiasISO(st.data, 30) : '';
+          const due24 = st.estudado && !st.r24 && dt24 && hoje >= dt24;
+          const due7 = st.estudado && !st.r7 && dt7 && hoje >= dt7;
+          const due30 = st.estudado && !st.r30 && dt30 && hoje >= dt30;
+          if (soPendentesRev && !(due24 || due7 || due30)) return;
+
+          linhas.push(`
+            <div class="edital-row">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">${t.titulo}</div>
+                <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">
+                  ${st.estudado && st.data
+                    ? `Estudado em ${fmtDiaMes(st.data)} • Próximas: 24h (${fmtDiaMes(dt24)}) · 7d (${fmtDiaMes(dt7)}) · 30d (${fmtDiaMes(dt30)})`
+                    : 'Marque "Estudado" para agendar automaticamente as revisões 24h, 7d e 30d'}
+                </div>
+              </div>
+              <div class="edital-checks">
+                <label class="chk-pill ${st.estudado ? 'checked' : ''}"><input type="checkbox" data-tid="${t.id}" data-campo="estudado" ${st.estudado ? 'checked' : ''}/> Estudado</label>
+                <label class="chk-pill ${st.r24 ? 'checked' : (due24 ? 'due' : '')}"><input type="checkbox" data-tid="${t.id}" data-campo="r24" ${st.r24 ? 'checked' : ''} ${!st.estudado ? 'disabled' : ''}/> ${due24 ? '🔔 ' : ''}24h</label>
+                <label class="chk-pill ${st.r7 ? 'checked' : (due7 ? 'due' : '')}"><input type="checkbox" data-tid="${t.id}" data-campo="r7" ${st.r7 ? 'checked' : ''} ${!st.estudado ? 'disabled' : ''}/> ${due7 ? '🔔 ' : ''}7d</label>
+                <label class="chk-pill ${st.r30 ? 'checked' : (due30 ? 'due' : '')}"><input type="checkbox" data-tid="${t.id}" data-campo="r30" ${st.r30 ? 'checked' : ''} ${!st.estudado ? 'disabled' : ''}/> ${due30 ? '🔔 ' : ''}30d</label>
+              </div>
+            </div>
+          `);
+        });
+
+        if (!linhas.length) return;
+        htmlOut += `
+          <div class="card" style="padding:16px 0 6px;">
+            <div style="padding:0 16px 12px;border-bottom:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <h3 style="font-size:1rem;">${d.disciplina} <span class="pill" style="margin-left:6px;">${d.bloco} • ${d.peso}</span></h3>
+                <span style="font-size:0.82rem;color:var(--green);font-weight:700;">${dEst}/${d.topicos.length} (${dPct}%)</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${dPct}%"></div></div>
+            </div>
+            ${linhas.join('')}
+          </div>
+        `;
+      });
+
+      cont.innerHTML = htmlOut || '<div class="card"><p style="color:var(--muted);">Nenhuma revisão pendente para hoje. Marque novos tópicos como "Estudado" para agendar suas próximas revisões!</p></div>';
+
+      cont.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const tid = cb.dataset.tid;
+          const campo = cb.dataset.campo;
+          const st = editalState[tid] || {};
+          if (campo === 'estudado') {
+            st.estudado = cb.checked;
+            if (cb.checked) {
+              st.data = hojeISO();
+            } else {
+              delete st.data; st.r24 = false; st.r7 = false; st.r30 = false;
+            }
+          } else {
+            st[campo] = cb.checked;
+          }
+          editalState[tid] = st;
+          salvarEdital();
+          renderEdital();
+        });
+      });
+    }
+
+    document.getElementById('filtroEditalDisc').addEventListener('change', renderEdital);
+    document.getElementById('btnSoPendentesRev').addEventListener('click', (e) => {
+      soPendentesRev = !soPendentesRev;
+      e.target.textContent = soPendentesRev ? 'Mostrar todo o edital' : '🔔 Só revisões pendentes hoje';
+      renderEdital();
+    });
+
     /* INIT */
     async function init() {
       atualizarCountdown();
       carregarProgresso();
-      const [rQ, rM, rP, rR] = await Promise.all([
+      carregarEdital();
+      const [rQ, rM, rP, rR, rE] = await Promise.all([
         fetch('./questoes.json').then(r => r.json()),
         fetch('./mapas_mentais.json').then(r => r.json()),
         fetch('./provas_anteriores.json').then(r => r.json()),
         fetch('./redacoes_site.json').then(r => r.json()),
+        fetch('./edital_revisao.json').then(r => r.json()),
       ]);
       questoes = rQ;
       mapas = rM;
       provasData = rP;
       redacoesData = rR;
+      editalData = rE;
 
       document.getElementById('badgeQ').textContent = questoes.length;
       filtradas = [...questoes];
@@ -1103,9 +1313,11 @@
       const discs = mapas.map(m => m.disciplina);
       const selQ = document.getElementById('selDisciplina');
       const selM = document.getElementById('filtroMapaDisc');
+      const selE = document.getElementById('filtroEditalDisc');
       discs.forEach(d => {
         const o1 = document.createElement('option'); o1.value = d; o1.textContent = d; selQ.appendChild(o1);
         const o2 = document.createElement('option'); o2.value = d; o2.textContent = d; selM.appendChild(o2);
+        const o3 = document.createElement('option'); o3.value = d; o3.textContent = d; selE.appendChild(o3);
       });
       selM.addEventListener('change', renderMapas);
 
@@ -1114,6 +1326,7 @@
       discs.forEach(d => { simQuestoes.push(...questoes.filter(q => q.disciplina === d).slice(0, 3)); });
 
       renderDisciplinasHub();
+      renderEdital();
       renderMapas();
       renderTreino();
       renderSimulado();

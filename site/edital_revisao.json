@@ -1,0 +1,313 @@
+[
+  {
+    "disciplina": "Língua Portuguesa",
+    "bloco": "Bloco I",
+    "peso": "10 questões",
+    "topicos": [
+      {
+        "id": "lp_01",
+        "titulo": "Compreensão e interpretação de textos"
+      },
+      {
+        "id": "lp_02",
+        "titulo": "Tipologia e gêneros textuais"
+      },
+      {
+        "id": "lp_03",
+        "titulo": "Ortografia oficial, acentuação gráfica e emprego do hífen"
+      },
+      {
+        "id": "lp_04",
+        "titulo": "Classes de palavras, estrutura e formação de palavras"
+      },
+      {
+        "id": "lp_05",
+        "titulo": "Sintaxe da oração e do período (coordenação e subordinação)"
+      },
+      {
+        "id": "lp_06",
+        "titulo": "Concordância verbal e nominal"
+      },
+      {
+        "id": "lp_07",
+        "titulo": "Regência verbal e nominal e emprego do sinal indicativo de crase"
+      },
+      {
+        "id": "lp_08",
+        "titulo": "Pontuação, coesão, coerência e reescritura de frases"
+      }
+    ]
+  },
+  {
+    "disciplina": "Matemática",
+    "bloco": "Bloco I",
+    "peso": "10 questões",
+    "topicos": [
+      {
+        "id": "mat_01",
+        "titulo": "Conjuntos numéricos, razões, proporções e regra de três simples e composta"
+      },
+      {
+        "id": "mat_02",
+        "titulo": "Porcentagem, juros simples e juros compostos"
+      },
+      {
+        "id": "mat_03",
+        "titulo": "Equações, inequações e sistemas lineares de 1º e 2º graus"
+      },
+      {
+        "id": "mat_04",
+        "titulo": "Funções afim, quadrática, exponencial e logarítmica"
+      },
+      {
+        "id": "mat_05",
+        "titulo": "Progressões aritmética (PA) e geométrica (PG)"
+      },
+      {
+        "id": "mat_06",
+        "titulo": "Análise combinatória e probabilidade"
+      },
+      {
+        "id": "mat_07",
+        "titulo": "Geometria plana (áreas, perímetros e trigonometria no triângulo retângulo)"
+      },
+      {
+        "id": "mat_08",
+        "titulo": "Geometria espacial (sólidos geométricos) e estatística básica"
+      }
+    ]
+  },
+  {
+    "disciplina": "Informática",
+    "bloco": "Bloco I",
+    "peso": "5 questões",
+    "topicos": [
+      {
+        "id": "inf_01",
+        "titulo": "Conceitos de hardware, software e organização de arquivos e pastas"
+      },
+      {
+        "id": "inf_02",
+        "titulo": "Sistemas operacionais Windows 10/11 e noções de Linux"
+      },
+      {
+        "id": "inf_03",
+        "titulo": "Editores de texto e planilhas eletrônicas (Microsoft Office e LibreOffice)"
+      },
+      {
+        "id": "inf_04",
+        "titulo": "Redes de computadores, internet, intranet, navegadores e correio eletrônico"
+      },
+      {
+        "id": "inf_05",
+        "titulo": "Segurança da informação, malwares, antivírus, firewall e criptografia"
+      },
+      {
+        "id": "inf_06",
+        "titulo": "Armazenamento em nuvem, rotinas de backup e ferramentas de busca"
+      }
+    ]
+  },
+  {
+    "disciplina": "Raciocínio Lógico",
+    "bloco": "Bloco I",
+    "peso": "5 questões",
+    "topicos": [
+      {
+        "id": "rl_01",
+        "titulo": "Estruturas lógicas, proposições simples e compostas e conectivos lógicos"
+      },
+      {
+        "id": "rl_02",
+        "titulo": "Tabelas-verdade, tautologia, contradição e contingência"
+      },
+      {
+        "id": "rl_03",
+        "titulo": "Equivalências lógicas e negação de proposições compostas (Leis de De Morgan)"
+      },
+      {
+        "id": "rl_04",
+        "titulo": "Diagramas lógicos, quantificadores e lógica de argumentação"
+      },
+      {
+        "id": "rl_05",
+        "titulo": "Sequências numéricas, alfabéticas, figurais e padrões lógicos"
+      },
+      {
+        "id": "rl_06",
+        "titulo": "Verdades e mentiras, associação lógica e princípio da casa dos pombos"
+      }
+    ]
+  },
+  {
+    "disciplina": "Física",
+    "bloco": "Bloco II",
+    "peso": "5 questões",
+    "topicos": [
+      {
+        "id": "fis_01",
+        "titulo": "Grandezas físicas, Sistema Internacional de Unidades (SI) e vetores"
+      },
+      {
+        "id": "fis_02",
+        "titulo": "Cinemática escalar e vetorial (MRU, MRUV, queda livre e lançamentos)"
+      },
+      {
+        "id": "fis_03",
+        "titulo": "Dinâmica: Leis de Newton, atrito, trabalho, potência e energia mecânica"
+      },
+      {
+        "id": "fis_04",
+        "titulo": "Hidrostática: densidade, pressão, Princípio de Pascal e Princípio de Arquimedes"
+      },
+      {
+        "id": "fis_05",
+        "titulo": "Termologia, escalas termométricas, calorimetria, dilatação e propagação de calor"
+      },
+      {
+        "id": "fis_06",
+        "titulo": "Óptica geométrica e ondulatória básica (reflexão, refração, som e ondas)"
+      },
+      {
+        "id": "fis_07",
+        "titulo": "Eletrostática, eletrodinâmica (Leis de Ohm, circuitos) e potência elétrica"
+      }
+    ]
+  },
+  {
+    "disciplina": "Biologia",
+    "bloco": "Bloco II",
+    "peso": "5 questões",
+    "topicos": [
+      {
+        "id": "bio_01",
+        "titulo": "Citologia: estrutura celular, organelas, membrana plasmática e divisão celular"
+      },
+      {
+        "id": "bio_02",
+        "titulo": "Bioquímica celular e metabolismo energético (respiração celular e fotossíntese)"
+      },
+      {
+        "id": "bio_03",
+        "titulo": "Anatomia e fisiologia humana (sistemas respiratório, cardiovascular e nervoso)"
+      },
+      {
+        "id": "bio_04",
+        "titulo": "Fisiologia humana integrada (sistemas digestório, excretor, endócrino e imunológico)"
+      },
+      {
+        "id": "bio_05",
+        "titulo": "Genética básica, Leis de Mendel, grupos sanguíneos (ABO/Rh) e biotecnologia"
+      },
+      {
+        "id": "bio_06",
+        "titulo": "Microbiologia, parasitoses, viroses, bacterioses e saúde pública (arboviroses)"
+      },
+      {
+        "id": "bio_07",
+        "titulo": "Ecologia: cadeias alimentares, ciclos biogeoquímicos, biomas e impactos ambientais"
+      }
+    ]
+  },
+  {
+    "disciplina": "Direito Constitucional",
+    "bloco": "Bloco III",
+    "peso": "10 questões",
+    "topicos": [
+      {
+        "id": "dc_01",
+        "titulo": "Princípios fundamentais da República Federativa do Brasil (Arts. 1º a 4º da CF/88)"
+      },
+      {
+        "id": "dc_02",
+        "titulo": "Direitos e deveres individuais e coletivos e remédios constitucionais (Art. 5º)"
+      },
+      {
+        "id": "dc_03",
+        "titulo": "Direitos sociais, nacionalidade e direitos políticos (Arts. 6º a 16)"
+      },
+      {
+        "id": "dc_04",
+        "titulo": "Organização do Estado e repartição de competências federativas (Arts. 18 a 33)"
+      },
+      {
+        "id": "dc_05",
+        "titulo": "Administração Pública e servidores civis e militares (Arts. 37 a 42)"
+      },
+      {
+        "id": "dc_06",
+        "titulo": "Defesa do Estado e das Instituições Democráticas: Estado de Defesa e Estado de Sítio"
+      },
+      {
+        "id": "dc_07",
+        "titulo": "Segurança Pública e atribuições dos Corpos de Bombeiros Militares (Art. 144)"
+      }
+    ]
+  },
+  {
+    "disciplina": "Atualidades",
+    "bloco": "Bloco III",
+    "peso": "5 questões",
+    "topicos": [
+      {
+        "id": "atu_01",
+        "titulo": "Política nacional, reformas institucionais e cenário socioeconômico brasileiro"
+      },
+      {
+        "id": "atu_02",
+        "titulo": "Segurança pública, defesa civil, gestão de riscos e desastres climáticos no Brasil e em PE"
+      },
+      {
+        "id": "atu_03",
+        "titulo": "Meio ambiente, mudanças climáticas, transição energética e sustentabilidade"
+      },
+      {
+        "id": "atu_04",
+        "titulo": "Ciência, tecnologia, inteligência artificial e transformações no mundo do trabalho"
+      },
+      {
+        "id": "atu_05",
+        "titulo": "Geopolítica mundial, conflitos internacionais e relações exteriores do Brasil"
+      },
+      {
+        "id": "atu_06",
+        "titulo": "Saúde pública, educação, direitos humanos e atualidades de Pernambuco e do Nordeste"
+      }
+    ]
+  },
+  {
+    "disciplina": "História de Pernambuco",
+    "bloco": "Bloco III",
+    "peso": "5 questões",
+    "topicos": [
+      {
+        "id": "hp_01",
+        "titulo": "Povos indígenas, Capitania de Pernambuco, Duarte Coelho e economia açucareira"
+      },
+      {
+        "id": "hp_02",
+        "titulo": "Invasões holandesas, governo de Maurício de Nassau e Insurreição Pernambucana"
+      },
+      {
+        "id": "hp_03",
+        "titulo": "Quilombo dos Palmares, Guerra dos Mascates e movimentos coloniais"
+      },
+      {
+        "id": "hp_04",
+        "titulo": "Revolução Pernambucana de 1817 e Confederação do Equador de 1824"
+      },
+      {
+        "id": "hp_05",
+        "titulo": "Revolução Praieira (1848) e movimento abolicionista em Pernambuco"
+      },
+      {
+        "id": "hp_06",
+        "titulo": "Pernambuco na República: coronelismo, cangaço, Ligas Camponesas e urbanização"
+      },
+      {
+        "id": "hp_07",
+        "titulo": "Patrimônio histórico, identidade cultural pernambucana e história contemporânea"
+      }
+    ]
+  }
+]
