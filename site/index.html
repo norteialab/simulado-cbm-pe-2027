@@ -115,8 +115,21 @@
     .pts-legend { font-size: 0.7rem; color: var(--muted); line-height: 1.4; margin-top: 8px; background: var(--bg); padding: 7px 9px; border-radius: 8px; }
     .deal-item {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px;
+      display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: start;
     }
     .deal-item:last-child { margin-bottom: 0; }
+    .prod-thumb {
+      width: 54px; height: 54px; border-radius: 8px; object-fit: contain; background: #fff; padding: 3px;
+      border: 1px solid var(--border); flex-shrink: 0; display: block;
+    }
+    .prod-thumb-lg {
+      width: 68px; height: 68px; border-radius: 10px; object-fit: contain; background: #fff; padding: 4px;
+      border: 1px solid var(--border); flex-shrink: 0; display: block;
+    }
+    .prod-thumb-fallback {
+      width: 54px; height: 54px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 1.35rem; flex-shrink: 0;
+    }
     .aff-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
     .aff-btn {
       font-size: 0.72rem; font-weight: 800; padding: 4px 8px; border-radius: 6px;
@@ -2214,14 +2227,20 @@
       const el = document.getElementById('listaOfertasDireita');
       el.innerHTML = (enxovalData.destaques_lateral || []).map(item => {
         const links = buildLinksAfiliado(item);
+        const thumb = item.img
+          ? `<img class="prod-thumb" src="${item.img}" alt="${item.nome}" loading="lazy" />`
+          : `<div class="prod-thumb-fallback">${item.icone || '🛒'}</div>`;
         return `
           <div class="deal-item">
-            <div style="font-size:0.68rem;color:var(--gold);font-weight:800;text-transform:uppercase;">${item.tag}</div>
-            <div style="font-size:0.8rem;font-weight:700;color:#fff;margin-top:2px;line-height:1.3;">${item.nome}</div>
-            <div class="aff-btns">
-              <a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">ML</a>
-              <a class="aff-btn aff-amz" href="${links.amz}" target="_blank" rel="noopener sponsored">Amazon</a>
-              <a class="aff-btn aff-shp" href="${links.shp}" target="_blank" rel="noopener sponsored">Shopee</a>
+            ${thumb}
+            <div style="min-width:0;">
+              <div style="font-size:0.66rem;color:var(--gold);font-weight:800;text-transform:uppercase;">${item.tag}</div>
+              <div style="font-size:0.78rem;font-weight:700;color:#fff;margin-top:2px;line-height:1.28;">${item.nome}</div>
+              <div class="aff-btns">
+                <a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">ML</a>
+                <a class="aff-btn aff-amz" href="${links.amz}" target="_blank" rel="noopener sponsored">Amazon</a>
+                <a class="aff-btn aff-shp" href="${links.shp}" target="_blank" rel="noopener sponsored">Shopee</a>
+              </div>
             </div>
           </div>
         `;
@@ -2253,12 +2272,18 @@
           const st = enxovalState[it.id] || { status: 'comprar', qtd: it.qtd_padrao };
           if (filtro && st.status !== filtro) return;
           const links = buildLinksAfiliado(it);
+          const thumbEnx = it.img
+            ? `<img class="prod-thumb-lg" src="${it.img}" alt="${it.nome}" loading="lazy" />`
+            : `<div class="prod-thumb-fallback" style="width:52px;height:52px;">${cat.icone}</div>`;
           rows.push(`
             <div class="enx-row">
               <div class="enx-top">
-                <div>
-                  <div style="font-weight:700;font-size:0.92rem;">${it.nome}</div>
-                  <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${it.obs}</div>
+                <div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1;">
+                  ${thumbEnx}
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:0.92rem;">${it.nome}</div>
+                    <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${it.obs}</div>
+                  </div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                   <div class="vezes-ctrl" title="Quantidade necessária">
