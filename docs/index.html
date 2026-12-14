@@ -822,9 +822,14 @@
       <div class="page-head">
         <div>
           <h1>Flashcards de Revisão Rápida</h1>
-          <p>Clique no cartão para virar e testar sua memória ativa nas 9 matérias.</p>
+          <p>Pergunta na frente, resposta + correlação de memória no verso. Filtre por matéria ou revise todas!</p>
         </div>
-        <span id="fcCount" class="pill pill-gold">1 / 54</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="filtroFcDisc" style="min-width:190px;">
+            <option value="">Todas as Matérias</option>
+          </select>
+          <span id="fcCount" class="pill pill-gold">1 / 27</span>
+        </div>
       </div>
       <div class="card">
         <div class="flashcard" id="flashcardBox">
@@ -1566,22 +1571,32 @@
     }
 
     /* FLASHCARDS */
+    let flashcardsAll = [], flashcardsFilt = [];
+    function filtrarFlashcards() {
+      const sel = document.getElementById('filtroFcDisc');
+      const disc = sel ? sel.value : '';
+      flashcardsFilt = disc ? flashcardsAll.filter(c => c.disciplina === disc) : [...flashcardsAll];
+      fcIdx = 0;
+      fcVirado = false;
+      renderFlashcard();
+    }
     function renderFlashcard() {
-      if (!questoes.length) return;
-      const q = questoes[fcIdx];
-      document.getElementById('fcCount').textContent = `${fcIdx + 1} / ${questoes.length}`;
-      document.getElementById('fcTag').textContent = `${q.bloco} • ${q.disciplina}`;
+      if (!flashcardsFilt.length) return;
+      const c = flashcardsFilt[fcIdx];
+      document.getElementById('fcCount').textContent = `${fcIdx + 1} / ${flashcardsFilt.length}`;
+      document.getElementById('fcTag').textContent = `${c.disciplina} • ${fcVirado ? 'VERSO (RESPOSTA)' : 'FRENTE (PERGUNTA)'}`;
       if (!fcVirado) {
-        document.getElementById('fcContent').textContent = q.enunciado;
-        document.getElementById('fcHint').textContent = 'Clique para ver a resposta correta + explicação';
+        document.getElementById('fcContent').textContent = c.pergunta;
+        document.getElementById('fcHint').textContent = 'Clique no cartão para virar e ver a resposta + dica de memorização';
       } else {
-        document.getElementById('fcContent').innerHTML = `<span style="color:var(--green)">${q.alternativas[q.correta]}</span><br/><br/><span style="font-size:0.92rem;font-weight:400;color:#e5e7eb">${q.comentario}</span>`;
+        document.getElementById('fcContent').innerHTML = `<div style="color:var(--green);margin-bottom:14px;">✅ ${c.resposta}</div><div style="font-size:0.92rem;font-weight:500;color:#fde68a;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);padding:12px 14px;border-radius:10px;">${c.dica_memoria}</div>`;
         document.getElementById('fcHint').textContent = 'Clique para voltar à pergunta';
       }
     }
     document.getElementById('flashcardBox').addEventListener('click', () => { fcVirado = !fcVirado; renderFlashcard(); });
-    document.getElementById('fcPrev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + questoes.length) % questoes.length; fcVirado = false; renderFlashcard(); });
-    document.getElementById('fcNext').addEventListener('click', () => { fcIdx = (fcIdx + 1) % questoes.length; fcVirado = false; renderFlashcard(); });
+    document.getElementById('fcPrev').addEventListener('click', () => { if (!flashcardsFilt.length) return; fcIdx = (fcIdx - 1 + flashcardsFilt.length) % flashcardsFilt.length; fcVirado = false; renderFlashcard(); });
+    document.getElementById('fcNext').addEventListener('click', () => { if (!flashcardsFilt.length) return; fcIdx = (fcIdx + 1) % flashcardsFilt.length; fcVirado = false; renderFlashcard(); });
+    document.getElementById('filtroFcDisc').addEventListener('change', filtrarFlashcards);
 
     /* CHECKOUT BUTTON & MODAL */
     document.getElementById('btnComprarKit').addEventListener('click', () => {
@@ -2460,7 +2475,7 @@
       carregarTaf();
       carregarEnxoval();
       carregarRankUser();
-      const [rQ, rM, rP, rR, rE, rMot, rEnx, rCM] = await Promise.all([
+      const [rQ, rM, rP, rR, rE, rMot, rEnx, rCM, rFC] = await Promise.all([
         fetch('./questoes.json').then(r => r.json()),
         fetch('./mapas_mentais.json').then(r => r.json()),
         fetch('./provas_anteriores.json').then(r => r.json()),
@@ -2469,7 +2484,16 @@
         fetch('./motivacao_diaria.json').then(r => r.json()).catch(() => []),
         fetch('./enxoval_afiliados.json').then(r => r.json()).catch(() => null),
         fetch('./charlie_mike.json').then(r => r.json()).catch(() => ({ videos: [] })),
+        fetch('./flashcards.json').then(r => r.json()).catch(() => []),
       ]);
+      flashcardsAll = rFC || [];
+      const selFC = document.getElementById('filtroFcDisc');
+      if (selFC) {
+        [...new Set(flashcardsAll.map(c => c.disciplina))].forEach(d => {
+          const o = document.createElement('option'); o.value = d; o.textContent = d; selFC.appendChild(o);
+        });
+      }
+      filtrarFlashcards();
       renderMotivacaoDia(rMot);
       (function renderCharlieMike(data) {
         const grid = document.getElementById('charlieMikeGrid');
