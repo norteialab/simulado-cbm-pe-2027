@@ -2349,6 +2349,7 @@
       const cats = enxovalData.categorias || [];
 
       cats.forEach(c => c.itens.forEach(it => {
+        if (it.opcional || String(it.id || '').startsWith('bizu_')) return;
         total++;
         const st = enxovalState[it.id] || { status: 'comprar', qtd: it.qtd_padrao };
         if (st.status === 'tenho') tenho++; else comprar++;
