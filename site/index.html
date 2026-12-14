@@ -911,9 +911,10 @@
 
     <div class="rail-card">
       <div class="rail-title">
-        <span>🛒 Ofertas p/ Concurseiro</span>
+        <span>🛒 Ofertas do Dia</span>
         <button class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:0.7rem;" onclick="goView('enxoval')">Ver Enxoval</button>
       </div>
+      <div id="ofertasRotacaoInfo" style="font-size:0.68rem;color:var(--gold);margin:-4px 0 8px;font-weight:700;"></div>
       <div id="listaOfertasDireita"></div>
       <div style="font-size:0.68rem;color:var(--muted);margin-top:8px;line-height:1.35;">
         Links de indicação (ML, Amazon e Shopee): você não paga nada a mais e ajuda a manter o portal grátis.
@@ -2246,10 +2247,77 @@
       return { ml, amz, shp };
     }
 
+    let _ofertasMidnightTimer = null;
+
+    function getHojeBRTInfo() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).formatToParts(now).reduce((acc, p) => { acc[p.type] = p.value; return acc; }, {});
+      const y = Number(parts.year), m = Number(parts.month), d = Number(parts.day);
+      const dayIndex = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+      const secsHoje = Number(parts.hour) * 3600 + Number(parts.minute) * 60 + Number(parts.second);
+      const msAteMeiaNoite = Math.max(5000, (86400 - secsHoje + 3) * 1000);
+      return { dayIndex, label: `${parts.day}/${parts.month}`, msAteMeiaNoite };
+    }
+
+    function montarPoolOfertasDireita() {
+      if (!enxovalData) return [];
+      const vistos = new Set();
+      const pool = [];
+      const addItem = (item, fallbackTag, fallbackIcon) => {
+        const chave = (item.url_ml || item.busca || item.nome || '').trim().toLowerCase();
+        if (!chave || vistos.has(chave)) return;
+        vistos.add(chave);
+        pool.push({
+          ...item,
+          tag: item.tag || fallbackTag || 'Enxoval CBM PE',
+          icone: item.icone || fallbackIcon || '🛒'
+        });
+      };
+      (enxovalData.destaques_lateral || []).forEach(it => addItem(it, it.tag, '🔥'));
+      (enxovalData.categorias || []).forEach(cat => {
+        const tagCurta = (cat.nome || '').replace(/^\d+\.\s*/, '').split('(')[0].trim();
+        (cat.itens || []).forEach(it => addItem(it, tagCurta, cat.icone || '🛒'));
+      });
+      return pool;
+    }
+
     function renderOfertasDireita() {
       if (!enxovalData) return;
       const el = document.getElementById('listaOfertasDireita');
-      el.innerHTML = (enxovalData.destaques_lateral || []).map(item => {
+      const infoEl = document.getElementById('ofertasRotacaoInfo');
+      const pool = montarPoolOfertasDireita();
+      if (!pool.length) return;
+
+      const { dayIndex, label, msAteMeiaNoite } = getHojeBRTInfo();
+      const comFoto = pool.filter(i => i.img);
+      const semFoto = pool.filter(i => !i.img);
+      const selecionados = [];
+      const usados = new Set();
+
+      // Garante 3 itens com foto real + 2 do catálogo completo, trocando todo dia às 00:00 BRT
+      for (let k = 0; k < 3 && comFoto.length; k++) {
+        const idx = (dayIndex * 3 + k) % comFoto.length;
+        const it = comFoto[idx];
+        if (!usados.has(it.id)) { usados.add(it.id); selecionados.push(it); }
+      }
+      const restantePool = semFoto.length ? semFoto : pool;
+      for (let k = 0; selecionados.length < 5 && k < restantePool.length; k++) {
+        const idx = (dayIndex * 2 + k) % restantePool.length;
+        const it = restantePool[idx];
+        if (!usados.has(it.id)) { usados.add(it.id); selecionados.push(it); }
+      }
+      for (let k = 0; selecionados.length < 5 && k < pool.length; k++) {
+        const it = pool[(dayIndex * 5 + k) % pool.length];
+        if (!usados.has(it.id)) { usados.add(it.id); selecionados.push(it); }
+      }
+
+      if (infoEl) infoEl.textContent = `🔄 Seleção de ${label} • atualiza todo dia às 00h`;
+
+      el.innerHTML = selecionados.map(item => {
         const links = buildLinksAfiliado(item);
         const thumb = item.img
           ? `<img class="prod-thumb" src="${item.img}" alt="${item.nome}" loading="lazy" />`
@@ -2269,6 +2337,9 @@
           </div>
         `;
       }).join('');
+
+      if (_ofertasMidnightTimer) clearTimeout(_ofertasMidnightTimer);
+      _ofertasMidnightTimer = setTimeout(renderOfertasDireita, msAteMeiaNoite);
     }
 
     function renderEnxoval() {
