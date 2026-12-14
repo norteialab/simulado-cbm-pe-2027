@@ -133,6 +133,22 @@
         { "id": "enx_caderneta", "nome": "Caderneta Tática Impermeável de Bolso + Post-its", "qtd_padrao": 1, "obs": "Anotações rápidas no curso e revisões 24h/7d/30d.", "busca": "caderneta bolso impermeavel bloco adesivo post it", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
         { "id": "enx_protetor", "nome": "Protetor Auricular de Silicone / Espuma para Foco", "qtd_padrao": 1, "obs": "Bloqueia barulho externo durante simulados em casa.", "busca": "protetor auricular espuma silicone foco estudo", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" }
       ]
+    },
+    {
+      "nome": "7. SÓ PARA OS BIZURADOS 🌟 (Itens Extras Opcionais)",
+      "icone": "🌟",
+      "itens": [
+        { "id": "bizu_saco_dormir", "nome": "Saco de Dormir Compacto Ultraleve (Opcional)", "qtd_padrao": 1, "obs": "Bizu clássico: permite descansar no alojamento ou campo sem desfazer a cama padrão de revista.", "busca": "saco de dormir compacto ultraleve camping militar", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_necessaire_cabide", "nome": "Nécessaire Organizadora com Cabide / Gancho Dobrável (Opcional)", "qtd_padrao": 1, "obs": "Pendura no banheiro ou na porta do armário — mantém tudo seco, visível e rápido de pegar.", "busca": "necessaire organizadora com cabide gancho dobravel viagem", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_palmilha_gel", "nome": "Palmilha Ortopédica de Gel / Silicone para Coturno (Opcional)", "qtd_padrao": 1, "obs": "Alivia o impacto em marchas longas, ordem unida e previne bolhas e dores nos pés.", "busca": "palmilha gel silicone ortopedica coturno bota", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_headlamp", "nome": "Lanterna de Cabeça (Headlamp) LED Recarregável (Opcional)", "qtd_padrao": 1, "obs": "Deixa as duas mãos livres em instruções noturnas, nós e organização antes da alvorada.", "busca": "lanterna de cabeca led recarregavel tatica", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_saco_estanque", "nome": "Saco Estanque Impermeável 10L/20L para Mochila (Opcional)", "qtd_padrao": 1, "obs": "Protege roupas secas, caderneta e eletrônicos em chuva forte ou instruções aquáticas.", "busca": "saco estanque impermeavel 20l mochila trilha", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_silvertape", "nome": "Fita Silver Tape Preta + Abraçadeiras Enforca-Gato (Opcional)", "qtd_padrao": 1, "obs": "Salva-vidas em campo para reparos emergenciais em mochila, equipamentos e fardamento.", "busca": "fita silver tape preta abracadeira nylon enforca gato", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_powerbank", "nome": "Power Bank 10.000mAh / 20.000mAh Compacto (Opcional)", "qtd_padrao": 1, "obs": "Garante carga no celular quando há disputa por tomadas no alojamento.", "busca": "power bank carregador portatil 10000mah compacto", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_antifriccao", "nome": "Creme Antiassadura + Fita Micropore para Pés (Opcional)", "qtd_padrao": 1, "obs": "Proteção extra contra bolhas e assaduras nas semanas mais intensas de TFM e marchas.", "busca": "creme antiassadura corrida fita micropore pes", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_saco_lavanderia", "nome": "Saco de Lavanderia / Roupas Sujas Respirável com Zíper (Opcional)", "qtd_padrao": 2, "obs": "Mantém o armário sem odor e separa facilmente o uniforme de TFM suado.", "busca": "saco lavanderia roupa suja viagem ziper respiravel", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" },
+        { "id": "bizu_benjamim", "nome": "Adaptador / Mini Filtro de Linha Compacto 3 Tomadas + USB (Opcional)", "qtd_padrao": 1, "obs": "Resolve falta de tomadas no alojamento para carregar celular, lanterna e power bank juntos.", "busca": "mini filtro de linha 3 tomadas usb compacto viagem", "img": "", "url_ml": "", "url_amazon": "", "url_shopee": "" }
+      ]
     }
   ]
 }
