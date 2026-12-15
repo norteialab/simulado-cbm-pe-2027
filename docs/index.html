@@ -1681,13 +1681,34 @@
         : nivel === 'avancado' ? [0.20, 0.80, 'Lei Seca / Erros', 'Questões AOCP (Alta Intensidade)']
         : [0.40, 0.60, 'Teoria / Resumo', 'Active Recall (Questões AOCP)'];
 
-      // Intercala tópicos das 9 disciplinas respeitando áreas diferentes (Interleaving)
+      // Ordena tópicos de cada disciplina por incidência real da Banca Instituto AOCP (Pareto 80/20)
+      const ORDEM_PARETO_AOCP = {
+        'Língua Portuguesa': ['lp_05','lp_01','lp_06','lp_08','lp_07','lp_04','lp_03','lp_02'],
+        'Matemática': ['mat_01','mat_02','mat_06','mat_03','mat_07','mat_04','mat_05','mat_08'],
+        'Informática': ['inf_03','inf_05','inf_02','inf_04','inf_01','inf_06'],
+        'Raciocínio Lógico': ['rl_03','rl_01','rl_02','rl_04','rl_05','rl_06'],
+        'Física': ['fis_03','fis_04','fis_05','fis_02','fis_07','fis_01','fis_06'],
+        'Biologia': ['bio_03','bio_06','bio_01','bio_07','bio_04','bio_02','bio_05'],
+        'Direito Constitucional': ['dc_02','dc_03','dc_05','dc_07','dc_01','dc_06','dc_04'],
+        'Atualidades': ['atu_02','atu_06','atu_03','atu_04','atu_01','atu_05'],
+        'História de Pernambuco': ['hp_04','hp_02','hp_05','hp_01','hp_03','hp_06','hp_07'],
+      };
+      const sortedDiscs = editalData.map(disc => {
+        const pref = ORDEM_PARETO_AOCP[disc.disciplina] || [];
+        const tops = [...(disc.topicos || [])].sort((a, b) => {
+          const ia = pref.indexOf(a.id), ib = pref.indexOf(b.id);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+        return { ...disc, topicos: tops };
+      });
+
+      // Intercala tópicos das 9 disciplinas respeitando áreas diferentes (Interleaving) + Pareto AOCP primeiro
       const fila = [];
-      const maxTop = Math.max(...editalData.map(d => (d.topicos || []).length));
+      const maxTop = Math.max(...sortedDiscs.map(d => (d.topicos || []).length));
       for (let i = 0; i < maxTop; i++) {
-        editalData.forEach(disc => {
+        sortedDiscs.forEach(disc => {
           const t = (disc.topicos || [])[i];
-          if (t) fila.push({ disciplina: disc.disciplina, bloco: disc.bloco, titulo: t.titulo });
+          if (t) fila.push({ disciplina: disc.disciplina, bloco: disc.bloco, titulo: t.titulo, alta: i < 3 });
         });
       }
       const doneMap = (() => { try { return JSON.parse(localStorage.getItem(CRON_DONE_KEY) || '{}'); } catch (_) { return {}; } })();
@@ -1719,7 +1740,8 @@
           } else {
             const it = fila[cursor % fila.length];
             cursor++;
-            blocosDia.push(`<div style="margin-top:4px;font-size:0.84rem;"><strong>Bloco ${b + 1} (${minPorBloco}m + 10m pausa):</strong> <span style="color:#fca5a5;">${it.disciplina}</span> — ${it.titulo} <span style="color:var(--muted);">(${mTeo}m ${split[2]} + ${mQue}m ${split[3]})</span></div>`);
+            const badgeAlta = it.alta ? ' <span style="background:rgba(239,68,68,0.18);color:#fca5a5;padding:1px 6px;border-radius:99px;font-size:0.7rem;font-weight:700;">🔥 Top AOCP</span>' : '';
+            blocosDia.push(`<div style="margin-top:4px;font-size:0.84rem;"><strong>Bloco ${b + 1} (${minPorBloco}m + 10m pausa):</strong> <span style="color:#fca5a5;">${it.disciplina}</span>${badgeAlta} — ${it.titulo} <span style="color:var(--muted);">(${mTeo}m ${split[2]} + ${mQue}m ${split[3]})</span></div>`);
           }
         }
         if (isDiaRedacao && numBlocos === 1) {
