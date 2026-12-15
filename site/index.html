@@ -15,11 +15,13 @@
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
       if (!a) return;
       var href = (a.getAttribute('href') || '').toLowerCase();
-      if (href.indexOf('kiwify') !== -1) gtag('event', 'click_kiwify', { link_url: href });
-      else if (href.indexOf('amazon.com') !== -1) gtag('event', 'click_afiliado_amazon', { link_url: href });
-      else if (href.indexOf('shopee') !== -1 || href.indexOf('shope.ee') !== -1) gtag('event', 'click_afiliado_shopee', { link_url: href });
-      else if (href.indexOf('meli.la') !== -1 || href.indexOf('mercadolivre') !== -1) gtag('event', 'click_afiliado_ml', { link_url: href });
-      else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) gtag('event', 'compartilhar_whatsapp', { link_url: href });
+      var posEl = a.closest('#vitrineTaf,#vitrineRedacao,#vitrineSimulado,#listaEnxoval,#ofertasDireita');
+      var vpos = posEl ? posEl.id : 'outro';
+      if (href.indexOf('kiwify') !== -1) gtag('event', 'click_kiwify', { link_url: href, vitrine_pos: vpos });
+      else if (href.indexOf('amazon.com') !== -1) gtag('event', 'click_afiliado_amazon', { link_url: href, vitrine_pos: vpos });
+      else if (href.indexOf('shopee') !== -1 || href.indexOf('shope.ee') !== -1) gtag('event', 'click_afiliado_shopee', { link_url: href, vitrine_pos: vpos });
+      else if (href.indexOf('meli.la') !== -1 || href.indexOf('mercadolivre') !== -1) gtag('event', 'click_afiliado_ml', { link_url: href, vitrine_pos: vpos });
+      else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) gtag('event', 'compartilhar_whatsapp', { link_url: href, vitrine_pos: vpos });
     });
   </script>
   <style>
@@ -672,6 +674,7 @@
         </div>
       </div>
       <div id="resultadoSim" style="display:none;margin-bottom:18px;"></div>
+      <div id="vitrineSimulado" style="margin-bottom:18px;"></div>
       <div id="listaSimulado" style="display:grid;gap:14px;"></div>
     </section>
 
@@ -2482,6 +2485,7 @@
       };
       renderCtx('vitrineTaf', '🏃 Equipamentos Recomendados para Treinar o TAF', 'Itens mais usados por candidatos aprovados na corrida, natação e barra fixa:', ['enx_tenis', 'enx_oculos', 'enx_relogio', 'enx_barra']);
       renderCtx('vitrineRedacao', '✍️ Kit Essencial para o Dia da Prova & Redação AOCP', 'Padrão exigido pela banca e itens de foco para simular a prova em casa:', ['enx_canetas', 'enx_caderneta', 'enx_protetor', 'enx_gshock']);
+      renderCtx('vitrineSimulado', '🎯 Equipamento de Foco para Simular a Prova em Casa', 'Prepare seu ambiente igual ao dia 28/02/2027 (caneta transparente, cronômetro e foco):', ['enx_canetas', 'enx_relogio', 'enx_protetor', 'enx_mochila']);
 
       cont.querySelectorAll('.status-pill').forEach(btn => {
         btn.addEventListener('click', () => {
