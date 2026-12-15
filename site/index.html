@@ -721,6 +721,7 @@
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">No checkout do Kit Completo na Kiwify você pode adicionar o <strong>Caderno Oficina de Redação (15 temas 100% inéditos + folha pautada de 20 linhas + redação modelo comentada na página seguinte + 50 repertórios)</strong> por apenas <strong>+R$ 19</strong> — sem repetir nenhum tema do portal nem do Kit de Simulados.</p>
         <button class="btn btn-gold" onclick="goView('kit')">Ver Kit Completo & Opção de Redação →</button>
       </div>
+      <div id="vitrineRedacao" style="margin-top:18px;"></div>
     </section>
 
     <!-- 7B. SIMULADOR TAF CBM PE -->
@@ -762,6 +763,7 @@
         </div>
         <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">Referência baseada no edital Soldado CBM PE (Instituto AOCP). Confira sempre eventuais atualizações de índices no edital vigente.</p>
       </div>
+      <div id="vitrineTaf" style="margin-top:18px;"></div>
     </section>
 
     <!-- 7C. ENXOVAL TÁTICO & TAF (COM LINKS ML / AMAZON / SHOPEE) -->
@@ -2437,6 +2439,49 @@
 
       const cont = document.getElementById('listaEnxoval');
       cont.innerHTML = htmlOut || '<div class="card"><p style="color:var(--muted);">Nenhum item neste filtro.</p></div>';
+
+      // Vitrines contextuais (Setor 5 - Afiliados): TAF e Redacao
+      const allEnx = cats.flatMap(c => c.itens.map(it => ({ ...it, _icone: c.icone })));
+      const renderCtx = (elId, titulo, sub, ids) => {
+        const box = document.getElementById(elId);
+        if (!box) return;
+        const picked = ids.map(id => allEnx.find(x => x.id === id)).filter(Boolean);
+        if (!picked.length) return;
+        box.innerHTML = `
+          <div class="card" style="border-color:rgba(245,158,11,0.3);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0;font-size:1rem;">${titulo}</h3>
+                <p style="margin:2px 0 0;font-size:0.8rem;color:var(--muted);">${sub}</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="goView('enxoval')">Ver Enxoval Completo →</button>
+            </div>
+            <div class="grid-2">
+              ${picked.map(it => {
+                const links = buildLinksAfiliado(it);
+                const thumb = it.img
+                  ? `<img class="prod-thumb-lg" src="${it.img}" alt="${it.nome}" loading="lazy" />`
+                  : `<div class="prod-thumb-fallback" style="width:48px;height:48px;">${it._icone}</div>`;
+                return `
+                  <div style="display:flex;gap:10px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px;">
+                    ${thumb}
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-weight:700;font-size:0.84rem;line-height:1.3;">${it.nome}</div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                        <a href="${links.ml}" target="_blank" rel="noopener" class="aff-btn aff-ml">ML</a>
+                        <a href="${links.amazon}" target="_blank" rel="noopener" class="aff-btn aff-amz">Amazon</a>
+                        <a href="${links.shopee}" target="_blank" rel="noopener" class="aff-btn aff-shp">Shopee</a>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      };
+      renderCtx('vitrineTaf', '🏃 Equipamentos Recomendados para Treinar o TAF', 'Itens mais usados por candidatos aprovados na corrida, natação e barra fixa:', ['enx_tenis', 'enx_oculos', 'enx_relogio', 'enx_barra']);
+      renderCtx('vitrineRedacao', '✍️ Kit Essencial para o Dia da Prova & Redação AOCP', 'Padrão exigido pela banca e itens de foco para simular a prova em casa:', ['enx_canetas', 'enx_caderneta', 'enx_protetor', 'enx_gshock']);
 
       cont.querySelectorAll('.status-pill').forEach(btn => {
         btn.addEventListener('click', () => {
