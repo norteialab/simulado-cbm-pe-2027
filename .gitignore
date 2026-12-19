@@ -8,3 +8,7 @@ videos_virais_v2/
 .tmp_viral_v2/
 videos_5_estilos/
 .tmp_5_estilos/
+media/raw/
+media/ready/*.mp4
+media/ready/*.mov
+automacoes/logs/

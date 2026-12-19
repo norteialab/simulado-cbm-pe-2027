@@ -15,10 +15,10 @@
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
       if (!a) return;
       var href = (a.getAttribute('href') || '').toLowerCase();
-      var posEl = a.closest('#vitrineTaf,#vitrineRedacao,#vitrineSimulado,#listaEnxoval,#ofertasDireita');
+      var posEl = a.closest('#vitrineTaf,#vitrineRedacao,#vitrineSimulado,#listaEnxoval,#listaOfertasDireita');
       var vpos = posEl ? posEl.id : 'outro';
       if (href.indexOf('kiwify') !== -1) gtag('event', 'click_kiwify', { link_url: href, vitrine_pos: vpos });
-      else if (href.indexOf('amazon.com') !== -1) gtag('event', 'click_afiliado_amazon', { link_url: href, vitrine_pos: vpos });
+      else if (href.indexOf('amazon.com') !== -1 || href.indexOf('amzn.to') !== -1) gtag('event', 'click_afiliado_amazon', { link_url: href, vitrine_pos: vpos });
       else if (href.indexOf('shopee') !== -1 || href.indexOf('shope.ee') !== -1) gtag('event', 'click_afiliado_shopee', { link_url: href, vitrine_pos: vpos });
       else if (href.indexOf('meli.la') !== -1 || href.indexOf('mercadolivre') !== -1) gtag('event', 'click_afiliado_ml', { link_url: href, vitrine_pos: vpos });
       else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) gtag('event', 'compartilhar_whatsapp', { link_url: href, vitrine_pos: vpos });
@@ -1816,6 +1816,7 @@
     /* CHECKOUT BUTTON & MODAL */
     document.getElementById('btnComprarKit').addEventListener('click', () => {
       if (LINK_KIWIFY) {
+        if (typeof gtag === 'function') gtag('event', 'click_kiwify', { link_url: LINK_KIWIFY, vitrine_pos: 'btnComprarKit' });
         window.open(LINK_KIWIFY, '_blank', 'noopener');
       } else {
         document.getElementById('modalCheckout').classList.add('open');
