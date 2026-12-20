@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Lanterna de cabeça</title>
+  <rect width="144" height="144" rx="22" fill="#edf0f5"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M7 9h10v7H7ZM7 11H3v3h4m10-3h4v3h-4m-5-3v3M9 5l1 2m5-2-1 2m-2-3v2" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#3b4b63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#3b4b63" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Lanterna de cabeça</text>
+</svg>

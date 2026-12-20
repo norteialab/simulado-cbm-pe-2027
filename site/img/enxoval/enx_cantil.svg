@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Cantil</title>
+  <rect width="144" height="144" rx="22" fill="#e9f3ef"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M9 4h6v3l4 3v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-7l4-3ZM9 7h6M8 12h8" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#20584b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#20584b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Cantil</text>
+</svg>

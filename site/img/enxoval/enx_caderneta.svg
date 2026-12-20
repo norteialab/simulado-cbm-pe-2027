@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Caderneta</title>
+  <rect width="144" height="144" rx="22" fill="#eaf3ff"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M5 3h14v18H5ZM8 3v18m3-13h5m-5 4h5" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#245887" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#245887" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Caderneta</text>
+</svg>

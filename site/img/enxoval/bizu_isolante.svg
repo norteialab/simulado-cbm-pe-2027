@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Isolante térmico</title>
+  <rect width="144" height="144" rx="22" fill="#edf0f5"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M7 4h11a3 3 0 0 1 3 3v13H7a4 4 0 0 1 0-8h11V7a3 3 0 0 0-3-3M7 16h14M3 16V8a4 4 0 0 1 4-4" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#3b4b63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#3b4b63" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Isolante térmico</text>
+</svg>

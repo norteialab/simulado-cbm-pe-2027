@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Nécessaire com gancho</title>
+  <rect width="144" height="144" rx="22" fill="#edf0f5"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M10 4a2 2 0 1 1 2 2v3m-6 3 6-3 6 3M4 12h16v9H4Zm0 4h16m-6 0v2" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#3b4b63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#3b4b63" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Nécessaire com gancho</text>
+</svg>

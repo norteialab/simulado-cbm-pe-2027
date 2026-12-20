@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Secador de coturno</title>
+  <rect width="144" height="144" rx="22" fill="#edf0f5"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M5 3h9v8l6 3 1 5H4v-5l1-3Zm0 13h15M8 6h3m-3 3h3m3-4 4-2m-3 5h5" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#3b4b63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#3b4b63" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Secador de coturno</text>
+</svg>

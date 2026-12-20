@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Caderno de erros</title>
+  <rect width="144" height="144" rx="22" fill="#edf0f5"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M6 3h13v18H6ZM4 7h4m-4 5h4m-4 5h4m3-10h5m-5 4h5" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#3b4b63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#3b4b63" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Caderno de erros</text>
+</svg>

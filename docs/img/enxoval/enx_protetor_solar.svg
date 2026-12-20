@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Protetor solar</title>
+  <rect width="144" height="144" rx="22" fill="#fff4df"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M3 6h9l-2 12H5ZM5 18h5v3H5Zm10-8h6m-3-3v6m-2-5 4 4m0-4-4 4" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#754618" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#754618" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Protetor solar</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Luva de vaqueta</title>
+  <rect width="144" height="144" rx="22" fill="#e9f3ef"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M7 20 3 12l2-2 3 3V5h3v6-8h3v8-6h3v7-4h3v8l-3 4Z" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#20584b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#20584b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Luva de vaqueta</text>
+</svg>

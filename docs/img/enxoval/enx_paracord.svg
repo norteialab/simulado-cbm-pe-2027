@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Paracord</title>
+  <rect width="144" height="144" rx="22" fill="#e9f3ef"/>
+  <circle cx="72" cy="60" r="43" fill="#fff" fill-opacity=".7"/>
+  <path d="M20 7c0-4-16-4-16 0s16 4 16 0v8c0 4-16 4-16 0V7m0 4c0 4 16 4 16 0m-3 7 3 3h2" transform="translate(40.8 28.8) scale(2.6)" fill="none" stroke="#20584b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="123" text-anchor="middle" fill="#20584b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Paracord</text>
+</svg>
