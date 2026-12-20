@@ -2508,7 +2508,7 @@
       const cfg = (enxovalData && enxovalData.afiliados_config) || {};
       const q = encodeURIComponent(item.busca || item.nome);
       const qDash = encodeURIComponent((item.busca || item.nome).replace(/\s+/g, '-'));
-      const ml = item.url_ml || `https://lista.mercadolivre.com.br/${qDash}`;
+      const ml = item.url_ml || '';
       const amzBase = item.url_amazon || `https://www.amazon.com.br/s?k=${q}`;
       const amz = cfg.amazon_tag && !amzBase.includes('tag=') ? `${amzBase}${amzBase.includes('?') ? '&' : '?'}tag=${encodeURIComponent(cfg.amazon_tag)}` : amzBase;
       const shpRaw = item.url_shopee || `https://shopee.com.br/search?keyword=${q}`;
@@ -2523,7 +2523,7 @@
     function botoesLojas(links) {
       return `<div class="aff-btns">
         <a class="aff-btn aff-amz" href="${links.amz}" target="_blank" rel="noopener sponsored">Amazon</a>
-        <a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+        ${links.ml ? `<a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">Mercado Livre</a>` : ''}
         <a class="aff-btn aff-shp" href="${links.shp}" target="_blank" rel="noopener sponsored">Shopee</a>
       </div>`;
     }
@@ -2628,7 +2628,7 @@
               <div style="font-size:0.66rem;color:var(--gold);font-weight:800;text-transform:uppercase;">${item.tag.split(' • ~R$')[0]}</div>
               <div style="font-size:0.78rem;font-weight:700;color:#fff;margin-top:2px;line-height:1.28;">${item.nome}</div>
               <div class="aff-btns">
-                <a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">ML</a>
+                ${links.ml ? `<a class="aff-btn aff-ml" href="${links.ml}" target="_blank" rel="noopener sponsored">ML</a>` : ''}
                 <a class="aff-btn aff-amz" href="${links.amz}" target="_blank" rel="noopener sponsored">Amazon</a>
                 <a class="aff-btn aff-shp" href="${links.shp}" target="_blank" rel="noopener sponsored">Shopee</a>
               </div>
@@ -2807,7 +2807,7 @@
         fetch('./redacoes_site.json').then(r => r.json()),
         fetch('./edital_revisao.json').then(r => r.json()),
         fetch('./motivacao_diaria.json').then(r => r.json()).catch(() => []),
-        fetch('./enxoval_afiliados.json?v=20261220b', { cache: 'no-store' }).then(r => r.json()).catch(() => null),
+        fetch('./enxoval_afiliados.json?v=20261220c', { cache: 'no-store' }).then(r => r.json()).catch(() => null),
         fetch('./charlie_mike.json').then(r => r.json()).catch(() => ({ videos: [] })),
         fetch('./flashcards.json').then(r => r.json()).catch(() => []),
       ]);
