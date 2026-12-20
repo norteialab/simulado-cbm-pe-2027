@@ -2802,7 +2802,7 @@
         fetch('./redacoes_site.json').then(r => r.json()),
         fetch('./edital_revisao.json').then(r => r.json()),
         fetch('./motivacao_diaria.json').then(r => r.json()).catch(() => []),
-        fetch('./enxoval_afiliados.json').then(r => r.json()).catch(() => null),
+        fetch('./enxoval_afiliados.json?v=20261220', { cache: 'no-store' }).then(r => r.json()).catch(() => null),
         fetch('./charlie_mike.json').then(r => r.json()).catch(() => ({ videos: [] })),
         fetch('./flashcards.json').then(r => r.json()).catch(() => []),
       ]);
