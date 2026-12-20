@@ -1,0 +1,28 @@
+{
+  "pecas": [
+    {
+      "tipo": "video",
+      "modo": "amplo",
+      "saida": "exemplo_amplo_rotina.mp4",
+      "broll": "trend_01_pov_despertador.mp4",
+      "legendas": [
+        "Como retomar a rotina de estudos?",
+        "Reserve um horário que caiba no seu dia.",
+        "Resolva algumas questões e anote os erros mais frequentes.",
+        "Marque a próxima revisão no calendário."
+      ]
+    },
+    {
+      "tipo": "video",
+      "modo": "cbmpe",
+      "saida": "exemplo_cbmpe_tres_blocos.mp4",
+      "broll": "broll_04_mesa_noturna.mp4",
+      "legendas": [
+        "Como você está nos três blocos?",
+        "Confira os critérios de pontuação no edital.",
+        "Faça um simulado e compare o desempenho em cada bloco.",
+        "Priorize o bloco com menos acertos."
+      ]
+    }
+  ]
+}

@@ -12,3 +12,6 @@ media/raw/
 media/ready/*.mp4
 media/ready/*.mov
 automacoes/logs/
+automacoes/secrets/
+*client_secret*.json
+*youtube_token*.json
