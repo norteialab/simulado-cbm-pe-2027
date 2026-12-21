@@ -61,105 +61,1059 @@
       "nome": "1. Preparação para o TAF (Uso Imediato)",
       "icone": "🏃",
       "itens": [
-        { "id": "enx_tenis", "nome": "Tênis de Corrida Leve Olympikus Proof 3 (2.400m TAF)", "qtd_padrao": 1, "obs": "Amacie antes do TAF para evitar bolhas.", "busca": "tenis corrida olympikus proof 3 preto", "img": "https://http2.mlstatic.com/D_Q_NP_2X_857221-MLB115645408362_092026-E-tenis-esportivo-masculino-olympikus-proof-3-leve-original.webp", "url_ml": "https://meli.la/1eAXugd", "url_amazon": "", "url_shopee": "", "faixas": ["140–230", "260–450"], "busca_prem": "tenis corrida olympikus corre 4 amortecimento" },
-        { "id": "enx_oculos", "nome": "Kit Natação 5 Peças: Óculos Antiembaçante + Touca Silicone", "qtd_padrao": 1, "obs": "Essencial para os 100m do TAF e salvamento aquático.", "busca": "kit oculos natacao antiembaçante touca silicone preto", "img": "https://http2.mlstatic.com/D_Q_NP_2X_769816-MLA123517943945_122026-E.webp", "url_ml": "https://meli.la/2bcvkbo", "url_amazon": "", "url_shopee": "", "faixas": ["35–85", "110–200"], "busca_prem": "kit oculos speedo antiembacante touca silicone natacao" },
-        { "id": "enx_relogio", "nome": "Relógio Digital Esportivo Preto à Prova d'Água (Custo-Benefício)", "qtd_padrao": 1, "obs": "Modelo discreto com cronômetro e LED.", "busca": "relogio digital esportivo preto a prova dagua cronometro", "img": "https://http2.mlstatic.com/D_Q_NP_2X_897197-MLB118967034136_112026-E--relogio-masculino-esportivo-c-shock-a-prova-dagua-led-alarme.webp", "url_ml": "https://meli.la/2dGGFw6", "url_amazon": "", "url_shopee": "", "faixas": ["40–90", "110–200"], "busca_prem": "relogio casio w-800h cronometro 100m" },
-        { "id": "enx_gshock", "nome": "Relógio Casio G-Shock DW-5600 200m (Opção Durabilidade Máxima)", "qtd_padrao": 1, "obs": "Resistente à água e a impactos no uso diário.", "busca": "relogio casio g-shock dw-5600 preto", "img": "https://http2.mlstatic.com/D_Q_NP_2X_706172-MLA99515765974_112025-E.webp", "url_ml": "https://meli.la/1FQ42Tu", "url_amazon": "", "url_shopee": "", "faixas": ["110–200", "400–700"], "busca_prem": "relogio casio g-shock dw-5600 preto", "busca_eco": "relogio casio w-800h digital preto cronometro" },
-        { "id": "enx_barra", "nome": "Luva / Grip de Proteção para Treino de Barra Fixa", "qtd_padrao": 1, "obs": "Para treinar barra dinâmica ou isometria sem rasgar as mãos.", "busca": "grip luva treino barra fixa crossfit", "img": "img/enxoval/enx_barra.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–60", "90–170"], "busca_prem": "grip barra fixa couro 3 furos reforcado" },
-        { "id": "enx_sunga_maio", "nome": "Sunga Preta (Masc.) ou Maiô/Macaquinho de Natação Preto (Fem.)", "qtd_padrao": 2, "obs": "Obrigatório no TAF (100m natação) e nas instruções aquáticas do curso.", "busca": "sunga natacao preta maio natacao preto liso", "img": "img/enxoval/enx_sunga_maio.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["40–85", "110–220"], "busca_prem": "speedo sunga ou maio preto natacao resistente cloro" },
-        { "id": "enx_shorts_termico", "nome": "Shorts Térmico / Bermuda de Compressão Preta (Segunda Pele)", "qtd_padrao": 3, "obs": "Usado sob o calção de TFM para evitar assaduras em corridas e marchas.", "busca": "bermuda compressao termica preta segunda pele corrida", "img": "img/enxoval/enx_shorts_termico.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["30–65", "80–150"], "busca_prem": "bermuda compressao segunda pele lupo sport preta" }
+        {
+          "id": "enx_tenis",
+          "nome": "Tênis de Corrida Leve Olympikus Proof 3 (2.400m TAF)",
+          "qtd_padrao": 1,
+          "obs": "Amacie antes do TAF para evitar bolhas.",
+          "busca": "tenis corrida olympikus proof 3 preto",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_857221-MLB115645408362_092026-E-tenis-esportivo-masculino-olympikus-proof-3-leve-original.webp",
+          "url_ml": "https://meli.la/1eAXugd",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "140–230",
+            "260–450"
+          ],
+          "busca_prem": "tenis corrida olympikus corre 4 amortecimento"
+        },
+        {
+          "id": "enx_oculos",
+          "nome": "Kit Natação 5 Peças: Óculos Antiembaçante + Touca Silicone",
+          "qtd_padrao": 1,
+          "obs": "Essencial para os 100m do TAF e salvamento aquático.",
+          "busca": "kit oculos natacao antiembaçante touca silicone preto",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_769816-MLA123517943945_122026-E.webp",
+          "url_ml": "https://meli.la/2bcvkbo",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "35–85",
+            "110–200"
+          ],
+          "busca_prem": "kit oculos speedo antiembacante touca silicone natacao"
+        },
+        {
+          "id": "enx_relogio",
+          "nome": "Relógio Digital Esportivo Preto à Prova d'Água (Custo-Benefício)",
+          "qtd_padrao": 1,
+          "obs": "Modelo discreto com cronômetro e LED.",
+          "busca": "relogio digital esportivo preto a prova dagua cronometro",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_897197-MLB118967034136_112026-E--relogio-masculino-esportivo-c-shock-a-prova-dagua-led-alarme.webp",
+          "url_ml": "https://meli.la/2dGGFw6",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "40–90",
+            "110–200"
+          ],
+          "busca_prem": "relogio casio w-800h cronometro 100m"
+        },
+        {
+          "id": "enx_gshock",
+          "nome": "Relógio Casio G-Shock DW-5600 200m (Opção Durabilidade Máxima)",
+          "qtd_padrao": 1,
+          "obs": "Resistente à água e a impactos no uso diário.",
+          "busca": "relogio casio g-shock dw-5600 preto",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_706172-MLA99515765974_112025-E.webp",
+          "url_ml": "https://meli.la/1FQ42Tu",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "110–200",
+            "400–700"
+          ],
+          "busca_prem": "relogio casio g-shock dw-5600 preto",
+          "busca_eco": "relogio casio w-800h digital preto cronometro"
+        },
+        {
+          "id": "enx_barra",
+          "nome": "Luva / Grip de Proteção para Treino de Barra Fixa",
+          "qtd_padrao": 1,
+          "obs": "Para treinar barra dinâmica ou isometria sem rasgar as mãos.",
+          "busca": "grip luva treino barra fixa crossfit",
+          "img": "img/enxoval/enx_barra.svg",
+          "url_ml": "https://meli.la/2WowXsi",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–60",
+            "90–170"
+          ],
+          "busca_prem": "grip barra fixa couro 3 furos reforcado"
+        },
+        {
+          "id": "enx_sunga_maio",
+          "nome": "Sunga Preta (Masc.) ou Maiô/Macaquinho de Natação Preto (Fem.)",
+          "qtd_padrao": 2,
+          "obs": "Obrigatório no TAF (100m natação) e nas instruções aquáticas do curso.",
+          "busca": "sunga natacao preta maio natacao preto liso",
+          "img": "img/enxoval/enx_sunga_maio.svg",
+          "url_ml": "https://meli.la/2nEAEp7",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "40–85",
+            "110–220"
+          ],
+          "busca_prem": "speedo sunga ou maio preto natacao resistente cloro"
+        },
+        {
+          "id": "enx_shorts_termico",
+          "nome": "Shorts Térmico / Bermuda de Compressão Preta (Segunda Pele)",
+          "qtd_padrao": 3,
+          "obs": "Usado sob o calção de TFM para evitar assaduras em corridas e marchas.",
+          "busca": "bermuda compressao termica preta segunda pele corrida",
+          "img": "img/enxoval/enx_shorts_termico.svg",
+          "url_ml": "https://meli.la/1FuguHD",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "30–65",
+            "80–150"
+          ],
+          "busca_prem": "bermuda compressao segunda pele lupo sport preta"
+        }
       ]
     },
     {
       "nome": "2. Vestuário de Adaptação, TFM & Agasalhos",
       "icone": "👕",
       "itens": [
-        { "id": "enx_jeans", "nome": "Calça Jeans Azul Escuro Tradicional (Corte Reto, Sem Rasgos)", "qtd_padrao": 2, "obs": "Padrão de apresentação civil e semana de adaptação no curso.", "busca": "calca jeans azul escuro corte reto tradicional sem rasgos", "img": "img/enxoval/enx_jeans.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["80–150", "180–320"], "busca_prem": "calca jeans azul escuro reta wrangler sem rasgos" },
-        { "id": "enx_camiseta_branca", "nome": "Camiseta Branca Gola Careca Lisa (100% Algodão / Dry Fit)", "qtd_padrao": 5, "obs": "Sem estampas; usada na adaptação e sob a gandola.", "busca": "kit camiseta branca lisa gola careca algodao", "img": "img/enxoval/enx_camiseta_branca.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["65–115", "130–220"], "busca_prem": "kit camisetas brancas gola careca algodao penteado" },
-        { "id": "enx_camiseta_tfm", "nome": "Camiseta Vermelha TFM / Camisa UV Proteção Solar (Lisa)", "qtd_padrao": 4, "obs": "Para TFM e instruções ao ar livre (confirme modelo oficial na matrícula).", "busca": "camiseta dry fit vermelha lisa protecao uv", "img": "img/enxoval/enx_camiseta_tfm.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["30–60", "75–150"], "busca_prem": "camiseta vermelha lisa protecao uv 50 dry fit" },
-        { "id": "enx_calcao_tfm", "nome": "Calção / Bermuda de Tactel para TFM (Vermelho ou Preto)", "qtd_padrao": 3, "obs": "Leve e de secagem rápida para educação física diária.", "busca": "calcao tactel masculino esporte vermelho preto", "img": "img/enxoval/enx_calcao_tfm.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–55", "70–130"], "busca_prem": "bermuda esportiva tactel secagem rapida com forro" },
-        { "id": "enx_moletom", "nome": "Moletom / Conjunto de Agasalho Liso (Preto ou Vermelho)", "qtd_padrao": 1, "obs": "Item específico para noites frias, formaturas e deslocamentos (link genérico para referência).", "busca": "moletom liso preto agasalho esportivo sem estampa", "img": "img/enxoval/enx_moletom.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["65–120", "150–280"], "busca_prem": "conjunto moletom liso flanelado reforcado" },
-        { "id": "enx_cinto_lona", "nome": "Cinto Tático de Lona / Cadarço Preto com Fivela Preta", "qtd_padrao": 2, "obs": "Para uso diário com jeans ou uniforme.", "busca": "cinto tatico lona preto fivela preta", "img": "img/enxoval/enx_cinto_lona.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["20–45", "55–110"], "busca_prem": "cinto lona tatico preto fivela metal reforcada" },
-        { "id": "enx_gorro", "nome": "Gorro / Boné Tático Liso (Preto ou Vermelho)", "qtd_padrao": 1, "obs": "Proteção solar em instruções externas (o oficial com brasão é adquirido na matrícula).", "busca": "bone tatico liso preto vermelho", "img": "img/enxoval/enx_gorro.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["20–45", "55–100"], "busca_prem": "bone esportivo liso uv 50 preto vermelho" },
-        { "id": "enx_chinelo", "nome": "Chinelo de Borracha Preto Liso (Alojamento & Banho)", "qtd_padrao": 1, "obs": "Uso obrigatório no banho e circulação interna no alojamento.", "busca": "chinelo borracha preto liso tradicional", "img": "img/enxoval/enx_chinelo.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["20–45", "50–85"], "busca_prem": "chinelo preto havaianas top antiderrapante" },
-        { "id": "enx_fem_top", "nome": "[Efetivo Feminino] Top Esportivo Preto Reforçado + Rede de Coque e Grampos Pretos", "qtd_padrao": 3, "obs": "Padrão de apresentação pessoal feminina em TFM e serviço.", "busca": "top esportivo preto reforcado rede coque grampo preto", "img": "img/enxoval/enx_fem_top.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["40–75", "95–170"], "busca_prem": "top esportivo alto impacto preto lupo" }
+        {
+          "id": "enx_jeans",
+          "nome": "Calça Jeans Azul Escuro Tradicional (Corte Reto, Sem Rasgos)",
+          "qtd_padrao": 2,
+          "obs": "Padrão de apresentação civil e semana de adaptação no curso.",
+          "busca": "calca jeans azul escuro corte reto tradicional sem rasgos",
+          "img": "img/enxoval/enx_jeans.svg",
+          "url_ml": "https://meli.la/2iBkhyD",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "80–150",
+            "180–320"
+          ],
+          "busca_prem": "calca jeans azul escuro reta wrangler sem rasgos"
+        },
+        {
+          "id": "enx_camiseta_branca",
+          "nome": "Camiseta Branca Gola Careca Lisa (100% Algodão / Dry Fit)",
+          "qtd_padrao": 5,
+          "obs": "Sem estampas; usada na adaptação e sob a gandola.",
+          "busca": "kit camiseta branca lisa gola careca algodao",
+          "img": "img/enxoval/enx_camiseta_branca.svg",
+          "url_ml": "https://meli.la/2v2Xtc6",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "65–115",
+            "130–220"
+          ],
+          "busca_prem": "kit camisetas brancas gola careca algodao penteado"
+        },
+        {
+          "id": "enx_camiseta_tfm",
+          "nome": "Camiseta Vermelha TFM / Camisa UV Proteção Solar (Lisa)",
+          "qtd_padrao": 4,
+          "obs": "Para TFM e instruções ao ar livre (confirme modelo oficial na matrícula).",
+          "busca": "camiseta dry fit vermelha lisa protecao uv",
+          "img": "img/enxoval/enx_camiseta_tfm.svg",
+          "url_ml": "https://meli.la/14KTNVx",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "30–60",
+            "75–150"
+          ],
+          "busca_prem": "camiseta vermelha lisa protecao uv 50 dry fit"
+        },
+        {
+          "id": "enx_calcao_tfm",
+          "nome": "Calção / Bermuda de Tactel para TFM (Vermelho ou Preto)",
+          "qtd_padrao": 3,
+          "obs": "Leve e de secagem rápida para educação física diária.",
+          "busca": "calcao tactel masculino esporte vermelho preto",
+          "img": "img/enxoval/enx_calcao_tfm.svg",
+          "url_ml": "https://meli.la/1MxhU31",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–55",
+            "70–130"
+          ],
+          "busca_prem": "bermuda esportiva tactel secagem rapida com forro"
+        },
+        {
+          "id": "enx_moletom",
+          "nome": "Moletom / Conjunto de Agasalho Liso (Preto ou Vermelho)",
+          "qtd_padrao": 1,
+          "obs": "Item específico para noites frias, formaturas e deslocamentos (link genérico para referência).",
+          "busca": "moletom liso preto agasalho esportivo sem estampa",
+          "img": "img/enxoval/enx_moletom.svg",
+          "url_ml": "https://meli.la/2AH2uwB",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "65–120",
+            "150–280"
+          ],
+          "busca_prem": "conjunto moletom liso flanelado reforcado"
+        },
+        {
+          "id": "enx_cinto_lona",
+          "nome": "Cinto Tático de Lona / Cadarço Preto com Fivela Preta",
+          "qtd_padrao": 2,
+          "obs": "Para uso diário com jeans ou uniforme.",
+          "busca": "cinto tatico lona preto fivela preta",
+          "img": "img/enxoval/enx_cinto_lona.svg",
+          "url_ml": "https://meli.la/1UnAwLy",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "20–45",
+            "55–110"
+          ],
+          "busca_prem": "cinto lona tatico preto fivela metal reforcada"
+        },
+        {
+          "id": "enx_gorro",
+          "nome": "Gorro / Boné Tático Liso (Preto ou Vermelho)",
+          "qtd_padrao": 1,
+          "obs": "Proteção solar em instruções externas (o oficial com brasão é adquirido na matrícula).",
+          "busca": "bone tatico liso preto vermelho",
+          "img": "img/enxoval/enx_gorro.svg",
+          "url_ml": "https://meli.la/1GDzSXm",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "20–45",
+            "55–100"
+          ],
+          "busca_prem": "bone esportivo liso uv 50 preto vermelho"
+        },
+        {
+          "id": "enx_chinelo",
+          "nome": "Chinelo de Borracha Preto Liso (Alojamento & Banho)",
+          "qtd_padrao": 1,
+          "obs": "Uso obrigatório no banho e circulação interna no alojamento.",
+          "busca": "chinelo borracha preto liso tradicional",
+          "img": "img/enxoval/enx_chinelo.svg",
+          "url_ml": "https://meli.la/28fgfp3",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "20–45",
+            "50–85"
+          ],
+          "busca_prem": "chinelo preto havaianas top antiderrapante"
+        },
+        {
+          "id": "enx_fem_top",
+          "nome": "[Efetivo Feminino] Top Esportivo Preto Reforçado + Rede de Coque e Grampos Pretos",
+          "qtd_padrao": 3,
+          "obs": "Padrão de apresentação pessoal feminina em TFM e serviço.",
+          "busca": "top esportivo preto reforcado rede coque grampo preto",
+          "img": "img/enxoval/enx_fem_top.svg",
+          "url_ml": "https://meli.la/1mLBY3x",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "40–75",
+            "95–170"
+          ],
+          "busca_prem": "top esportivo alto impacto preto lupo"
+        }
       ]
     },
     {
       "nome": "3. Equipamentos Táticos, EPIs & Instrução de Campo",
       "icone": "🎒",
       "itens": [
-        { "id": "enx_mochila", "nome": "Mochila Tática 40L Impermeável Preta", "qtd_padrao": 1, "obs": "Alta resistência para toda a rotina do curso de formação.", "busca": "mochila tatica preta impermeavel 40l", "img": "https://http2.mlstatic.com/D_Q_NP_2X_717211-MLA95961973683_102025-E.webp", "url_ml": "https://meli.la/2vCPU2u", "url_amazon": "", "url_shopee": "", "faixas": ["95–170", "220–390"], "busca_prem": "mochila tatica 40l cordura resistente agua preta" },
-        { "id": "enx_lanterna", "nome": "Lanterna Tática LED Compacta Recarregável", "qtd_padrao": 1, "obs": "Alumínio resistente à água com zoom, uso noturno e vistorias.", "busca": "lanterna tatica led compacta preta recarregavel", "img": "https://http2.mlstatic.com/D_Q_NP_2X_924183-MLA109106577905_032026-E.webp", "url_ml": "https://meli.la/1Uaor8v", "url_amazon": "", "url_shopee": "", "faixas": ["25–60", "80–180"], "busca_prem": "lanterna led recarregavel aluminio ipx6 usb c" },
-        { "id": "enx_canivete", "nome": "Alicate Multifuncional Dobrável 25 Funções com Bolsa", "qtd_padrao": 1, "obs": "Útil para instruções de campo e reparos rápidos.", "busca": "alicate multifuncional canivete tatico inox", "img": "https://http2.mlstatic.com/D_Q_NP_2X_878752-MLA99587874412_122025-E.webp", "url_ml": "https://meli.la/2JcEahh", "url_amazon": "", "url_shopee": "", "faixas": ["45–95", "140–280"], "busca_prem": "alicate multifuncional inox travas com bolsa" },
-        { "id": "enx_cantil", "nome": "Cantil Tático com Caneco ou Garrafa Térmica Preta", "qtd_padrao": 1, "obs": "Hidratação constante durante TFM e instruções.", "busca": "cantil tatico com caneco aluminio preto", "img": "img/enxoval/enx_cantil.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["35–70", "110–200"], "busca_prem": "garrafa termica inox preta parede dupla 1l" },
-        { "id": "enx_paracord", "nome": "Corda Paracord 550 Preta (para treino de nós)", "qtd_padrao": 1, "obs": "Ideal para praticar nós e amarrações operacionais.", "busca": "corda paracord 550 preto 15 metros", "img": "img/enxoval/enx_paracord.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["20–45", "60–105"], "busca_prem": "corda paracord 550 nylon 7 filamentos 30 metros" },
-        { "id": "enx_luva_vaqueta", "nome": "Luva de Vaqueta / Raspa para Salvamento e Cordas (EPI)", "qtd_padrao": 1, "obs": "Proteção das mãos em rapel, salvamento em altura e instruções práticas.", "busca": "luva vaqueta raspa couro protecao salvamento", "img": "img/enxoval/enx_luva_vaqueta.svg", "url_ml": "https://meli.la/2DeNHza", "url_amazon": "", "url_shopee": "", "faixas": ["20–45", "55–110"], "busca_prem": "luva vaqueta reforco palma com ca" },
-        { "id": "enx_oculos_epi", "nome": "Óculos de Proteção Individual Incolor Antirrisco (EPI / APH)", "qtd_padrao": 1, "obs": "Usado em instruções de APH, corte e salvamento.", "busca": "oculos protecao individual incolor epi antirrisco", "img": "img/enxoval/enx_oculos_epi.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["12–30", "40–85"], "busca_prem": "oculos protecao incolor antiembacante antirrisco com ca" },
-        { "id": "enx_apito", "nome": "Apito / Resgate Fox 40 Preto com Cordão", "qtd_padrao": 1, "obs": "Sinalização em instruções de campo e salvamento aquático.", "busca": "apito fox 40 preto com cordao resgate", "img": "img/enxoval/enx_apito.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–50", "60–100"], "busca_prem": "apito fox 40 sonik blast preto cordao" }
+        {
+          "id": "enx_mochila",
+          "nome": "Mochila Tática 40L Impermeável Preta",
+          "qtd_padrao": 1,
+          "obs": "Alta resistência para toda a rotina do curso de formação.",
+          "busca": "mochila tatica preta impermeavel 40l",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_717211-MLA95961973683_102025-E.webp",
+          "url_ml": "https://meli.la/2vCPU2u",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "95–170",
+            "220–390"
+          ],
+          "busca_prem": "mochila tatica 40l cordura resistente agua preta"
+        },
+        {
+          "id": "enx_lanterna",
+          "nome": "Lanterna Tática LED Compacta Recarregável",
+          "qtd_padrao": 1,
+          "obs": "Alumínio resistente à água com zoom, uso noturno e vistorias.",
+          "busca": "lanterna tatica led compacta preta recarregavel",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_924183-MLA109106577905_032026-E.webp",
+          "url_ml": "https://meli.la/1Uaor8v",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–60",
+            "80–180"
+          ],
+          "busca_prem": "lanterna led recarregavel aluminio ipx6 usb c"
+        },
+        {
+          "id": "enx_canivete",
+          "nome": "Alicate Multifuncional Dobrável 25 Funções com Bolsa",
+          "qtd_padrao": 1,
+          "obs": "Útil para instruções de campo e reparos rápidos.",
+          "busca": "alicate multifuncional canivete tatico inox",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_878752-MLA99587874412_122025-E.webp",
+          "url_ml": "https://meli.la/2JcEahh",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "45–95",
+            "140–280"
+          ],
+          "busca_prem": "alicate multifuncional inox travas com bolsa"
+        },
+        {
+          "id": "enx_cantil",
+          "nome": "Cantil Tático com Caneco ou Garrafa Térmica Preta",
+          "qtd_padrao": 1,
+          "obs": "Hidratação constante durante TFM e instruções.",
+          "busca": "cantil tatico com caneco aluminio preto",
+          "img": "img/enxoval/enx_cantil.svg",
+          "url_ml": "https://meli.la/1k5nt9J",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "35–70",
+            "110–200"
+          ],
+          "busca_prem": "garrafa termica inox preta parede dupla 1l"
+        },
+        {
+          "id": "enx_paracord",
+          "nome": "Corda Paracord 550 Preta (para treino de nós)",
+          "qtd_padrao": 1,
+          "obs": "Ideal para praticar nós e amarrações operacionais.",
+          "busca": "corda paracord 550 preto 15 metros",
+          "img": "img/enxoval/enx_paracord.svg",
+          "url_ml": "https://meli.la/14yNv6H",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "20–45",
+            "60–105"
+          ],
+          "busca_prem": "corda paracord 550 nylon 7 filamentos 30 metros"
+        },
+        {
+          "id": "enx_luva_vaqueta",
+          "nome": "Luva de Vaqueta / Raspa para Salvamento e Cordas (EPI)",
+          "qtd_padrao": 1,
+          "obs": "Proteção das mãos em rapel, salvamento em altura e instruções práticas.",
+          "busca": "luva vaqueta raspa couro protecao salvamento",
+          "img": "img/enxoval/enx_luva_vaqueta.svg",
+          "url_ml": "https://meli.la/2DeNHza",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "20–45",
+            "55–110"
+          ],
+          "busca_prem": "luva vaqueta reforco palma com ca"
+        },
+        {
+          "id": "enx_oculos_epi",
+          "nome": "Óculos de Proteção Individual Incolor Antirrisco (EPI / APH)",
+          "qtd_padrao": 1,
+          "obs": "Usado em instruções de APH, corte e salvamento.",
+          "busca": "oculos protecao individual incolor epi antirrisco",
+          "img": "img/enxoval/enx_oculos_epi.svg",
+          "url_ml": "https://meli.la/1mWQEvK",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "12–30",
+            "40–85"
+          ],
+          "busca_prem": "oculos protecao incolor antiembacante antirrisco com ca"
+        },
+        {
+          "id": "enx_apito",
+          "nome": "Apito / Resgate Fox 40 Preto com Cordão",
+          "qtd_padrao": 1,
+          "obs": "Sinalização em instruções de campo e salvamento aquático.",
+          "busca": "apito fox 40 preto com cordao resgate",
+          "img": "img/enxoval/enx_apito.svg",
+          "url_ml": "https://meli.la/2abbX2f",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–50",
+            "60–100"
+          ],
+          "busca_prem": "apito fox 40 sonik blast preto cordao"
+        }
       ]
     },
     {
       "nome": "4. Coturno, Manutenção & Revista de Armário",
       "icone": "🥾",
       "itens": [
-        { "id": "enx_coturno", "nome": "Coturno Preto Regulamentar (Couro + Zíper Lateral)", "qtd_padrao": 1, "obs": "Peça central do curso — compre com folga para usar com meia grossa e amaciar antes.", "busca": "coturno preto couro leve ziper lateral", "img": "img/enxoval/enx_coturno.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["140–230", "280–500"], "busca_prem": "coturno preto couro ziper lateral solado borracha costurado" },
-        { "id": "enx_engraxe", "nome": "Kit Manutenção e Limpeza de Coturno (Graxa + Escova + Flanela)", "qtd_padrao": 1, "obs": "Obrigatório para manter o coturno no padrão de revista.", "busca": "kit engraxe coturno graxa preta escova flanela", "img": "https://http2.mlstatic.com/D_Q_NP_2X_846734-MLB122104288765_112026-E--kit-manutencao-e-limpeza-de-coturno-tatico-supremo.webp", "url_ml": "https://meli.la/2pzpK4e", "url_amazon": "", "url_shopee": "", "faixas": ["22–50", "60–110"], "busca_prem": "kit limpeza coturno graxa preta escova crina flanela" },
-        { "id": "enx_meias", "nome": "Meias Esportivas Brancas (TFM) + Meias Pretas Cano Alto (Coturno)", "qtd_padrao": 6, "obs": "Leve sobressalentes para marchas e TFM diário.", "busca": "kit meias cano alto reforçadas algodao preta branca", "img": "img/enxoval/enx_meias.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["28–55", "65–120"], "busca_prem": "kit meias esportivas algodao reforcado cano alto branca preta" },
-        { "id": "enx_costura", "nome": "Kit Costura Portátil (Linhas Preta/Branca/Vermelha/Caqui + Agulhas)", "qtd_padrao": 1, "obs": "Reparos de emergência em botões e costuras.", "busca": "kit costura portatil viagem linhas agulhas tesoura", "img": "img/enxoval/enx_costura.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["15–35", "45–80"], "busca_prem": "kit costura viagem estojo completo tesoura metal" },
-        { "id": "enx_organizador", "nome": "Organizadores Transparentes com Zíper / Nécessaire", "qtd_padrao": 3, "obs": "Padrão de organização de armário e mochila.", "busca": "kit organizador mala transparente ziper necessaire", "img": "img/enxoval/enx_organizador.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["22–50", "65–120"], "busca_prem": "kit organizador transparente pvc ziper reforcado" },
-        { "id": "enx_cabides", "nome": "Cabides Pretos Padronizados Reforçados", "qtd_padrao": 10, "obs": "Padronização de armário no alojamento.", "busca": "kit 10 cabides pretos reforçados plastico", "img": "img/enxoval/enx_cabides.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–55", "65–120"], "busca_prem": "kit 10 cabides pretos aveludados reforcados" },
-        { "id": "enx_cadeado", "nome": "Cadeado de Latão 30mm/35mm com Chaves Reservas (Armário)", "qtd_padrao": 2, "obs": "Segurança obrigatória para o armário individual do alojamento.", "busca": "cadeado latao 35mm com chaves armario", "img": "img/enxoval/enx_cadeado.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–50", "55–95"], "busca_prem": "cadeado papaiz 35mm latao chaves reservas" },
-        { "id": "enx_marcador", "nome": "Caneta Marcador Permanente para Tecido (Identificação de Peças)", "qtd_padrao": 2, "obs": "Para marcar nome/número de guerra nas etiquetas internas e evitar extravios.", "busca": "caneta marcador permanente para tecido preta", "img": "img/enxoval/enx_marcador.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["10–25", "30–60"], "busca_prem": "marcador tecido permanente acrilex ponta fina" }
+        {
+          "id": "enx_coturno",
+          "nome": "Coturno Preto Regulamentar (Couro + Zíper Lateral)",
+          "qtd_padrao": 1,
+          "obs": "Peça central do curso — compre com folga para usar com meia grossa e amaciar antes.",
+          "busca": "coturno preto couro leve ziper lateral",
+          "img": "img/enxoval/enx_coturno.svg",
+          "url_ml": "https://meli.la/19Ra7GG",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "140–230",
+            "280–500"
+          ],
+          "busca_prem": "coturno preto couro ziper lateral solado borracha costurado"
+        },
+        {
+          "id": "enx_engraxe",
+          "nome": "Kit Manutenção e Limpeza de Coturno (Graxa + Escova + Flanela)",
+          "qtd_padrao": 1,
+          "obs": "Obrigatório para manter o coturno no padrão de revista.",
+          "busca": "kit engraxe coturno graxa preta escova flanela",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_846734-MLB122104288765_112026-E--kit-manutencao-e-limpeza-de-coturno-tatico-supremo.webp",
+          "url_ml": "https://meli.la/2pzpK4e",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "22–50",
+            "60–110"
+          ],
+          "busca_prem": "kit limpeza coturno graxa preta escova crina flanela"
+        },
+        {
+          "id": "enx_meias",
+          "nome": "Meias Esportivas Brancas (TFM) + Meias Pretas Cano Alto (Coturno)",
+          "qtd_padrao": 6,
+          "obs": "Leve sobressalentes para marchas e TFM diário.",
+          "busca": "kit meias cano alto reforçadas algodao preta branca",
+          "img": "img/enxoval/enx_meias.svg",
+          "url_ml": "https://meli.la/1oKF3vb",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "28–55",
+            "65–120"
+          ],
+          "busca_prem": "kit meias esportivas algodao reforcado cano alto branca preta"
+        },
+        {
+          "id": "enx_costura",
+          "nome": "Kit Costura Portátil (Linhas Preta/Branca/Vermelha/Caqui + Agulhas)",
+          "qtd_padrao": 1,
+          "obs": "Reparos de emergência em botões e costuras.",
+          "busca": "kit costura portatil viagem linhas agulhas tesoura",
+          "img": "img/enxoval/enx_costura.svg",
+          "url_ml": "https://meli.la/2Q72FiY",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "15–35",
+            "45–80"
+          ],
+          "busca_prem": "kit costura viagem estojo completo tesoura metal"
+        },
+        {
+          "id": "enx_organizador",
+          "nome": "Organizadores Transparentes com Zíper / Nécessaire",
+          "qtd_padrao": 3,
+          "obs": "Padrão de organização de armário e mochila.",
+          "busca": "kit organizador mala transparente ziper necessaire",
+          "img": "img/enxoval/enx_organizador.svg",
+          "url_ml": "https://meli.la/1FV4CDi",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "22–50",
+            "65–120"
+          ],
+          "busca_prem": "kit organizador transparente pvc ziper reforcado"
+        },
+        {
+          "id": "enx_cabides",
+          "nome": "Cabides Pretos Padronizados Reforçados",
+          "qtd_padrao": 10,
+          "obs": "Padronização de armário no alojamento.",
+          "busca": "kit 10 cabides pretos reforçados plastico",
+          "img": "img/enxoval/enx_cabides.svg",
+          "url_ml": "https://meli.la/2cgGPKn",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–55",
+            "65–120"
+          ],
+          "busca_prem": "kit 10 cabides pretos aveludados reforcados"
+        },
+        {
+          "id": "enx_cadeado",
+          "nome": "Cadeado de Latão 30mm/35mm com Chaves Reservas (Armário)",
+          "qtd_padrao": 2,
+          "obs": "Segurança obrigatória para o armário individual do alojamento.",
+          "busca": "cadeado latao 35mm com chaves armario",
+          "img": "img/enxoval/enx_cadeado.svg",
+          "url_ml": "https://meli.la/2DDDbh2",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–50",
+            "55–95"
+          ],
+          "busca_prem": "cadeado papaiz 35mm latao chaves reservas"
+        },
+        {
+          "id": "enx_marcador",
+          "nome": "Caneta Marcador Permanente para Tecido (Identificação de Peças)",
+          "qtd_padrao": 2,
+          "obs": "Para marcar nome/número de guerra nas etiquetas internas e evitar extravios.",
+          "busca": "caneta marcador permanente para tecido preta",
+          "img": "img/enxoval/enx_marcador.svg",
+          "url_ml": "https://meli.la/178gJRp",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "10–25",
+            "30–60"
+          ],
+          "busca_prem": "marcador tecido permanente acrilex ponta fina"
+        }
       ]
     },
     {
       "nome": "5. Alojamento, Cama & Higiene Pessoal",
       "icone": "🛏️",
       "itens": [
-        { "id": "enx_lencol", "nome": "Jogo de Lençol Branco Solteiro + Fronha + Colcha Branca Piquet", "qtd_padrao": 2, "obs": "Confirme a especificação final no edital de matrícula.", "busca": "jogo lencol branco solteiro colcha piquet branca", "img": "img/enxoval/enx_lencol.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["80–150", "180–310"], "busca_prem": "jogo lencol branco solteiro algodao 200 fios colcha pique" },
-        { "id": "enx_travesseiro", "nome": "Travesseiro Solteiro + Capa Protetora Impermeável Branca", "qtd_padrao": 1, "obs": "Essencial para o regime de internato/pernoite no alojamento.", "busca": "travesseiro solteiro capa protetora impermeavel branca", "img": "img/enxoval/enx_travesseiro.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["45–90", "110–190"], "busca_prem": "travesseiro solteiro fibra siliconada capa impermeavel" },
-        { "id": "enx_toalha", "nome": "Toalha de Banho + Toalha de Rosto Secagem Rápida (Branca ou Vermelha)", "qtd_padrao": 2, "obs": "Seca rápido entre as instruções de natação e TFM.", "busca": "toalha microfibra secagem rapida natacao grande", "img": "img/enxoval/enx_toalha.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["35–70", "85–155"], "busca_prem": "kit toalha banho rosto microfibra secagem rapida alta absorcao" },
-        { "id": "enx_higiene", "nome": "Kit Higiene Pessoal (Nécessaire + Barbeador + Cortador de Unha)", "qtd_padrao": 1, "obs": "Saboneteira, escova/pasta, desodorante, espuma/aparelho de barbear para padrão diário.", "busca": "kit higiene pessoal masculino necessaire barbeador cortador unha", "img": "img/enxoval/enx_higiene.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["35–75", "90–160"], "busca_prem": "kit higiene viagem completo necessaire impermeavel barbeador" },
-        { "id": "enx_protetor_solar", "nome": "Protetor Solar FPS 50+ Resistente ao Suor + Repelente", "qtd_padrao": 1, "obs": "Indispensável para TFM e instruções sob o sol de Pernambuco.", "busca": "protetor solar fps 50 esporte resistente suor repelente", "img": "img/enxoval/enx_protetor_solar.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["45–80", "100–165"], "busca_prem": "kit protetor solar esportivo fps 50 resistente suor repelente" },
-        { "id": "enx_psocorros", "nome": "Kit Primeiros Socorros Pessoal + Talco Antisséptico", "qtd_padrao": 1, "obs": "Esparadrapo, gaze, curativos e cuidado com os pés.", "busca": "kit primeiros socorros portatil estojo talco antiseptico", "img": "img/enxoval/enx_psocorros.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–55", "70–130"], "busca_prem": "kit primeiros socorros compacto estojo rigido" }
+        {
+          "id": "enx_lencol",
+          "nome": "Jogo de Lençol Branco Solteiro + Fronha + Colcha Branca Piquet",
+          "qtd_padrao": 2,
+          "obs": "Confirme a especificação final no edital de matrícula.",
+          "busca": "jogo lencol branco solteiro colcha piquet branca",
+          "img": "img/enxoval/enx_lencol.svg",
+          "url_ml": "https://meli.la/2a7TVXZ",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "80–150",
+            "180–310"
+          ],
+          "busca_prem": "jogo lencol branco solteiro algodao 200 fios colcha pique"
+        },
+        {
+          "id": "enx_travesseiro",
+          "nome": "Travesseiro Solteiro + Capa Protetora Impermeável Branca",
+          "qtd_padrao": 1,
+          "obs": "Essencial para o regime de internato/pernoite no alojamento.",
+          "busca": "travesseiro solteiro capa protetora impermeavel branca",
+          "img": "img/enxoval/enx_travesseiro.svg",
+          "url_ml": "https://meli.la/2KbBehZ",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "45–90",
+            "110–190"
+          ],
+          "busca_prem": "travesseiro solteiro fibra siliconada capa impermeavel"
+        },
+        {
+          "id": "enx_toalha",
+          "nome": "Toalha de Banho + Toalha de Rosto Secagem Rápida (Branca ou Vermelha)",
+          "qtd_padrao": 2,
+          "obs": "Seca rápido entre as instruções de natação e TFM.",
+          "busca": "toalha microfibra secagem rapida natacao grande",
+          "img": "img/enxoval/enx_toalha.svg",
+          "url_ml": "https://meli.la/1mD7W1K",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "35–70",
+            "85–155"
+          ],
+          "busca_prem": "kit toalha banho rosto microfibra secagem rapida alta absorcao"
+        },
+        {
+          "id": "enx_higiene",
+          "nome": "Kit Higiene Pessoal (Nécessaire + Barbeador + Cortador de Unha)",
+          "qtd_padrao": 1,
+          "obs": "Saboneteira, escova/pasta, desodorante, espuma/aparelho de barbear para padrão diário.",
+          "busca": "kit higiene pessoal masculino necessaire barbeador cortador unha",
+          "img": "img/enxoval/enx_higiene.svg",
+          "url_ml": "https://meli.la/1eLutdz",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "35–75",
+            "90–160"
+          ],
+          "busca_prem": "kit higiene viagem completo necessaire impermeavel barbeador"
+        },
+        {
+          "id": "enx_protetor_solar",
+          "nome": "Protetor Solar FPS 50+ Resistente ao Suor + Repelente",
+          "qtd_padrao": 1,
+          "obs": "Indispensável para TFM e instruções sob o sol de Pernambuco.",
+          "busca": "protetor solar fps 50 esporte resistente suor repelente",
+          "img": "img/enxoval/enx_protetor_solar.svg",
+          "url_ml": "https://meli.la/2E2dDia",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "45–80",
+            "100–165"
+          ],
+          "busca_prem": "kit protetor solar esportivo fps 50 resistente suor repelente"
+        },
+        {
+          "id": "enx_psocorros",
+          "nome": "Kit Primeiros Socorros Pessoal + Talco Antisséptico",
+          "qtd_padrao": 1,
+          "obs": "Esparadrapo, gaze, curativos e cuidado com os pés.",
+          "busca": "kit primeiros socorros portatil estojo talco antiseptico",
+          "img": "img/enxoval/enx_psocorros.svg",
+          "url_ml": "https://meli.la/2d4zmqy",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–55",
+            "70–130"
+          ],
+          "busca_prem": "kit primeiros socorros compacto estojo rigido"
+        }
       ]
     },
     {
       "nome": "6. Reta Final de Estudos & Dia da Prova",
       "icone": "📚",
       "itens": [
-        { "id": "enx_canetas", "nome": "Kit Canetas BIC Transparentes + Marca-Texto para Prova & Revisão", "qtd_padrao": 1, "obs": "Caneta esferográfica transparente exigida pela banca AOCP.", "busca": "kit caneta bic transparente marca texto", "img": "https://http2.mlstatic.com/D_Q_NP_2X_760249-MLB89484835340_082025-E--2-kit-3-canetas-bic-azul-preta-vermelha-1-pincel-marca-texto.webp", "url_ml": "https://meli.la/2zAR9aJ", "url_amazon": "", "url_shopee": "", "faixas": ["12–28", "35–65"], "busca_prem": "kit bic cristal transparente stabilo boss marca texto" },
-        { "id": "enx_caderneta", "nome": "Caderneta Tática Impermeável de Bolso + Post-its", "qtd_padrao": 1, "obs": "Anotações rápidas no curso e revisões 24h/7d/30d.", "busca": "caderneta bolso impermeavel bloco adesivo post it", "img": "img/enxoval/enx_caderneta.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["18–40", "55–110"], "busca_prem": "caderneta impermeavel papel sintetico bolso bloco adesivo" },
-        { "id": "enx_protetor", "nome": "Protetor Auricular de Silicone / Espuma para Foco", "qtd_padrao": 1, "obs": "Bloqueia barulho externo durante simulados em casa.", "busca": "protetor auricular espuma silicone foco estudo", "img": "img/enxoval/enx_protetor.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["12–28", "35–75"], "busca_prem": "protetor auricular silicone reutilizavel com estojo" }
+        {
+          "id": "enx_canetas",
+          "nome": "Kit Canetas BIC Transparentes + Marca-Texto para Prova & Revisão",
+          "qtd_padrao": 1,
+          "obs": "Caneta esferográfica transparente exigida pela banca AOCP.",
+          "busca": "kit caneta bic transparente marca texto",
+          "img": "https://http2.mlstatic.com/D_Q_NP_2X_760249-MLB89484835340_082025-E--2-kit-3-canetas-bic-azul-preta-vermelha-1-pincel-marca-texto.webp",
+          "url_ml": "https://meli.la/2zAR9aJ",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "12–28",
+            "35–65"
+          ],
+          "busca_prem": "kit bic cristal transparente stabilo boss marca texto"
+        },
+        {
+          "id": "enx_caderneta",
+          "nome": "Caderneta Tática Impermeável de Bolso + Post-its",
+          "qtd_padrao": 1,
+          "obs": "Anotações rápidas no curso e revisões 24h/7d/30d.",
+          "busca": "caderneta bolso impermeavel bloco adesivo post it",
+          "img": "img/enxoval/enx_caderneta.svg",
+          "url_ml": "https://meli.la/1NZcwoc",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "18–40",
+            "55–110"
+          ],
+          "busca_prem": "caderneta impermeavel papel sintetico bolso bloco adesivo"
+        },
+        {
+          "id": "enx_protetor",
+          "nome": "Protetor Auricular de Silicone / Espuma para Foco",
+          "qtd_padrao": 1,
+          "obs": "Bloqueia barulho externo durante simulados em casa.",
+          "busca": "protetor auricular espuma silicone foco estudo",
+          "img": "img/enxoval/enx_protetor.svg",
+          "url_ml": "https://meli.la/2Rs86Ux",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "12–28",
+            "35–75"
+          ],
+          "busca_prem": "protetor auricular silicone reutilizavel com estojo"
+        }
       ]
     },
     {
       "nome": "7. SÓ PARA OS BIZURADOS 🌟 (Itens Extras Opcionais)",
       "icone": "🌟",
       "itens": [
-        { "id": "bizu_saco_dormir", "nome": "Saco de Dormir Compacto Ultraleve (Opcional)", "qtd_padrao": 1, "obs": "Bizu clássico: permite descansar no alojamento ou campo sem desfazer a cama padrão de revista.", "busca": "saco de dormir compacto ultraleve camping", "img": "img/enxoval/bizu_saco_dormir.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["75–145", "180–360"], "busca_prem": "saco dormir nautika compacto ultraleve camping" },
-        { "id": "bizu_necessaire_cabide", "nome": "Nécessaire Organizadora com Cabide / Gancho Dobrável (Opcional)", "qtd_padrao": 1, "obs": "Pendura no banheiro ou na porta do armário — mantém tudo seco, visível e rápido de pegar.", "busca": "necessaire organizadora com cabide gancho dobravel viagem", "img": "img/enxoval/bizu_necessaire_cabide.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["28–60", "75–135"], "busca_prem": "necessaire viagem com gancho impermeavel compartimentos" },
-        { "id": "bizu_palmilha_gel", "nome": "Palmilha Ortopédica de Gel / Silicone para Coturno (Opcional)", "qtd_padrao": 1, "obs": "Alivia o impacto em marchas longas, ordem unida e previne bolhas e dores nos pés.", "busca": "palmilha gel silicone ortopedica coturno bota", "img": "img/enxoval/bizu_palmilha_gel.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["20–45", "60–110"], "busca_prem": "palmilha gel calcanhar amortecimento para bota recortavel" },
-        { "id": "bizu_headlamp", "nome": "Lanterna de Cabeça (Headlamp) LED Recarregável (Opcional)", "qtd_padrao": 1, "obs": "Deixa as duas mãos livres em instruções noturnas, nós e organização antes da alvorada.", "busca": "lanterna de cabeca led recarregavel tatica", "img": "img/enxoval/bizu_headlamp.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["30–65", "85–180"], "busca_prem": "lanterna cabeca led usb c ipx4 faixa ajustavel" },
-        { "id": "bizu_saco_estanque", "nome": "Saco Estanque Impermeável 10L/20L para Mochila (Opcional)", "qtd_padrao": 1, "obs": "Protege roupas secas, caderneta e eletrônicos em chuva forte ou instruções aquáticas.", "busca": "saco estanque impermeavel 20l mochila trilha", "img": "img/enxoval/bizu_saco_estanque.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["30–65", "80–150"], "busca_prem": "saco estanque 20l pvc costura selada fecho roll top" },
-        { "id": "bizu_silvertape", "nome": "Fita Silver Tape Preta + Abraçadeiras Enforca-Gato (Opcional)", "qtd_padrao": 1, "obs": "Salva-vidas em campo para reparos emergenciais em mochila, equipamentos e fardamento.", "busca": "fita silver tape preta abracadeira nylon enforca gato", "img": "img/enxoval/bizu_silvertape.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["20–45", "55–95"], "busca_prem": "fita silver tape 3m abracadeiras nylon reforcadas" },
-        { "id": "bizu_powerbank", "nome": "Power Bank 10.000mAh / 20.000mAh Compacto (Opcional)", "qtd_padrao": 1, "obs": "Garante carga no celular quando há disputa por tomadas no alojamento.", "busca": "power bank carregador portatil 10000mah compacto", "img": "img/enxoval/bizu_powerbank.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["55–105", "130–250"], "busca_prem": "power bank 20000mah usb c power delivery 20w" },
-        { "id": "bizu_antifriccao", "nome": "Creme Antiassadura + Fita Micropore para Pés (Opcional)", "qtd_padrao": 1, "obs": "Proteção extra contra bolhas e assaduras nas semanas mais intensas de TFM e marchas.", "busca": "creme antiassadura corrida fita micropore pes", "img": "img/enxoval/bizu_antifriccao.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–50", "60–110"], "busca_prem": "bastao antiatrito esportivo corrida fita micropore 3m" },
-        { "id": "bizu_saco_lavanderia", "nome": "Saco de Lavanderia / Roupas Sujas Respirável com Zíper (Opcional)", "qtd_padrao": 2, "obs": "Mantém o armário sem odor e separa facilmente o uniforme de TFM suado.", "busca": "saco lavanderia roupa suja viagem ziper respiravel", "img": "img/enxoval/bizu_saco_lavanderia.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["15–32", "40–75"], "busca_prem": "saco lavanderia respiravel ziper reforcado lavavel" },
-        { "id": "bizu_benjamim", "nome": "Adaptador / Mini Filtro de Linha Compacto 3 Tomadas + USB (Opcional)", "qtd_padrao": 1, "obs": "Resolve falta de tomadas no alojamento para carregar celular, lanterna e power bank juntos.", "busca": "mini filtro de linha 3 tomadas usb compacto viagem", "preco_eco": "~R$ 39", "preco_prem": "~R$ 89 (Clamper/Intelbras)", "busca_prem": "filtro de linha iclamper energia 5 tomadas", "img": "img/enxoval/bizu_benjamim.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–50", "65–115"] },
-        { "id": "bizu_barraca", "nome": "Barraca de Camping Compacta 2 Pessoas Impermeável (Opcional)", "qtd_padrao": 1, "obs": "Para atividades ao ar livre, acampamentos e viagens.", "busca": "barraca camping 2 pessoas impermeavel compacta", "preco_eco": "~R$ 139", "preco_prem": "~R$ 420 (Nautika/Quechua)", "busca_prem": "barraca camping nautika falcon 2 pessoas impermeavel", "img": "img/enxoval/bizu_barraca.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["110–190", "320–550"] },
-        { "id": "bizu_secador_botina", "nome": "Secador Elétrico Portátil de Coturno / Botina (Opcional)", "qtd_padrao": 1, "obs": "Salva o coturno encharcado após chuva, lama ou instrução aquática — seca sem estragar o couro!", "busca": "secador eletrico portatil calcados tenis bota coturno", "preco_eco": "~R$ 59", "preco_prem": "~R$ 149 (Bivolt Timer)", "busca_prem": "secador de calcados bota eletrico bivolt com timer", "img": "img/enxoval/bizu_secador_botina.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["45–80", "115–190"] },
-        { "id": "bizu_varal_porta", "nome": "Varal de Porta / Varal Portátil Dobrável para Alojamento (Opcional)", "qtd_padrao": 1, "obs": "Engata atrás da porta ou na grade da beliche para secar toalha e roupa de TFM.", "busca": "varal de porta dobravel portatil apartamento alojamento", "preco_eco": "~R$ 35", "preco_prem": "~R$ 85 (Mor/Secalux)", "busca_prem": "varal de porta mor secalux aco reforçado", "img": "img/enxoval/bizu_varal_porta.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–50", "65–115"] },
-        { "id": "bizu_extensao", "nome": "Extensão Elétrica Reforçada 3m ou 5m com 3 Tomadas (Opcional)", "qtd_padrao": 1, "obs": "Alcança a beliche de cima quando a tomada fica longe da cama no alojamento.", "busca": "extensao eletrica 5 metros 3 tomadas reforçada", "preco_eco": "~R$ 32", "preco_prem": "~R$ 79 (Daneva/Tramontina)", "busca_prem": "extensao eletrica tramontina daneva 5m 10a", "img": "img/enxoval/bizu_extensao.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["25–45", "60–105"] },
-        { "id": "bizu_rotulador", "nome": "Etiquetadora / Rotulador Nomeador de Objetos e Roupas (Opcional)", "qtd_padrao": 1, "obs": "Identifica carregadores, cantil, cadernos, armário e pertences com padrão impecável.", "busca": "rotulador eletronico etiquetadora portatil fita", "preco_eco": "~R$ 89", "preco_prem": "~R$ 249 (Brother/Dymo)", "busca_prem": "rotulador eletronico brother p-touch dymo original", "img": "img/enxoval/bizu_rotulador.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["65–120", "190–320"] },
-        { "id": "bizu_isolante", "nome": "Isolante Térmico Dobrável / Alumínio para Campo (Opcional)", "qtd_padrao": 1, "obs": "Isola a umidade e o frio do chão sob o saco de dormir em instruções de campo.", "busca": "isolante termico aluminizado camping dobravel", "preco_eco": "~R$ 49", "preco_prem": "~R$ 139 (Nautika/Azteq)", "busca_prem": "isolante termico nautika azteq eva aluminizado", "img": "img/enxoval/bizu_isolante.svg", "url_ml": "", "url_amazon": "", "url_shopee": "", "faixas": ["35–65", "105–185"] },
-        {"id": "bizu_cronometro_taf", "nome": "Cronômetro / Relógio esportivo para o TAF", "qtd_padrao": 1, "obs": "Use voltas e parciais para acompanhar o ritmo dos treinos.", "busca": "cronometro esportivo digital de mao com voltas", "busca_prem": "relogio casio ws-1400h cronometro memoria voltas", "faixas": ["20–50", "160–290"], "opcional": true, "img": "img/enxoval/bizu_cronometro_taf.svg"},
-        {"id": "bizu_mochila_estudo", "nome": "Mochila resistente para o dia a dia", "qtd_padrao": 1, "obs": "Procure alças acolchoadas e espaço para material de estudo e treino.", "busca": "mochila nylon 25 litros alcas acolchoadas", "busca_prem": "mochila 25 litros ripstop resistente agua fundo reforcado", "faixas": ["55–105", "150–260"], "opcional": true, "img": "img/enxoval/bizu_mochila_estudo.svg"},
-        {"id": "bizu_garrafa_1l", "nome": "Garrafa térmica de 1 litro", "qtd_padrao": 1, "obs": "Confira a vedação da tampa antes de levar na mochila.", "busca": "garrafa termica 1 litro tampa rosca", "busca_prem": "garrafa termica inox 1 litro vacuo vedacao tampa rosca", "faixas": ["40–75", "115–220"], "opcional": true, "img": "img/enxoval/bizu_garrafa_1l.svg"},
-        {"id": "bizu_caderno_erros", "nome": "Kit caderno de erros + marca-textos", "qtd_padrao": 1, "obs": "Separe a questão, o motivo do erro e o que revisar.", "busca": "kit caderno espiral com marca texto pastel", "busca_prem": "caderno a5 fichario reposicionavel marca texto stabilo boss", "faixas": ["18–40", "60–120"], "opcional": true, "img": "img/enxoval/bizu_caderno_erros.svg"},
-        {"id": "bizu_meias_corrida", "nome": "Meias de compressão para corrida", "qtd_padrao": 1, "obs": "Confira a tabela de tamanhos e teste o ajuste no treino.", "busca": "meia compressao corrida cano medio par", "busca_prem": "meia compressao corrida lupo sport performance cano medio", "faixas": ["22–45", "65–125"], "opcional": true, "img": "img/enxoval/bizu_meias_corrida.svg"},
-        {"id": "bizu_fone_estudo", "nome": "Fone intra-auricular para estudo", "qtd_padrao": 1, "obs": "Escolha ponteiras que vedem bem e fiquem confortáveis.", "busca": "fone intra auricular com fio ponteiras silicone", "busca_prem": "fone intra auricular bluetooth cancelamento ruido anker soundcore", "faixas": ["25–60", "180–350"], "opcional": true, "img": "img/enxoval/bizu_fone_estudo.svg"}
+        {
+          "id": "bizu_saco_dormir",
+          "nome": "Saco de Dormir Compacto Ultraleve (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Bizu clássico: permite descansar no alojamento ou campo sem desfazer a cama padrão de revista.",
+          "busca": "saco de dormir compacto ultraleve camping",
+          "img": "img/enxoval/bizu_saco_dormir.svg",
+          "url_ml": "https://meli.la/33FyEzm",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "75–145",
+            "180–360"
+          ],
+          "busca_prem": "saco dormir nautika compacto ultraleve camping"
+        },
+        {
+          "id": "bizu_necessaire_cabide",
+          "nome": "Nécessaire Organizadora com Cabide / Gancho Dobrável (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Pendura no banheiro ou na porta do armário — mantém tudo seco, visível e rápido de pegar.",
+          "busca": "necessaire organizadora com cabide gancho dobravel viagem",
+          "img": "img/enxoval/bizu_necessaire_cabide.svg",
+          "url_ml": "https://meli.la/1N3nnPN",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "28–60",
+            "75–135"
+          ],
+          "busca_prem": "necessaire viagem com gancho impermeavel compartimentos"
+        },
+        {
+          "id": "bizu_palmilha_gel",
+          "nome": "Palmilha Ortopédica de Gel / Silicone para Coturno (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Alivia o impacto em marchas longas, ordem unida e previne bolhas e dores nos pés.",
+          "busca": "palmilha gel silicone ortopedica coturno bota",
+          "img": "img/enxoval/bizu_palmilha_gel.svg",
+          "url_ml": "https://meli.la/1ime9Qe",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "20–45",
+            "60–110"
+          ],
+          "busca_prem": "palmilha gel calcanhar amortecimento para bota recortavel"
+        },
+        {
+          "id": "bizu_headlamp",
+          "nome": "Lanterna de Cabeça (Headlamp) LED Recarregável (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Deixa as duas mãos livres em instruções noturnas, nós e organização antes da alvorada.",
+          "busca": "lanterna de cabeca led recarregavel tatica",
+          "img": "img/enxoval/bizu_headlamp.svg",
+          "url_ml": "https://meli.la/1X6cZRf",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "30–65",
+            "85–180"
+          ],
+          "busca_prem": "lanterna cabeca led usb c ipx4 faixa ajustavel"
+        },
+        {
+          "id": "bizu_saco_estanque",
+          "nome": "Saco Estanque Impermeável 10L/20L para Mochila (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Protege roupas secas, caderneta e eletrônicos em chuva forte ou instruções aquáticas.",
+          "busca": "saco estanque impermeavel 20l mochila trilha",
+          "img": "img/enxoval/bizu_saco_estanque.svg",
+          "url_ml": "https://meli.la/1zUaiiM",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "30–65",
+            "80–150"
+          ],
+          "busca_prem": "saco estanque 20l pvc costura selada fecho roll top"
+        },
+        {
+          "id": "bizu_silvertape",
+          "nome": "Fita Silver Tape Preta + Abraçadeiras Enforca-Gato (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Salva-vidas em campo para reparos emergenciais em mochila, equipamentos e fardamento.",
+          "busca": "fita silver tape preta abracadeira nylon enforca gato",
+          "img": "img/enxoval/bizu_silvertape.svg",
+          "url_ml": "https://meli.la/1Tqjm3U",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "20–45",
+            "55–95"
+          ],
+          "busca_prem": "fita silver tape 3m abracadeiras nylon reforcadas"
+        },
+        {
+          "id": "bizu_powerbank",
+          "nome": "Power Bank 10.000mAh / 20.000mAh Compacto (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Garante carga no celular quando há disputa por tomadas no alojamento.",
+          "busca": "power bank carregador portatil 10000mah compacto",
+          "img": "img/enxoval/bizu_powerbank.svg",
+          "url_ml": "https://meli.la/26yPztT",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "55–105",
+            "130–250"
+          ],
+          "busca_prem": "power bank 20000mah usb c power delivery 20w"
+        },
+        {
+          "id": "bizu_antifriccao",
+          "nome": "Creme Antiassadura + Fita Micropore para Pés (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Proteção extra contra bolhas e assaduras nas semanas mais intensas de TFM e marchas.",
+          "busca": "creme antiassadura corrida fita micropore pes",
+          "img": "img/enxoval/bizu_antifriccao.svg",
+          "url_ml": "https://meli.la/2w2FJKE",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–50",
+            "60–110"
+          ],
+          "busca_prem": "bastao antiatrito esportivo corrida fita micropore 3m"
+        },
+        {
+          "id": "bizu_saco_lavanderia",
+          "nome": "Saco de Lavanderia / Roupas Sujas Respirável com Zíper (Opcional)",
+          "qtd_padrao": 2,
+          "obs": "Mantém o armário sem odor e separa facilmente o uniforme de TFM suado.",
+          "busca": "saco lavanderia roupa suja viagem ziper respiravel",
+          "img": "img/enxoval/bizu_saco_lavanderia.svg",
+          "url_ml": "https://meli.la/2cpHQpG",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "15–32",
+            "40–75"
+          ],
+          "busca_prem": "saco lavanderia respiravel ziper reforcado lavavel"
+        },
+        {
+          "id": "bizu_benjamim",
+          "nome": "Adaptador / Mini Filtro de Linha Compacto 3 Tomadas + USB (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Resolve falta de tomadas no alojamento para carregar celular, lanterna e power bank juntos.",
+          "busca": "mini filtro de linha 3 tomadas usb compacto viagem",
+          "preco_eco": "~R$ 39",
+          "preco_prem": "~R$ 89 (Clamper/Intelbras)",
+          "busca_prem": "filtro de linha iclamper energia 5 tomadas",
+          "img": "img/enxoval/bizu_benjamim.svg",
+          "url_ml": "https://meli.la/1HR42PQ",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–50",
+            "65–115"
+          ]
+        },
+        {
+          "id": "bizu_barraca",
+          "nome": "Barraca de Camping Compacta 2 Pessoas Impermeável (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Para atividades ao ar livre, acampamentos e viagens.",
+          "busca": "barraca camping 2 pessoas impermeavel compacta",
+          "preco_eco": "~R$ 139",
+          "preco_prem": "~R$ 420 (Nautika/Quechua)",
+          "busca_prem": "barraca camping nautika falcon 2 pessoas impermeavel",
+          "img": "img/enxoval/bizu_barraca.svg",
+          "url_ml": "https://meli.la/1eD6qua",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "110–190",
+            "320–550"
+          ]
+        },
+        {
+          "id": "bizu_secador_botina",
+          "nome": "Secador Elétrico Portátil de Coturno / Botina (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Salva o coturno encharcado após chuva, lama ou instrução aquática — seca sem estragar o couro!",
+          "busca": "secador eletrico portatil calcados tenis bota coturno",
+          "preco_eco": "~R$ 59",
+          "preco_prem": "~R$ 149 (Bivolt Timer)",
+          "busca_prem": "secador de calcados bota eletrico bivolt com timer",
+          "img": "img/enxoval/bizu_secador_botina.svg",
+          "url_ml": "https://meli.la/2T1yF3o",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "45–80",
+            "115–190"
+          ]
+        },
+        {
+          "id": "bizu_varal_porta",
+          "nome": "Varal de Porta / Varal Portátil Dobrável para Alojamento (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Engata atrás da porta ou na grade da beliche para secar toalha e roupa de TFM.",
+          "busca": "varal de porta dobravel portatil apartamento alojamento",
+          "preco_eco": "~R$ 35",
+          "preco_prem": "~R$ 85 (Mor/Secalux)",
+          "busca_prem": "varal de porta mor secalux aco reforçado",
+          "img": "img/enxoval/bizu_varal_porta.svg",
+          "url_ml": "https://meli.la/2S8LBk4",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–50",
+            "65–115"
+          ]
+        },
+        {
+          "id": "bizu_extensao",
+          "nome": "Extensão Elétrica Reforçada 3m ou 5m com 3 Tomadas (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Alcança a beliche de cima quando a tomada fica longe da cama no alojamento.",
+          "busca": "extensao eletrica 5 metros 3 tomadas reforçada",
+          "preco_eco": "~R$ 32",
+          "preco_prem": "~R$ 79 (Daneva/Tramontina)",
+          "busca_prem": "extensao eletrica tramontina daneva 5m 10a",
+          "img": "img/enxoval/bizu_extensao.svg",
+          "url_ml": "https://meli.la/1H9cyPy",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "25–45",
+            "60–105"
+          ]
+        },
+        {
+          "id": "bizu_rotulador",
+          "nome": "Etiquetadora / Rotulador Nomeador de Objetos e Roupas (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Identifica carregadores, cantil, cadernos, armário e pertences com padrão impecável.",
+          "busca": "rotulador eletronico etiquetadora portatil fita",
+          "preco_eco": "~R$ 89",
+          "preco_prem": "~R$ 249 (Brother/Dymo)",
+          "busca_prem": "rotulador eletronico brother p-touch dymo original",
+          "img": "img/enxoval/bizu_rotulador.svg",
+          "url_ml": "https://meli.la/22egGco",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "65–120",
+            "190–320"
+          ]
+        },
+        {
+          "id": "bizu_isolante",
+          "nome": "Isolante Térmico Dobrável / Alumínio para Campo (Opcional)",
+          "qtd_padrao": 1,
+          "obs": "Isola a umidade e o frio do chão sob o saco de dormir em instruções de campo.",
+          "busca": "isolante termico aluminizado camping dobravel",
+          "preco_eco": "~R$ 49",
+          "preco_prem": "~R$ 139 (Nautika/Azteq)",
+          "busca_prem": "isolante termico nautika azteq eva aluminizado",
+          "img": "img/enxoval/bizu_isolante.svg",
+          "url_ml": "https://meli.la/1p2yPKd",
+          "url_amazon": "",
+          "url_shopee": "",
+          "faixas": [
+            "35–65",
+            "105–185"
+          ]
+        },
+        {
+          "id": "bizu_cronometro_taf",
+          "nome": "Cronômetro / Relógio esportivo para o TAF",
+          "qtd_padrao": 1,
+          "obs": "Use voltas e parciais para acompanhar o ritmo dos treinos.",
+          "busca": "cronometro esportivo digital de mao com voltas",
+          "busca_prem": "relogio casio ws-1400h cronometro memoria voltas",
+          "faixas": [
+            "20–50",
+            "160–290"
+          ],
+          "opcional": true,
+          "img": "img/enxoval/bizu_cronometro_taf.svg",
+          "url_ml": "https://meli.la/1iTMS8k"
+        },
+        {
+          "id": "bizu_mochila_estudo",
+          "nome": "Mochila resistente para o dia a dia",
+          "qtd_padrao": 1,
+          "obs": "Procure alças acolchoadas e espaço para material de estudo e treino.",
+          "busca": "mochila nylon 25 litros alcas acolchoadas",
+          "busca_prem": "mochila 25 litros ripstop resistente agua fundo reforcado",
+          "faixas": [
+            "55–105",
+            "150–260"
+          ],
+          "opcional": true,
+          "img": "img/enxoval/bizu_mochila_estudo.svg",
+          "url_ml": "https://meli.la/2Dgi4mo"
+        },
+        {
+          "id": "bizu_garrafa_1l",
+          "nome": "Garrafa térmica de 1 litro",
+          "qtd_padrao": 1,
+          "obs": "Confira a vedação da tampa antes de levar na mochila.",
+          "busca": "garrafa termica 1 litro tampa rosca",
+          "busca_prem": "garrafa termica inox 1 litro vacuo vedacao tampa rosca",
+          "faixas": [
+            "40–75",
+            "115–220"
+          ],
+          "opcional": true,
+          "img": "img/enxoval/bizu_garrafa_1l.svg",
+          "url_ml": "https://meli.la/1ZfnHb1"
+        },
+        {
+          "id": "bizu_caderno_erros",
+          "nome": "Kit caderno de erros + marca-textos",
+          "qtd_padrao": 1,
+          "obs": "Separe a questão, o motivo do erro e o que revisar.",
+          "busca": "kit caderno espiral com marca texto pastel",
+          "busca_prem": "caderno a5 fichario reposicionavel marca texto stabilo boss",
+          "faixas": [
+            "18–40",
+            "60–120"
+          ],
+          "opcional": true,
+          "img": "img/enxoval/bizu_caderno_erros.svg",
+          "url_ml": "https://meli.la/1BsCk5t"
+        },
+        {
+          "id": "bizu_meias_corrida",
+          "nome": "Meias de compressão para corrida",
+          "qtd_padrao": 1,
+          "obs": "Confira a tabela de tamanhos e teste o ajuste no treino.",
+          "busca": "meia compressao corrida cano medio par",
+          "busca_prem": "meia compressao corrida lupo sport performance cano medio",
+          "faixas": [
+            "22–45",
+            "65–125"
+          ],
+          "opcional": true,
+          "img": "img/enxoval/bizu_meias_corrida.svg",
+          "url_ml": "https://meli.la/24ieREe"
+        },
+        {
+          "id": "bizu_fone_estudo",
+          "nome": "Fone intra-auricular para estudo",
+          "qtd_padrao": 1,
+          "obs": "Escolha ponteiras que vedem bem e fiquem confortáveis.",
+          "busca": "fone intra auricular com fio ponteiras silicone",
+          "busca_prem": "fone intra auricular bluetooth cancelamento ruido anker soundcore",
+          "faixas": [
+            "25–60",
+            "180–350"
+          ],
+          "opcional": true,
+          "img": "img/enxoval/bizu_fone_estudo.svg",
+          "url_ml": "https://meli.la/2jbCvoc"
+        }
       ]
     }
   ]
