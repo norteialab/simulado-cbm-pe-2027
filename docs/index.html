@@ -2529,8 +2529,12 @@
     }
 
     function compararEnxoval(item) {
-      const economico = item.busca_eco ? { busca: item.busca_eco } : item;
-      const pro = item.busca_eco ? item : { busca: item.busca_prem };
+      const economico = item.busca_eco
+        ? { busca: item.busca_eco, url_ml: item.url_ml_eco || item.url_ml || '' }
+        : item;
+      const pro = item.busca_eco
+        ? item
+        : { busca: item.busca_prem, url_ml: item.url_ml_prem || item.url_ml || '' };
       return `<div class="enx-comparacao">
         <div class="enx-opcao" role="group" aria-label="Econômico">
           <strong>Econômico</strong>
