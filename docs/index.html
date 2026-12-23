@@ -124,14 +124,6 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 14px;
     }
     .rail-title { font-size: 0.88rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .rank-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 9px; border-radius: 8px; font-size: 0.8rem; margin-bottom: 5px;
-      background: var(--surface-2); border: 1px solid transparent;
-    }
-    .rank-row.me {
-      background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.65); color: #fff; font-weight: 800;
-    }
     .pts-legend { font-size: 0.7rem; color: var(--muted); line-height: 1.4; margin-top: 8px; background: var(--bg); padding: 7px 9px; border-radius: 8px; }
     .deal-item {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px;
@@ -987,25 +979,15 @@
     </footer>
   </main>
 
-  <!-- PAINEL LATERAL DIREITO: RANKING GAMIFICADO + OFERTAS AFILIADAS -->
+  <!-- PAINEL LATERAL DIREITO: PROGRESSO LOCAL E OFERTAS AFILIADAS -->
   <aside class="right-rail" id="rightRail">
     <div class="rail-card">
-      <div class="rail-title">
-        <span>🏆 Ranking de Estudos</span>
-        <span class="pill pill-gold" id="rankMeusPts">0 pts</span>
+      <h2 class="rail-title">Seu Progresso Local</h2>
+      <div role="status" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill pill-gold" id="progressoPontos">0 pontos</span>
+        <span class="pill pill-green" id="progressoAcertos">0 acertos</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;margin-bottom:6px;">
-        <span id="rankNivel" style="font-weight:800;color:#86efac;">Nível inicial</span>
-        <span id="rankProxNivel" style="color:var(--muted);">Próx.: 150 pts</span>
-      </div>
-      <div class="prog-track" style="margin-bottom:10px;"><div class="prog-fill" id="rankBar" style="width:0%;background:var(--gold);"></div></div>
-
-      <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <input type="text" id="inpApelidoRank" placeholder="Seu apelido no ranking..." maxlength="18" style="flex:1;min-width:0;padding:6px 8px;font-size:0.78rem;" />
-        <button class="btn btn-gold btn-sm" id="btnSalvarApelido" style="padding:6px 10px;font-size:0.74rem;">OK</button>
-      </div>
-
-      <div id="listaRanking"></div>
+      <p style="font-size:0.76rem;color:var(--muted);margin-top:8px;">Progresso salvo neste navegador.</p>
 
       <div class="pts-legend">
         <strong>Como pontuar:</strong> Estudado <b>+20</b> · Repetir <b>+10</b> · Rev 24h <b>+15</b> · 7d <b>+25</b> · 30d <b>+40</b> · Questão certa <b>+5</b> · TAF apto <b>+30</b>
@@ -1073,13 +1055,9 @@
     // Link oficial do checkout Kiwify (Kit Completo R$ 47)
     const LINK_KIWIFY = 'https://pay.kiwify.com.br/QK5oruR';
     const EMAIL_SUPORTE = 'contato.norteialab@gmail.com';
-    // Opcional (grátis): cole URL e Anon Key do Supabase para sincronizar o ranking global entre todos os visitantes
-    const SUPABASE_URL = '';
-    const SUPABASE_ANON_KEY = '';
     const STORAGE_KEY = 'cbmpe2027_progresso_v2';
     const EDITAL_KEY = 'cbmpe2027_edital_rev_v1';
     const ENXOVAL_KEY = 'cbmpe2027_enxoval_v1';
-    const RANK_USER_KEY = 'cbmpe2027_rank_user_v1';
 
     let questoes = [];
     let mapas = [];
@@ -1089,8 +1067,6 @@
     let enxovalData = null;
     let editalState = {};
     let enxovalState = {};
-    let rankUser = { id: '', nome: 'Você' };
-    let rankingRemoto = [];
     let soPendentesRev = false;
 
     let filtradas = [];
@@ -1143,12 +1119,14 @@
     });
 
     function salvarProgresso() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ respondidas })); } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ respondidas, respAnteriores })); } catch (_) {}
     }
     function carregarProgresso() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) { const p = JSON.parse(raw); if (p && p.respondidas) respondidas = p.respondidas; }
+        const progresso = JSON.parse(raw);
+        if (progresso?.respondidas) respondidas = progresso.respondidas;
+        if (progresso?.respAnteriores) respAnteriores = progresso.respAnteriores;
       } catch (_) {}
     }
 
@@ -1369,7 +1347,7 @@
             respondidas[q.id] = Number(btn.dataset.i);
             salvarProgresso();
             renderTreino();
-            renderRanking(true);
+            renderProgressoLocal();
           }
         });
       });
@@ -1391,6 +1369,7 @@
       if (confirm('Deseja zerar seu histórico salvo de acertos e erros?')) {
         respondidas = {}; modoSoErros = false; idsErrosSessao = new Set();
         salvarProgresso(); aplicarFiltroTreino();
+        renderProgressoLocal();
       }
     });
 
@@ -1540,7 +1519,9 @@
       }).join('');
       el.querySelectorAll('.alt-btn').forEach(b => b.addEventListener('click', () => {
         respAnteriores[Number(b.dataset.qid)] = Number(b.dataset.i);
+        salvarProgresso();
         renderQuestoesAnteriores();
+        renderProgressoLocal();
       }));
     }
 
@@ -2029,7 +2010,7 @@
           editalState[tid] = st;
           salvarEdital();
           renderEdital();
-          renderRanking(true);
+          renderProgressoLocal();
         });
       });
 
@@ -2055,7 +2036,7 @@
           editalState[tid] = st;
           salvarEdital();
           renderEdital();
-          renderRanking(true);
+          renderProgressoLocal();
         });
       });
     }
@@ -2159,7 +2140,7 @@
           tafState.valores[inp.dataset.pid] = inp.value;
           salvarTaf();
           renderTaf();
-          renderRanking(true);
+          renderProgressoLocal();
         });
       });
 
@@ -2186,11 +2167,13 @@
       tafState.sexo = e.target.value;
       salvarTaf();
       renderTaf();
+      renderProgressoLocal();
     });
     document.getElementById('btnLimparTaf').addEventListener('click', () => {
       tafState.valores = {};
       salvarTaf();
       renderTaf();
+      renderProgressoLocal();
     });
     document.getElementById('btnShareTaf').addEventListener('click', () => {
       const lista = TAF_PROVAS[tafState.sexo || 'M'];
@@ -2202,7 +2185,7 @@
 
     /* BACKUP / RESTAURAÇÃO DO PROGRESSO ENTRE APARELHOS (R$ 0, SEM LOGIN) */
     document.getElementById('btnExportProg').addEventListener('click', () => {
-      const payload = { versao: 1, respondidas, editalState, tafState };
+      const payload = { versao: 1, respondidas, respAnteriores, editalState, tafState };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -2218,10 +2201,13 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (data.respondidas) { respondidas = data.respondidas; salvarProgresso(); }
+          if (data.respondidas) respondidas = data.respondidas;
+          if (data.respAnteriores) respAnteriores = data.respAnteriores;
+          if (data.respondidas || data.respAnteriores) salvarProgresso();
           if (data.editalState) { editalState = data.editalState; salvarEdital(); }
           if (data.tafState) { tafState = data.tafState; salvarTaf(); document.getElementById('tafSexo').value = tafState.sexo || 'M'; }
-          renderTreino(); renderEdital(); renderTaf();
+          renderTreino(); renderQuestoesAnteriores(); renderEdital(); renderTaf();
+          renderProgressoLocal();
           showToast('Progresso restaurado com sucesso!');
         } catch (_) {
           showToast('Arquivo de backup inválido.');
@@ -2374,124 +2360,32 @@
       document.getElementById('soundToggleArrow').textContent = dock.classList.contains('collapsed') ? '▴' : '▾';
     });
 
-    /* GAMIFICAÇÃO & RANKING DE ESTUDOS (REAL NO DISPOSITIVO + PRONTO PARA SUPABASE GLOBAL) */
-    const REFERENCIAS_RITMO = [
-      { nome: 'Lucas_PE (Ref.)', pts: 620, ref: true },
-      { nome: 'Marina_Recife (Ref.)', pts: 440, ref: true },
-      { nome: 'Rafael_TAF (Ref.)', pts: 280, ref: true },
-      { nome: 'Ana_Foco (Ref.)', pts: 140, ref: true },
-      { nome: 'Diego_QBMG (Ref.)', pts: 60, ref: true }
-    ];
+    function renderProgressoLocal() {
+      const acertosTreino = questoes.filter(q => respondidas[q.id] === q.correta).length;
+      const anteriores = provasData?.questoes_estilo_anterior || [];
+      const acertosAnteriores = anteriores.filter(q => respAnteriores[q.id] === q.correta).length;
+      const acertos = acertosTreino + acertosAnteriores;
+      let pontos = acertos * 5;
 
-    function carregarRankUser() {
-      try {
-        const r = localStorage.getItem(RANK_USER_KEY);
-        if (r) rankUser = JSON.parse(r) || rankUser;
-      } catch (_) {}
-      if (!rankUser.id) {
-        rankUser.id = 'u_' + Math.random().toString(36).slice(2, 10);
-        try { localStorage.setItem(RANK_USER_KEY, JSON.stringify(rankUser)); } catch (_) {}
-      }
-      document.getElementById('inpApelidoRank').value = rankUser.nome === 'Você' ? '' : rankUser.nome;
-    }
-
-    function calcularPontosUsuario() {
-      let pts = 0;
       Object.values(editalState).forEach(st => {
         if (st.estudado) {
-          pts += 20;
-          const v = st.vezes || 1;
-          if (v > 1) pts += (v - 1) * 10;
-          if (st.r24) pts += 15;
-          if (st.r7) pts += 25;
-          if (st.r30) pts += 40;
+          pontos += 20;
+          const vezes = st.vezes || 1;
+          if (vezes > 1) pontos += (vezes - 1) * 10;
+          if (st.r24) pontos += 15;
+          if (st.r7) pontos += 25;
+          if (st.r30) pontos += 40;
         }
       });
-      questoes.forEach(q => {
-        if (respondidas[q.id] === q.correta) pts += 5;
-      });
-      if (provasData && provasData.questoes_estilo_anterior) {
-        provasData.questoes_estilo_anterior.forEach(q => {
-          if (respAnteriores[q.id] === q.correta) pts += 5;
-        });
-      }
+
       const listaTaf = TAF_PROVAS[tafState.sexo || 'M'] || [];
       listaTaf.forEach(p => {
-        if (avaliarProvaTaf(p, tafState.valores[p.id]) === true) pts += 30;
+        if (avaliarProvaTaf(p, tafState.valores[p.id]) === true) pontos += 30;
       });
-      return pts;
+
+      document.getElementById('progressoPontos').textContent = `${pontos} ${pontos === 1 ? 'ponto' : 'pontos'}`;
+      document.getElementById('progressoAcertos').textContent = `${acertos} ${acertos === 1 ? 'acerto' : 'acertos'}`;
     }
-
-    function nivelInfo(pts) {
-      if (pts >= 1500) return { nome: 'Especialista ⭐', prox: 1500, base: 1500 };
-      if (pts >= 800) return { nome: 'Avançado 🔥', prox: 1500, base: 800 };
-      if (pts >= 400) return { nome: 'Intermediário 🛡️', prox: 800, base: 400 };
-      if (pts >= 150) return { nome: 'Em evolução 🚒', prox: 400, base: 150 };
-      return { nome: 'Iniciante 🔰', prox: 150, base: 0 };
-    }
-
-    async function sincronizarRankingSupabase(meusPts) {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/ranking_estudos`, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates'
-          },
-          body: JSON.stringify({ user_id: rankUser.id, apelido: rankUser.nome || 'Candidato', pontos: meusPts })
-        });
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/ranking_estudos?select=user_id,apelido,pontos&order=pontos.desc&limit=10`, {
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
-        });
-        if (res.ok) {
-          rankingRemoto = await res.json();
-          renderRanking(false);
-        }
-      } catch (_) {}
-    }
-
-    function renderRanking(dispararSync = true) {
-      const pts = calcularPontosUsuario();
-      const nivel = nivelInfo(pts);
-      document.getElementById('rankMeusPts').textContent = `${pts} pts`;
-      document.getElementById('rankNivel').textContent = nivel.nome;
-      document.getElementById('rankProxNivel').textContent = pts >= 1500 ? 'Nível Máximo!' : `Próx.: ${nivel.prox} pts`;
-      const pct = pts >= 1500 ? 100 : Math.min(100, Math.round(((pts - nivel.base) / (nivel.prox - nivel.base)) * 100));
-      document.getElementById('rankBar').style.width = `${pct}%`;
-
-      let entradas = [];
-      if (rankingRemoto.length) {
-        entradas = rankingRemoto.map(r => ({ nome: r.apelido, pts: r.pontos, me: r.user_id === rankUser.id }));
-        if (!entradas.some(e => e.me)) entradas.push({ nome: rankUser.nome || 'Você', pts, me: true });
-      } else {
-        entradas = [
-          ...REFERENCIAS_RITMO.map(r => ({ nome: r.nome, pts: r.pts, me: false })),
-          { nome: `${rankUser.nome || 'Você'} (Você)`, pts, me: true }
-        ];
-      }
-      entradas.sort((a, b) => b.pts - a.pts);
-
-      const medalhas = ['🥇', '🥈', '🥉'];
-      document.getElementById('listaRanking').innerHTML = entradas.slice(0, 7).map((e, i) => `
-        <div class="rank-row ${e.me ? 'me' : ''}">
-          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${medalhas[i] || (i + 1) + 'º'} ${e.nome}</span>
-          <span style="font-variant-numeric:tabular-nums;color:${e.me ? 'var(--gold)' : 'var(--muted)'};flex-shrink:0;">${e.pts} pts</span>
-        </div>
-      `).join('');
-
-      if (dispararSync) sincronizarRankingSupabase(pts);
-    }
-
-    document.getElementById('btnSalvarApelido').addEventListener('click', () => {
-      const val = document.getElementById('inpApelidoRank').value.trim();
-      rankUser.nome = val || 'Você';
-      try { localStorage.setItem(RANK_USER_KEY, JSON.stringify(rankUser)); } catch (_) {}
-      renderRanking(true);
-      showToast('Apelido atualizado no ranking!');
-    });
 
     /* AFILIADOS (ML / AMAZON / SHOPEE) & ENXOVAL TÁTICO */
     function carregarEnxoval() {
@@ -2762,7 +2656,7 @@
           </div>
         `;
       };
-      renderCtx('vitrineTaf', '🏃 Equipamentos Recomendados para Treinar o TAF', 'Itens mais usados por candidatos aprovados na corrida, natação e barra fixa:', ['enx_tenis', 'enx_oculos', 'enx_relogio', 'enx_barra']);
+      renderCtx('vitrineTaf', '🏃 Equipamentos Recomendados para Treinar o TAF', 'Opções de equipamentos para treinar corrida, natação e barra fixa:', ['enx_tenis', 'enx_oculos', 'enx_relogio', 'enx_barra']);
       renderCtx('vitrineRedacao', '✍️ Kit Essencial para o Dia da Prova & Redação AOCP', 'Padrão exigido pela banca e itens de foco para simular a prova em casa:', ['enx_canetas', 'enx_caderneta', 'enx_protetor', 'enx_gshock']);
       renderCtx('vitrineSimulado', '🎯 Equipamento de Foco para Simular a Prova em Casa', 'Prepare seu ambiente igual ao dia 28/02/2027 (caneta transparente, cronômetro e foco):', ['enx_canetas', 'enx_relogio', 'enx_protetor', 'enx_mochila']);
 
@@ -2803,7 +2697,6 @@
       carregarEdital();
       carregarTaf();
       carregarEnxoval();
-      carregarRankUser();
       const [rQ, rM, rP, rR, rE, rMot, rEnx, rCM, rFC] = await Promise.all([
         fetch('./questoes.json').then(r => r.json()),
         fetch('./mapas_mentais.json').then(r => r.json()),
@@ -2888,7 +2781,7 @@
       renderProvasAnteriores();
       renderRedacao();
       renderFlashcard();
-      renderRanking(true);
+      renderProgressoLocal();
     }
     init();
   </script>
