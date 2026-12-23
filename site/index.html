@@ -1130,10 +1130,11 @@
       } catch (_) {}
     }
 
-    function atualizarCountdown() {
-      const prova = new Date('2027-02-28T08:00:00-03:00');
-      const dias = Math.max(0, Math.floor((prova - new Date()) / (1000 * 60 * 60 * 24)));
-      document.getElementById('cdDias').textContent = dias;
+    function calcularDiasRestantesProva(hoje) {
+      // Compare as datas do calendário local sem que o horário de verão altere a duração do dia.
+      const inicioHoje = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+      const inicioProva = Date.UTC(2027, 1, 28);
+      return Math.max(0, (inicioProva - inicioHoje) / 86_400_000);
     }
 
     function atualizarPlacares() {
@@ -2216,18 +2217,22 @@
       reader.readAsText(file);
     });
 
-    function renderMotivacaoDia(lista) {
+    function renderMotivacaoDia(lista, hoje, diasRestantes) {
       if (!Array.isArray(lista) || !lista.length) return;
-      const d = new Date();
-      const hojeBR = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+      const hojeBR = `${String(hoje.getDate()).padStart(2,'0')}/${String(hoje.getMonth()+1).padStart(2,'0')}/${hoje.getFullYear()}`;
       const item = lista.find(x => x.data_sugerida === hojeBR) || lista[0];
-      document.getElementById('motivGancho').textContent = `🔥 ${item.gancho_topo}`;
+      const contagem = diasRestantes === 1 ? 'Falta 1 dia' : `Faltam ${diasRestantes} dias`;
+      const gancho = `${contagem} para o CBM PE`.toUpperCase();
+      document.getElementById('motivGancho').textContent = `🔥 ${gancho}`;
       document.getElementById('motivData').textContent = `Mensagem diária • ${item.data_sugerida}`;
       document.getElementById('motivTitulo').textContent = item.titulo_tela;
-      document.getElementById('motivTexto').textContent = item.texto_narracao;
+      document.getElementById('motivTexto').textContent = item.texto_narracao.replace(
+        /^Faltam? (?:(?:exatos |apenas )?\d+ dias?|exatamente uma semana)/i,
+        contagem
+      );
       document.getElementById('motivMissao').textContent = `🎯 ${item.dica_rodape}`;
       document.getElementById('btnShareMotiv').addEventListener('click', () => {
-        const txt = `${item.gancho_topo}! "${item.titulo_tela}" — ${item.dica_rodape}. Estude grátis no Portal CBM PE 2027: https://norteialab.github.io/simulado-cbm-pe-2027/`;
+        const txt = `${gancho}! "${item.titulo_tela}" — ${item.dica_rodape}. Estude grátis no Portal CBM PE 2027: https://norteialab.github.io/simulado-cbm-pe-2027/`;
         window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
       });
     }
@@ -2692,7 +2697,9 @@
 
     /* INIT */
     async function init() {
-      atualizarCountdown();
+      const hoje = new Date();
+      const diasRestantes = calcularDiasRestantesProva(hoje);
+      document.getElementById('cdDias').textContent = diasRestantes;
       carregarProgresso();
       carregarEdital();
       carregarTaf();
@@ -2717,7 +2724,7 @@
       }
       filtrarFlashcards();
       initCronograma();
-      renderMotivacaoDia(rMot);
+      renderMotivacaoDia(rMot, hoje, diasRestantes);
       (function renderCharlieMike(data) {
         const grid = document.getElementById('charlieMikeGrid');
         const list = (data && data.videos) || [];
