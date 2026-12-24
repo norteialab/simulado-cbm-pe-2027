@@ -424,13 +424,36 @@
       padding: 11px 18px; border-radius: 10px; font-weight: 800; display: none; z-index: 70;
     }
 
+    .hub-back {
+      min-height: 44px; margin-bottom: 16px; color: var(--muted);
+      background: var(--surface);
+    }
+    .other-contests {
+      margin-top: 28px; margin-bottom: 0; padding: clamp(16px, 3vw, 24px);
+    }
+    .other-contests h2 {
+      margin-bottom: 14px; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.25;
+    }
+    .other-contests-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      list-style: none;
+    }
+    .other-contests-grid .btn {
+      width: 100%; min-height: 44px; height: 100%; padding: 8px 10px;
+      background: var(--surface-2); text-align: center;
+    }
+    .hub-radar { min-height: 44px; margin-top: 14px; text-align: center; }
+    .hub-back:focus-visible, .other-contests .btn:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 2px;
+    }
+
     footer {
       margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
       font-size: 0.78rem; color: #6b7280;
     }
 
     @media (max-width: 1280px) {
-      .main { margin-right: 0; }
+      .main { margin-right: 0; width: auto; }
       .right-rail {
         position: static; width: auto; border-left: none; border-top: 1px solid var(--border);
         margin-left: 268px; padding: 20px 28px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
@@ -449,10 +472,14 @@
       #ofertasMobile .btn { justify-content: center; white-space: normal; text-align: center; }
       .enx-opcao .aff-btn, .oferta-mobile-item .aff-btn { min-height: 32px; }
       .sidebar { transform: translateX(-100%); padding-bottom: 24px; }
-      .sidebar.open { transform: translateX(0); }
+      .sidebar.open { transform: translateX(0); z-index: 56; }
       .main { margin-left: 0; margin-right: 0; padding: 76px 16px 24px; }
       .right-rail { margin-left: 0; grid-template-columns: 1fr; padding: 16px 16px 90px; }
       .offer-hero { grid-template-columns: 1fr; }
+      .hub-back, .other-contests .btn { scroll-margin-top: 68px; }
+    }
+    @media (max-width: 540px) {
+      .other-contests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -507,6 +534,7 @@
 
   <!-- MAIN CONTENT -->
   <main class="main">
+    <a class="btn btn-outline btn-sm hub-back" href="https://norteialab.github.io/"><span aria-hidden="true">←</span> Todos os 27 CBMs do Brasil</a>
 
     <!-- 1. INÍCIO -->
     <section class="view active" id="view-inicio">
@@ -972,6 +1000,22 @@
           <div class="faq-a">Sim, basta escrever para nosso atendimento em <strong>contato.norteialab@gmail.com</strong>.</div>
         </div>
       </div>
+    </section>
+
+    <section class="card other-contests" aria-labelledby="other-contests-title">
+      <h2 id="other-contests-title">Outros Concursos de Bombeiros no Brasil</h2>
+      <ul class="other-contests-grid" role="list">
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-al/">Alagoas</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-ba/">Bahia</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-es/">Espírito Santo</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-pr/">Paraná</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-rj/">Rio de Janeiro</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-mg/">Minas Gerais</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-sp/">São Paulo</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-sc/">Santa Catarina</a></li>
+        <li><a class="btn btn-outline" href="https://norteialab.github.io/cbm-df/">Distrito Federal</a></li>
+      </ul>
+      <a class="btn btn-gold hub-radar" href="https://norteialab.github.io/">Ver Radar Completo (27 Estados) <span aria-hidden="true">→</span></a>
     </section>
 
     <footer>
