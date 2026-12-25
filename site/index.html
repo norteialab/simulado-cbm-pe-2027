@@ -481,6 +481,59 @@
     @media (max-width: 540px) {
       .other-contests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media(max-width:960px){
+      body:has(#view-inicio.active) .sound-dock {position:static;margin:0 auto 20px}
+    }
+    #view-inicio .sc-hero {background:#02091a; padding-right:32%; isolation:isolate}
+    .sc-hero::before {content:"";position:absolute;inset:0;background:url('./img/mascote_oficial.png') center/340px no-repeat;opacity:.05;z-index:-1}
+    .sc-art {position:absolute;right:0;top:0;width:32%;height:100%;background:url('./img/mascote_oficial.png') center 70%/contain no-repeat;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 90%,transparent)}
+    .sc-art img {position:absolute;width:24%;left:18%;top:22%;transform:rotate(-9deg);border-radius:3px}
+    #sc-home {font-size:.94rem;line-height:1.5}
+    #sc-home h2 {font-size:1.12rem;margin-bottom:8px}
+    #sc-home .sc-moods {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    #sc-home button {cursor:pointer;color:inherit;font:inherit;font-weight:600;border:1px solid #475065;background:var(--surface-2);padding:9px 12px;border-radius:10px}
+    #sc-home button:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--gold);color:#ffe29a;background:#38291b}
+    #sc-home .sc-moods button {padding:6px 0;display:flex;align-items:center;justify-content:center;gap:6px}
+    .sc-moods img {width:68px;border-radius:50%}
+    #sc-home [role=status], .sc-options {margin-top:12px}
+    #sc-home [role=status], #sc-home strong {color:#fcd68f}
+    .sc-options {display:flex;gap:7px;flex-wrap:wrap}
+    #sc-home a {display:block;color:inherit;text-decoration:none;border-top:1px solid var(--border);padding:10px 0}
+    #sc-home #sc-quiz a {background:#dc2626;color:white;padding:12px;border-radius:8px;text-align:center;font-weight:700;margin-top:10px}
+    #sc-home a:hover {text-decoration:underline}
+    #sc-home strong {display:block}
+    #sc-home aside {border-left:3px solid var(--gold);padding-left:12px;margin-top:10px}
+    @media(max-width:1080px){
+      #sc-home .sc-moods button {flex-direction:column;font-size:clamp(.65rem,2.9vw,.84rem)}
+      .sc-moods img {width:min(14vw,64px)}
+    }
+    @media(max-width:680px){
+      #view-inicio .sc-hero {padding:16px}
+      .sc-hero h1, .sc-hero p {width:62%}
+      .sc-art {width:40%;height:165px;top:22px}
+      .sc-hero .btn {flex:1 1 45%;white-space:normal;font-size:.76rem;padding:9px 4px}
+      #sc-home .card {padding:12px}
+      #sc-home .grid-2 {grid-template-columns:1fr;gap:0}
+    }
+
+    #view-inicio .sc-hero {position:relative;display:block}
+    .sc-hero h1 {font-size:clamp(1.55rem,2.7vw,2.3rem);line-height:1.12;margin-bottom:12px}
+    .sc-hero p {margin-bottom:16px}
+    .sc-hero .hero-emblem {font-size:.8rem;color:#fde68a;font-weight:800}
+    .sc-hero .hero-content {position:relative}
+    #inicioOptin {background:#02091a}
+    #inicioOptin form {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+    #inicioOptin :is(input,select) {background:var(--surface-2);border:1px solid #475065;border-radius:10px;color:white;padding:10px;font:inherit;width:auto}
+    #inicioOptin input {flex:1;min-width:120px}
+    #inicioOptin button {background:#dc2626;color:white;border:0}
+    #inicioOptin small {color:var(--muted)}
+    #inicioOptinMsg:empty {display:none}
+    @media(max-width:680px){
+      .sc-hero .hero-content {padding:0}
+      .sc-hero .hero-emblem {font-size:.7rem}
+      #inicioOptin button {width:100%}
+      #sc-home .sc-moods button {font-size:min(2.65vw,.83rem)}
+    }
   </style>
 </head>
 <body>
@@ -538,29 +591,54 @@
 
     <!-- 1. INÍCIO -->
     <section class="view active" id="view-inicio">
-      <div class="hero-banner">
+      <div class="hero-banner sc-hero">
+        <div class="sc-art"><img src="./img/bandeira-pe.svg" alt="Bandeira de Pernambuco"></div>
         <div class="hero-content">
-          <div class="hero-emblem">
-            <!-- Emblema autoral inspirado nas cores de Pernambuco (sem copiar brasão oficial) -->
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M16 2L28 7V15.5C28 22.8 22.8 28.4 16 30C9.2 28.4 4 22.8 4 15.5V7L16 2Z" fill="#0f2b5b" stroke="#f59e0b" stroke-width="2"/>
-              <path d="M6 19C10 15 22 15 26 19" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M8 22.5C11.5 19.5 20.5 19.5 24 22.5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
-              <polygon points="16,6 17.5,10.2 22,10.2 18.4,12.8 19.7,17 16,14.5 12.3,17 13.6,12.8 10,10.2 14.5,10.2" fill="#facc15"/>
-            </svg>
-            <span style="font-size:0.78rem;font-weight:800;color:#fde68a;letter-spacing:0.03em;">PERNAMBUCO • FOCO CBM PE 2027 • 570 VAGAS</span>
+          <span class="hero-emblem">CBM-PE 2027 · Pernambuco</span>
+          <h1>Oxente, futuro bombeiro, bora estudar, visse?</h1>
+          <p id="sc-countdown">Prova em 28/02/2027</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="goView('edital')">Abrir edital</button>
+            <button class="btn btn-outline" onclick="goView('enxoval')">Enxoval</button>
+            <a class="btn btn-gold" href="https://pay.kiwify.com.br/QK5oruR" rel="sponsored">Kit CBM-PE · R$ 47</a>
           </div>
-          <h1 style="font-size:clamp(1.6rem,2.9vw,2.35rem);line-height:1.12;margin-bottom:10px;text-shadow:0 2px 14px rgba(0,0,0,0.65);">A próxima farda pode ser a sua. Comece hoje o treino que separa quem sonha de quem passa.</h1>
-          <p style="color:#e5e7eb;font-size:0.95rem;margin-bottom:18px;text-shadow:0 1px 8px rgba(0,0,0,0.7);">Portal completo de estudo para o concurso CBM PE (Instituto AOCP): 9 disciplinas, edital verticalizado com revisões 24h/7d/30d, mapas mentais, provas anteriores, redação e simulador do TAF.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="goView('edital')">✅ Abrir Edital 24h/7d/30d</button>
-            <button class="btn btn-gold" onclick="goView('kit')">📘 Ver Kit Completo (180q)</button>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img src="./hero_bombeiro.jpg" alt="Bombeiro em traje de combate a incêndio apontando para frente com chamas ao fundo" />
         </div>
       </div>
+      <div id="sc-home">
+        <section class="card no-print" id="inicioOptin"></section>
+        <section class="card">
+          <h2>Como você está se sentindo hoje?</h2>
+          <div class="sc-moods"></div>
+          <div role="status" id="sc-mission">Escolha um mascote para receber sua missão do dia.</div>
+        </section>
+        <div class="grid-2">
+          <section class="card">
+            <h2>Desafio de 10 segundos</h2>
+            <p>Padrão Instituto AOCP · CBM-PE</p>
+            <div id="sc-quiz" aria-live="polite"></div>
+          </section>
+          <section class="card">
+            <h2>Diagnóstico em 3 cliques</h2>
+            <div id="sc-plan" aria-live="polite"></div>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Notícias oficiais · CBM-PE</h2>
+          <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15598.htm" target="_blank" rel="noopener">
+            <strong>Lei dos 35 anos · Lei Federal nº 15.598/2026 ↗</strong>
+            Confira o limite nacional de idade e as exceções. Acompanhe as retificações do edital de Pernambuco.
+          </a>
+          <a href="https://www.sds.pe.gov.br/noticias/12609-comunicado-sobre-os-concursos-da-pmpe-cbmpe-e-pcpe" target="_blank" rel="noopener">
+            <strong>Alerta da SDS-PE ↗</strong>Secretaria alerta sobre site falso de inscrição e indica o canal oficial do Instituto AOCP.
+          </a>
+          <a href="https://www.sds.pe.gov.br/noticias/12595-governo-de-pernambuco-publica-editais-de-concursos-para-policia-militar-e-corpo-de-bombeiros-com-1-890-vagas" target="_blank" rel="noopener">
+            <strong>Edital · Governo de Pernambuco ↗</strong>Concurso abre 570 vagas para o Corpo de Bombeiros Militar.
+          </a>
+          <aside><strong>Bisu do dia</strong><span id="sc-tip"></span></aside>
+        </section>
+      </div>
+      <script src="./avisos-edital.js"></script>
+      <script src="./inicio.js"></script>
 
       <section id="ofertasMobile" aria-labelledby="ofertasMobileTitulo" hidden>
         <h2 id="ofertasMobileTitulo" style="font-size:0.95rem;">Itens do dia</h2>
